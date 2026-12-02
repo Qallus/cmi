@@ -76,7 +76,7 @@ select * from (values
   (90, 'Data and files', 'CMI office computer', 'Backup storage', 'The in-office machine that holds CMI''s backups and runs Garage. Keep the remote access details and local admin login here.', null, null),
   (100, 'Messaging', 'Twilio', 'Phone and SMS', 'Text messages, the office phone line, the browser dialer and A2P 10DLC registration.', 'https://www.twilio.com/login', null),
   (110, 'Messaging', 'Resend', 'Email', 'Sends CMI''s outbound email: notifications, invitations and summaries.', 'https://resend.com/login', null),
-  (120, 'Messaging', 'SMTP backup email', 'Backup email', 'The fallback mail server. Keep the host and port in the secure notes.', null, null),
+  (120, 'Messaging', 'SMTP backup email', 'Backup email', 'A backup mailbox. The CMI app does not send through it; all app email goes through Resend. Keep the host and port in the secure notes.', null, null),
   (130, 'Google', 'Google Workspace Admin', 'Company email and Drive', 'Company email, Drive and Calendar, and the access the Claude connector uses to read them.', 'https://admin.google.com', null),
   (140, 'Google', 'Google Cloud Console', 'Google APIs', 'The service account and APIs behind the Google connection.', 'https://console.cloud.google.com', null),
   (150, 'Google', 'Google Analytics and Search Console', 'Website traffic', 'Website visits and how CMI shows up in Google search.', 'https://analytics.google.com', null),

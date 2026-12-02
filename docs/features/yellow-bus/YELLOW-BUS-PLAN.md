@@ -142,7 +142,7 @@ Built from what the code and Settings actually use. Each entry gets a one-to-two
 **Messaging**
 8. **Twilio**: SMS, the office phone line, the browser dialer and A2P 10DLC registration. Login: `https://www.twilio.com/login`.
 9. **Resend**: the main sender for all of CMI's outbound email (notifications, invitations, summaries). Login: `https://resend.com/login`.
-9a. **SMTP backup email**: the fallback mail server for when Resend is down. Records the host, port, username and encrypted password, plus the provider's login page.
+9a. **SMTP backup email**: a backup mailbox. The app does not send through it; all app email goes through Resend. Records the host, port, username and encrypted password, plus the provider's login page.
 
 **Google**
 10. **Google Workspace / Admin**: company email, Drive and Calendar, plus the connector's domain-wide delegation. Login: `https://admin.google.com`.

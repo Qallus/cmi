@@ -5,7 +5,8 @@
 #
 #   BUILD-TIME (ARG): baked into image layers/metadata and, for NEXT_PUBLIC_*,
 #   inlined into the client bundle. ONLY non-secret, public values belong here.
-#   For this app that is exactly ONE variable: NEXT_PUBLIC_APP_URL.
+#   For this app that is exactly TWO variables: NEXT_PUBLIC_APP_URL and
+#   NEXT_PUBLIC_VAPID_PUBLIC_KEY (the public half of the push key pair).
 #
 #   RUNTIME (everything else): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
 #   SUPABASE_ANON_KEY, SESSION_SECRET, STAFF_USERS_JSON, TWILIO_*, SMTP_*,
@@ -26,10 +27,12 @@ RUN npm install
 
 COPY . .
 
-# The ONLY build arg: a public, non-secret URL that Next inlines into the client
-# bundle. Do not add anything else here.
+# The ONLY build args: public, non-secret values that Next inlines into the client
+# bundle. Without the push key here, browsers can't turn on notifications.
 ARG NEXT_PUBLIC_APP_URL
 ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
+ARG NEXT_PUBLIC_VAPID_PUBLIC_KEY
+ENV NEXT_PUBLIC_VAPID_PUBLIC_KEY=$NEXT_PUBLIC_VAPID_PUBLIC_KEY
 
 RUN npm run build
 
