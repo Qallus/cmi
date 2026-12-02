@@ -29,9 +29,10 @@ export function clientCan(perms: Record<string, boolean | undefined> | null | un
   return typeof v === "boolean" ? v : CLIENT_PERM_DEFAULTS[key];
 }
 
-// Warranty requests are always allowed once the job is in warranty.
-export function clientCanSubmitWarranty(perms: Record<string, boolean | undefined> | null | undefined, status: string | null): boolean {
-  return status === "warranty" || clientCan(perms, "warranty_claims");
+// Warranty requests are always allowed while the job is under warranty
+// (`covered`, from its dates; the old Warranty status counts until its dates are in).
+export function clientCanSubmitWarranty(perms: Record<string, boolean | undefined> | null | undefined, status: string | null, covered?: boolean): boolean {
+  return (covered ?? status === "warranty") || clientCan(perms, "warranty_claims");
 }
 
 // Checkboxes shown on the staff side, grouped. Only keys the portal enforces.

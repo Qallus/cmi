@@ -3,6 +3,7 @@
 // permission-gated). Callers must have already run assertJobAccess.
 import { isFeatureEnabled } from "@/lib/flags";
 import { cache } from "react";
+import { jobCovered } from "@/lib/jobs/warranty-data";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { getJobPerms, getPreview } from "./auth";
 import { clientCan } from "./permissions";
@@ -32,6 +33,8 @@ export type ClientJobDetail = ClientJobCard & {
   client_names: string[];
   project_manager_contacts: { name: string; email: string; phone: string | null }[];
   permissions: Record<string, boolean>;
+  /** Under warranty, from its dates (undefined = use the old Warranty status). */
+  warranty_covered?: boolean;
 };
 
 async function projectManagersFor(jobIds: string[]): Promise<Map<string, { name: string; email: string; phone: string | null }[]>> {
@@ -85,10 +88,11 @@ export const getClientJob = cache(async (contactId: string, jobId: string): Prom
   const { data: j } = await jq.maybeSingle();
   if (!j) return null;
 
-  const [pmMap, { data: contacts }, permissions] = await Promise.all([
+  const [pmMap, { data: contacts }, permissions, warranty_covered] = await Promise.all([
     projectManagersFor([jobId]),
     sb.from("job_contacts").select("contact:contacts(first_name,last_name)").eq("job_id", jobId),
     getJobPerms(contactId, jobId),
+    jobCovered(jobId),
   ]);
   const pms = pmMap.get(jobId) ?? [];
   const client_names = ((contacts ?? []) as { contact: { first_name?: string; last_name?: string } | null }[])
@@ -97,7 +101,7 @@ export const getClientJob = cache(async (contactId: string, jobId: string): Prom
   return {
     id: j.id, job_number: j.job_number, job_name: j.job_name,
     job_type_name: (j.job_type as { name?: string } | null)?.name ?? null,
-    status: j.status, full_address: j.full_address,
+    status: j.status, full_address: j.full_address, warranty_covered,
     project_managers: pms.map((p) => p.name), current_phase: j.current_phase, progress_percentage: j.progress_percentage,
     last_client_update_at: j.last_client_update_at, cover_image_url: j.cover_image_url,
     street_address: j.street_address, city: j.city, state: j.state, zip_code: j.zip_code,

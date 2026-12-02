@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { MoneyInput } from "@/components/ui/money-input";
 import { SearchableSelect } from "@/components/ui/searchable-select";
+import { PipelineTabs } from "@/components/jobs/hold-pages";
 import { DEAL_STAGE_META, DEAL_STAGES, LOST_REASONS, DEAL_SOURCES } from "@/lib/deals/stages";
 import type { Deal, DealStage, Activity, ActivityType, DealTask, DealStageHistoryRow } from "@/lib/deals/types";
 import { AddressAutocomplete } from "@/components/ui/address-autocomplete";
@@ -125,9 +126,11 @@ function StageBadge({ stage }: { stage: DealStage }) {
 }
 
 export function PipelineDealsClient({
-  initialDeals, owners, contacts, quotes, submissions, openTasks = 0, canWrite, isSuperAdmin = false,
+  initialDeals, owners, contacts, quotes, submissions, openTasks = 0, canWrite, isSuperAdmin = false, holdOn = false,
 }: {
   initialDeals: Deal[]; owners: OwnerOption[]; contacts: SourceRow[]; quotes: SourceRow[]; submissions: SourceRow[]; openTasks?: number; canWrite: boolean; isSuperAdmin?: boolean;
+  /** job_lifecycle on: the On Hold page and Put on hold. */
+  holdOn?: boolean;
 }) {
   const router = useRouter();
   const [deals, setDeals] = React.useState<Deal[]>(initialDeals);
@@ -168,10 +171,10 @@ export function PipelineDealsClient({
   // One action set, rendered the same way by every view.
   const renderActions = React.useCallback((d: Deal) => (
     <DealActions
-      row={d} variant="menu" canWrite={canWrite} isSuperAdmin={isSuperAdmin}
+      row={d} variant="menu" canWrite={canWrite} isSuperAdmin={isSuperAdmin} canHold={holdOn}
       onChanged={() => void refresh()} onOpen={(id) => router.push(`/dashboard/pipeline/${id}`)}
     />
-  ), [canWrite, isSuperAdmin, refresh, router]);
+  ), [canWrite, isSuperAdmin, holdOn, refresh, router]);
 
 
 
@@ -180,6 +183,8 @@ export function PipelineDealsClient({
     return deals.filter((d) => {
       // Closed Won deals have moved on to Pre-Con and leave the Pipeline.
       if (d.stage === "closed_won") return false;
+      // Held deals are on the On Hold page.
+      if (d.stage === "on_hold") return false;
       if (ownerFilter !== "all" && d.owner_id !== ownerFilter) return false;
       if (stageFilter !== "all" && d.stage !== stageFilter) return false;
       if (jobTypeFilter !== "all" && (d.job_type ?? "") !== jobTypeFilter) return false;
@@ -422,6 +427,7 @@ export function PipelineDealsClient({
             )}
           </div>
         </div>
+        {holdOn && <PipelineTabs active="pipeline" hold={deals.filter((d) => d.stage === "on_hold").length} />}
         {showStats ? <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           <StatCard icon={ListChecks} label="Tasks" value={String(openTasks)} tone={openTasks ? "warning" : "muted"} />
           <StatCard icon={TrendingUp} label="Open deals" value={String(stats.open)} tone="accent" />

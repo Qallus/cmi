@@ -11,6 +11,8 @@ import { createOpportunity, getOpportunity, setOpportunityArchived, transitionSt
 import { changeStage, createDeal } from "@/lib/deals/data";
 import { DEAL_STAGE_META } from "@/lib/deals/stages";
 import type { DealStage } from "@/lib/deals/types";
+import { LONG_LEAD_REASONS, LOST_REASONS, type Opportunity } from "@/lib/pipeline/types";
+import { cleanDate } from "@/lib/jobs/warranty";
 
 type Actor = { name?: string | null; id?: string | null };
 
@@ -65,6 +67,28 @@ export async function moveJobBackToPrecon(jobId: string, actor?: Actor, opts: { 
     }
   }
   return { opportunityId: oppId! };
+}
+
+/**
+ * Jobs → Pre-Con as Long Lead or Not Moving Forward. Checked before anything
+ * moves, so a missing reason can't leave the job half moved.
+ */
+export async function parkJob(jobId: string, input: Record<string, unknown>, actor?: Actor): Promise<{ opportunityId: string }> {
+  const reason = typeof input.reason === "string" ? input.reason : "";
+  let patch: Partial<Opportunity>;
+  if (input.to === "long_lead") {
+    if (!(LONG_LEAD_REASONS as readonly string[]).includes(reason)) throw new MoveError("Choose a reason for Long Lead.");
+    const start = cleanDate(input.expected_start), follow = cleanDate(input.follow_up);
+    if (!start) throw new MoveError("Enter the expected start date.");
+    if (!follow) throw new MoveError("Enter a follow-up date.");
+    patch = { long_lead_reason: reason, follow_up_date: follow, projected_construction_start_date: start } as Partial<Opportunity>;
+  } else if (input.to === "not_moving_forward") {
+    if (!(LOST_REASONS as readonly string[]).includes(reason)) throw new MoveError("Choose why it's not moving forward.");
+    patch = { lost_reason: reason } as Partial<Opportunity>;
+  } else throw new MoveError("Choose Long Lead or Not Moving Forward.");
+  const { opportunityId } = await moveJobBackToPrecon(jobId, actor);
+  await transitionStage(opportunityId, input.to, patch, actor, "Moved from Jobs", { manual: true, canReopen: true });
+  return { opportunityId };
 }
 
 /** Pre-Con → Pipeline, to `stage`. Returns the deal's id. */

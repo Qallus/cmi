@@ -189,7 +189,8 @@ const pageTools: McpTool[] = [
 
 const BLOG_FIELDS = ["title", "slug", "category", "excerpt", "content", "featured_image", "author", "tags", "featured"] as const;
 const PORTFOLIO_FIELDS = ["title", "slug", "subtitle", "category", "year", "location", "description", "featured_image", "gallery_images",
-  "timeline", "square_feet", "tags", "services_used", "architect", "interior_designer", "is_featured", "video_urls"] as const;
+  "timeline", "square_feet", "tags", "services_used", "architect", "interior_designer", "is_featured", "video_urls",
+  "participants", "show_participants", "seo_title", "seo_description"] as const;
 const pick = (src: unknown, keys: readonly string[]) => Object.fromEntries(Object.entries((src as Json) ?? {}).filter(([k]) => keys.includes(k)));
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 

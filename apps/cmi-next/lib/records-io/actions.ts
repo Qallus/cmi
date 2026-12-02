@@ -71,7 +71,7 @@ export async function handleBulk(target: RecordTarget, request: Request) {
           }
         } else {
           switch (action) {
-            case "stage": await updateJob(id, { status: body!.value as JobStatus }, actor); break;
+            case "stage": await updateJob(id, { status: body!.value as JobStatus }, actor, { role: staff.role_slug }); break;
             case "next_action": await updateJob(id, nextAction, actor); break;
             case "archive": await archiveJob(id, actor); break;
             case "restore": await restoreJob(id, actor); break;

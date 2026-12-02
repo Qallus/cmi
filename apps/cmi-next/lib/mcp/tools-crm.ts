@@ -359,7 +359,7 @@ const dealTools: McpTool[] = [
   {
     name: "cmi_deal_move_stage",
     title: "Move a deal to a stage",
-    description: `Move a deal to another stage: ${OPEN_STAGES.join(", ")} or lost_on_hold (needs lost_reason). Fields the new stage requires can be passed in changes. Moving to closed_won uses cmi_deal_close_won, because that starts Pre-Con.`,
+    description: `Move a deal to another stage: ${OPEN_STAGES.join(", ")} or lost_on_hold (Lost; needs lost_reason). To pause a deal use cmi_deal_hold. Fields the new stage requires can be passed in changes. Moving to closed_won uses cmi_deal_close_won, because that starts Pre-Con.`,
     risk: "write",
     inputSchema: () => obj({
       id: str("Deal id"), stage: enumOf(DEAL_STAGES.filter((st) => st !== "closed_won"), "New stage"),
@@ -524,14 +524,14 @@ const dealTools: McpTool[] = [
       const ids = new Set(deals.map((d) => d.id));
       const { data: tasks } = await sb().from("deal_tasks").select("id, title, deal_id, assigned_to, due_at").is("completed_at", null).lte("due_at", soon).order("due_at");
       const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
-      const { data: moves } = await sb().from("deal_stage_history").select("deal_id, to_stage, changed_at").in("to_stage", ["closed_won", "lost_on_hold"]).gte("changed_at", since);
+      const { data: moves } = await sb().from("deal_stage_history").select("deal_id, to_stage, changed_at").in("to_stage", ["closed_won", "lost_on_hold", "on_hold"]).gte("changed_at", since);
       return { result: {
         deals_by_stage: byStage,
         stale: { days: staleDays, count: stale.length, deals: stale.slice(0, 30) },
         tasks_due: (tasks ?? []).filter((t) => !owner || ids.has(t.deal_id as string) || t.assigned_to === owner),
         last_30_days: {
           won: (moves ?? []).filter((m) => m.to_stage === "closed_won" && ids.has(m.deal_id as string)).length,
-          lost_or_on_hold: (moves ?? []).filter((m) => m.to_stage === "lost_on_hold" && ids.has(m.deal_id as string)).length,
+          lost_or_on_hold: (moves ?? []).filter((m) => ["lost_on_hold", "on_hold"].includes(m.to_stage as string) && ids.has(m.deal_id as string)).length,
         },
       } };
     },
@@ -1027,7 +1027,7 @@ const genericTools: McpTool[] = [
       gateClientFacing(key, data, "create");
       const out = await createRecord(key, data, c.ctx);
       if ("error" in out) return { result: out };
-      const rec = (out.record ?? out) as Json;
+      const rec = (out.created ?? out) as Json;
       return { result: out, entity: key, recordId: (rec.id as string) ?? null, before: null, after: rec };
     },
   },
@@ -1047,7 +1047,7 @@ const genericTools: McpTool[] = [
       if ("error" in prior) return { result: prior };
       const out = await updateRecord(key, s(a.id), changes, c.ctx);
       if ("error" in out) return { result: out };
-      return { result: out, entity: key, recordId: s(a.id), before: prior.record, after: out.record ?? null };
+      return { result: out, entity: key, recordId: s(a.id), before: prior.record, after: out.updated ?? null };
     },
   },
 ];

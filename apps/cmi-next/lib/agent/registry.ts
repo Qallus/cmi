@@ -224,6 +224,17 @@ export async function updateRecord(entityKey: string, id: string, data: Record<s
 
   const row = pickAllowed(entity, data);
   if (Object.keys(row).length === 0) return { error: "No valid fields to update." };
+  // A job's status follows the lifecycle rules, so it goes through updateJob.
+  if (entityKey === "job" && "status" in row) {
+    const { updateJob } = await import("@/lib/jobs/data");
+    try {
+      await updateJob(id, { status: row.status } as never, { id: ctx.id, name: ctx.displayName }, { role: ctx.role });
+    } catch (err) {
+      return { error: (err as Error).message };
+    }
+    delete row.status;
+    if (Object.keys(row).length === 0) return { updated: await getSupabaseAdmin().from(entity.table).select(selectColumns(entity)).eq(entity.idColumn, id).single().then((r) => r.data), message: `Updated ${entity.label}.` };
+  }
   if (entity.hasUpdatedAt) row.updated_at = new Date().toISOString();
 
   const { data: updated, error } = await getSupabaseAdmin().from(entity.table).update(row).eq(entity.idColumn, id).select(selectColumns(entity)).single();

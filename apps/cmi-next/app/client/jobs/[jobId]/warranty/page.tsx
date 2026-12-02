@@ -13,7 +13,7 @@ export default async function ClientWarrantyPage({ params }: { params: Promise<{
   const [job, perms, requests] = await Promise.all([getClientJob(contact.id, jobId), getJobPerms(contact.id, jobId), loadClientWarranty(jobId, contact.id)]);
   if (!job) redirect("/client/jobs");
   // Clients can submit when the job is in warranty (or staff explicitly allowed it).
-  const canSubmit = clientCanSubmitWarranty(perms, job.status);
+  const canSubmit = clientCanSubmitWarranty(perms, job.status, job.warranty_covered);
   if (!canSubmit && requests.length === 0) redirect(`/client/jobs/${jobId}`);
   return <ClientWarranty jobId={jobId} initial={requests as never} canSubmit={canSubmit} />;
 }

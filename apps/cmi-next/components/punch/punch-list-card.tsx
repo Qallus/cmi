@@ -22,7 +22,7 @@ const PRIORITY_TONE: Record<string, string> = {
   urgent: "bg-destructive/15 text-destructive",
 };
 
-export function PunchListCard({ list: initial, meta, showParent, onChanged, onRemoved, onMetaChanged }: {
+export function PunchListCard({ list: initial, meta, showParent, onChanged, onRemoved, onMetaChanged, onItemDone }: {
   list: PunchList;
   meta: PunchMeta;
   /** On the all-lists page, show which Job / Pre-Con / deal it belongs to. */
@@ -30,6 +30,8 @@ export function PunchListCard({ list: initial, meta, showParent, onChanged, onRe
   onChanged?: (list: PunchList) => void;
   onRemoved?: (id: string) => void;
   onMetaChanged?: () => void;
+  /** An item was just checked off and saved. */
+  onItemDone?: () => void;
 }) {
   const [list, setList] = React.useState(initial);
   // Take a new list from the parent (e.g. after a reload) without an effect.
@@ -61,6 +63,7 @@ export function PunchListCard({ list: initial, meta, showParent, onChanged, onRe
     try {
       const saved = await api<PunchItem>(`/api/punch-items/${item.id}`, { method: "PATCH", json: { done: !wasDone } });
       patchItem({ ...saved, assignee_name: item.assignee_name });
+      if (!wasDone) onItemDone?.();
     } catch (e) {
       patchItem(item);
       setError((e as Error).message);
@@ -238,7 +241,7 @@ export function PunchListCard({ list: initial, meta, showParent, onChanged, onRe
       <ItemDrawer
         item={editing} meta={meta}
         onClose={() => setEditing(null)}
-        onSaved={patchItem}
+        onSaved={(i) => { patchItem(i); if (i.completed_at && !editing?.completed_at) onItemDone?.(); }}
         onDeleted={(id) => commit({ ...list, items: list.items.filter((i) => i.id !== id) })}
       />
       {dialog === "edit" && <ListDialog meta={meta} list={list} onClose={() => setDialog(null)} onSaved={commit} />}

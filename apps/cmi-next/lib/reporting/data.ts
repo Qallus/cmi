@@ -4,6 +4,7 @@
 // leads under each, and the action items attached to those. Items can be
 // linked to a real record (job / deal / opportunity) or stand alone, which is
 // what makes the General Items and Office Items sections work.
+import { loadCoverage } from "@/lib/jobs/warranty-data";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { DEFAULT_SECTIONS } from "./parse";
 import { parseMeetingDocument, parseLooseDate } from "./parse";
@@ -369,7 +370,7 @@ export async function populateFromRecords(reportId: string): Promise<number> {
   const [jobs, opportunities, deals] = await Promise.all([
     supabase.from("jobs")
       .select("id, job_number, job_name, status, projected_completion_date, actual_completion_date, current_phase, next_milestone")
-      .in("status", ["active_project", "warranty", "active_budget", "pre_construction_design"])
+      .in("status", ["active_project", "punchlist", "warranty", "closed", "active_budget", "pre_construction_design"])
       .is("archived_at", null)
       .order("job_number"),
     supabase.from("pipeline_opportunities")
@@ -390,9 +391,12 @@ export async function populateFromRecords(reportId: string): Promise<number> {
     rows.push({ ...row, report_id: reportId, section_id: section.id, sort_order: rows.length });
   };
 
+  const coverageOf = await loadCoverage();
   for (const job of (jobs.data ?? []) as Record<string, string | null>[]) {
-    const target = job.status === "warranty" ? "warranty"
-      : job.status === "active_project" ? "active_projects" : "precon";
+    // Closed jobs are only reported while they're under warranty.
+    if (job.status === "closed" && coverageOf.get(job.id!)?.state !== "active") continue;
+    const target = job.status === "warranty" || job.status === "closed" ? "warranty"
+      : job.status === "active_project" || job.status === "punchlist" ? "active_projects" : "precon";
     push(target, {
       record_type: "job", record_id: job.id, job_number: job.job_number,
       title: job.job_name ?? "Job",
@@ -413,7 +417,7 @@ export async function populateFromRecords(reportId: string): Promise<number> {
 
   for (const deal of (deals.data ?? []) as Record<string, string | null>[]) {
     const stale = !deal.last_activity_at || deal.last_activity_at < staleBefore;
-    const onHold = deal.stage === "lost_on_hold";
+    const onHold = deal.stage === "lost_on_hold" || deal.stage === "on_hold";
     push(stale || onHold ? "long_term_leads" : "active_leads", {
       record_type: "deal", record_id: deal.id, job_number: deal.job_number,
       title: deal.title ?? "Lead",

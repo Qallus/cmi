@@ -2,11 +2,14 @@
 // client (RLS bypassed server-side); role gating lives in the API routes.
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { geocodeAddress } from "./geocode";
-import { opportunityStageToJobStatus } from "./status";
+import { ALL_JOB_STATUSES, opportunityStageToJobStatus } from "./status";
 import { jobTeamRole } from "./team-roles";
 import { linkOpportunityToJob } from "@/lib/projections/links";
 import { notifyJobTeamAdded } from "@/lib/notifications/assignments";
 import { cleanConditions } from "@/lib/inspections/conditions";
+import { isFeatureEnabled } from "@/lib/flags";
+import { bringBackTo, LIFECYCLE_FLAG, moveFields, pickableStatuses, moveProblem, type MoveProblem } from "./lifecycle";
+import { arizonaToday, DEFAULT_WARRANTY_MONTHS } from "./warranty";
 import type {
   Job, JobDraft, JobType, JobGroup, JobContact, JobInternalUser, JobVendor,
   JobSettings, JobInsurance, JobWithRelations, JobStats, PriceSummary, JobStatus,
@@ -21,11 +24,23 @@ export type JobListRow = Job & {
   group_name: string | null;
   clients: { name: string; phone: string | null }[];
   project_managers: string[];
+  /** Punch items across the job's lists that aren't archived. */
+  punch: { total: number; open: number; lists: number };
 };
 
 export class JobError extends Error {
   status: number;
   constructor(message: string, status = 400) { super(message); this.status = status; }
+}
+
+/** A status change the lifecycle rules refuse (lifecycle.ts). */
+export class JobMoveError extends JobError {
+  problem: MoveProblem;
+  constructor(problem: MoveProblem) {
+    super(problem.message, 422);
+    this.name = "JobMoveError";
+    this.problem = problem;
+  }
 }
 
 // Raised when an optimistic-concurrency save loses (the job changed on another
@@ -48,6 +63,8 @@ function fullAddress(d: Partial<Job>): string | null {
 function sanitize(draft: Partial<Job>): Partial<Job> {
   const clone = { ...draft } as Record<string, unknown>;
   delete clone.id; delete clone.job_number; delete clone.created_at; delete clone.updated_at; delete clone.archived_at;
+  // Set by status moves and the Super Admin warranty routes only.
+  for (const k of ["on_hold_at", "on_hold_reason", "on_hold_until", "on_hold_from", "closed_on", "warranty_start_date", "warranty_months"]) delete clone[k];
   // Inspection profile: blanks become null, unknown conditions are dropped.
   if ("jurisdiction_code" in clone) clone.jurisdiction_code = String(clone.jurisdiction_code ?? "").trim().toUpperCase() || null;
   if ("inspection_scope" in clone) {
@@ -120,6 +137,7 @@ export async function loadJobList(opts?: { includeTemplates?: boolean; includeAr
     sb.from("job_internal_users").select("job_id,role,user:staff_users(display_name)").in("job_id", jobIds),
   ]);
 
+  const punch = await punchCounts(jobIds);
   const typeMap = new Map((types ?? []).map((t) => [t.id, t]));
   const groupMap = new Map((groups ?? []).map((g) => [g.id, g]));
   const clientsByJob = new Map<string, { name: string; phone: string | null }[]>();
@@ -149,7 +167,42 @@ export async function loadJobList(opts?: { includeTemplates?: boolean; includeAr
     clients: clientsByJob.get(j.id) ?? [],
     // Manual PM text is "Name — email · phone"; the list shows just the name.
     project_managers: [...(pmByJob.get(j.id) ?? []), ...(j.project_manager ? [j.project_manager.split(" — ")[0]] : [])],
+    punch: punch.get(j.id) ?? { total: 0, open: 0, lists: 0 },
   }));
+}
+
+/** Punch items per job, from lists that aren't archived. */
+export async function punchCounts(jobIds: string[]): Promise<Map<string, { total: number; open: number; lists: number }>> {
+  const sb = getSupabaseAdmin();
+  const out = new Map<string, { total: number; open: number; lists: number }>();
+  if (!jobIds.length) return out;
+  const { data: lists, error } = await sb.from("punch_lists").select("id, job_id").in("job_id", jobIds).is("archived_at", null);
+  if (error) throw new JobError(error.message, 500);
+  const jobOf = new Map((lists ?? []).map((l) => [l.id as string, l.job_id as string]));
+  for (const jobId of jobOf.values()) {
+    const c = out.get(jobId) ?? { total: 0, open: 0, lists: 0 };
+    c.lists += 1;
+    out.set(jobId, c);
+  }
+  // Supabase returns at most 1,000 rows a call.
+  const listIds = [...jobOf.keys()];
+  for (let from = 0; listIds.length; from += 1000) {
+    const { data: items, error: e } = await sb.from("punch_items").select("list_id, completed_at").in("list_id", listIds).order("id").range(from, from + 999);
+    if (e) throw new JobError(e.message, 500);
+    for (const i of items ?? []) {
+      const c = out.get(jobOf.get(i.list_id as string)!)!;
+      c.total += 1;
+      if (!i.completed_at) c.open += 1;
+    }
+    if ((items ?? []).length < 1000) break;
+  }
+  return out;
+}
+
+/** The length new warranties get (Settings → Warranty). */
+export async function defaultWarrantyMonths(): Promise<number> {
+  const { data } = await getSupabaseAdmin().from("warranty_settings").select("default_months").maybeSingle();
+  return (data?.default_months as number | undefined) ?? DEFAULT_WARRANTY_MONTHS;
 }
 
 export async function loadTemplates(): Promise<Job[]> {
@@ -276,11 +329,32 @@ export async function updateJob(
   id: string,
   patch: Partial<JobDraft>,
   actor?: Actor,
-  opts?: { expectedUpdatedAt?: string | null },
+  opts?: { expectedUpdatedAt?: string | null; role?: string | null; overridePunch?: boolean; hold?: { reason?: string | null; until?: string | null } },
 ): Promise<Job> {
   const sb = getSupabaseAdmin();
+  const lifecycle = await isFeatureEnabled(LIFECYCLE_FLAG);
   const before = await sb.from("jobs").select("status,job_number,street_address,city,state,zip_code,latitude,longitude").eq("id", id).maybeSingle();
   const clean = sanitize(patch);
+
+  // Status moves follow the lifecycle rules (Punchlist, On Hold, Warranty).
+  const moves = !!clean.status && !!before.data && before.data.status !== clean.status;
+  let moveNote: string | null = null;
+  if (lifecycle && moves) {
+    const { data: was } = await sb.from("jobs").select("on_hold_from, closed_on, warranty_start_date, warranty_months").eq("id", id).maybeSingle();
+    const from = before.data!.status as string, to = clean.status as string;
+    const openPunchItems = to === "closed" ? (await punchCounts([id])).get(id)?.open ?? 0 : 0;
+    const problem = moveProblem({ from, to, openPunchItems, role: opts?.role, overridePunch: opts?.overridePunch, holdReason: opts?.hold?.reason });
+    if (problem) throw new JobMoveError(problem);
+    const fields = moveFields({
+      from, to, today: arizonaToday(), now: new Date().toISOString(),
+      defaultMonths: to === "closed" ? await defaultWarrantyMonths() : DEFAULT_WARRANTY_MONTHS,
+      heldFrom: was?.on_hold_from as string | null, holdReason: opts?.hold?.reason, holdUntil: opts?.hold?.until,
+    });
+    Object.assign(clean, fields);
+    if (openPunchItems > 0) moveNote = `closed with ${openPunchItems} punch items still open (override)`;
+    else if (to === "on_hold") moveNote = opts?.hold?.reason?.trim() ?? null;
+    else if (fields.warranty_start_date === null && was?.warranty_start_date) moveNote = `warranty cleared (was ${was.warranty_start_date}, ${was.warranty_months} months)`;
+  }
 
   const addressTouched = ["street_address", "city", "state", "zip_code"].some((k) => k in clean);
   if (addressTouched) {
@@ -308,9 +382,20 @@ export async function updateJob(
   const job = data as Job;
 
   if (before.data && clean.status && before.data.status !== clean.status) {
-    await logJobActivity(id, "status_changed", `${before.data.status} → ${clean.status}`, actor);
+    await logJobActivity(id, "status_changed", `${before.data.status} → ${clean.status}${moveNote ? `: ${moveNote}` : ""}`, actor);
   }
   return job;
+}
+
+/** On Hold → where the job was, or `status`. */
+export async function bringBackJob(id: string, status: string | null, actor?: Actor, role?: string | null): Promise<Job> {
+  const { data: job } = await getSupabaseAdmin().from("jobs").select("status, on_hold_from").eq("id", id).maybeSingle();
+  if (!job) throw new JobError("Job not found.", 404);
+  if (job.status !== "on_hold") throw new JobError("This job isn't on hold.", 409);
+  const allowed: string[] = pickableStatuses(ALL_JOB_STATUSES);
+  if (status && !allowed.includes(status)) throw new JobError("A job can't be brought back to that status.");
+  const to = status ?? bringBackTo(job.on_hold_from as string | null, allowed, "active_project");
+  return updateJob(id, { status: to as JobStatus }, actor, { role });
 }
 
 export async function archiveJob(id: string, actor?: Actor): Promise<void> {
@@ -482,7 +567,10 @@ export async function convertOpportunityToJob(
     .order("archived_at", { ascending: false }).limit(1).maybeSingle();
   if (archived) {
     const status = opportunityStageToJobStatus(opp.stage);
-    await sb.from("jobs").update({ archived_at: null, ...(status ? { status } : {}) }).eq("id", archived.id);
+    await sb.from("jobs").update({
+      archived_at: null, ...(status ? { status } : {}),
+      ...((await isFeatureEnabled(LIFECYCLE_FLAG)) ? { on_hold_at: null, on_hold_reason: null, on_hold_until: null, on_hold_from: null, ...(status !== "closed" ? { closed_on: null, warranty_start_date: null, warranty_months: null } : {}) } : {}),
+    }).eq("id", archived.id);
     await logJobActivity(archived.id, "restored", `Moved forward from Pre-Con again (${opp.job_number ?? "opportunity"})`, actor);
     await seedJobContacts(archived.id as string, opportunityId, opp.contact_id ?? null);
     return { ...(archived as Job), archived_at: null, ...(status ? { status } : {}) } as Job;

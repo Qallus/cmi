@@ -685,7 +685,7 @@ const DEAL_CANDIDATE_STAGES = ["qualified", "opportunity", "proposal", "negotiat
 const OPP_EXCLUDED_STAGES = ["closed", "not_moving_forward"];
 
 function statusFromDealStage(stage: string): ProjectionStatus {
-  return stage === "proposal" ? "proposal" : stage === "lost_on_hold" ? "on_hold" : "likely";
+  return stage === "proposal" ? "proposal" : stage === "lost_on_hold" || stage === "on_hold" ? "on_hold" : "likely";
 }
 function statusFromOpportunityStage(stage: string): ProjectionStatus {
   switch (stage) {
@@ -952,7 +952,7 @@ export async function listConnectTargets(kind: ConnectKind): Promise<ConnectTarg
     return (data ?? []).map((j) => ({ id: j.id, label: j.job_name, sub: [j.job_number, JOB_STATUS_META[j.status as JobStatus]?.label].filter(Boolean).join(" · "), taken: taken.has(j.id) }));
   }
   if (kind === "deal") {
-    const { data } = await sb.from("deals").select("id,title,stage,estimated_value").neq("stage", "lost_on_hold").order("title");
+    const { data } = await sb.from("deals").select("id,title,stage,estimated_value").not("stage", "in", "(lost_on_hold,on_hold)").order("title");
     return (data ?? []).map((d) => ({
       id: d.id, label: d.title ?? "Untitled deal", taken: taken.has(d.id), future: ["new_working", "contacted"].includes(d.stage),
       sub: [["new_working", "contacted"].includes(d.stage) ? "Future deal" : null, String(d.stage).replace(/_/g, " "), d.estimated_value ? `$${Math.round(Number(d.estimated_value)).toLocaleString("en-US")}` : null].filter(Boolean).join(" · "),

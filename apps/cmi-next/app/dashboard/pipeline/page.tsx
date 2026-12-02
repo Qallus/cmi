@@ -6,6 +6,8 @@ import { loadDeals } from "@/lib/deals/data";
 import type { Deal } from "@/lib/deals/types";
 import { PipelineDealsClient, type OwnerOption, type SourceRow } from "./pipeline-deals-client";
 import { canWriteDeals } from "@/lib/deals/roles";
+import { isFeatureEnabled } from "@/lib/flags";
+import { LIFECYCLE_FLAG } from "@/lib/jobs/lifecycle";
 
 export const metadata = { title: "Pipeline — CMI Dashboard" };
 export const dynamic = "force-dynamic";
@@ -60,6 +62,7 @@ export default async function PipelinePage() {
       quotes={quotes}
       submissions={submissions}
       openTasks={openTasks}
+      holdOn={await isFeatureEnabled(LIFECYCLE_FLAG)}
       canWrite={canWrite}
       isSuperAdmin={staff?.role_slug === "super_admin"}
     />

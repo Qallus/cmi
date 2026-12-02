@@ -1,5 +1,6 @@
 // Pure job reporting helpers (feed the Jobs List stat tiles + Summary).
 import { JOB_STATUS_META } from "./status";
+import { coverage } from "./warranty";
 import type { JobListRow } from "./data";
 import type { JobStatus } from "./types";
 
@@ -32,7 +33,7 @@ export function computeJobReport(rows: JobListRow[], today: string): JobReport {
   for (const j of rows) {
     by_status[j.status] = (by_status[j.status] ?? 0) + 1;
     if (JOB_STATUS_META[j.status].open) active++;
-    if (j.status === "warranty") warranty++;
+    if (j.status === "warranty" || (j.status === "closed" && coverage(j, 0, today).state === "active")) warranty++;
     if (j.status === "closed") closed++;
     total_contract_value += num(j.contract_price);
     if (j.projected_start_date && j.projected_start_date >= today && j.projected_start_date <= horizon) upcoming_starts++;

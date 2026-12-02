@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 // Job Type is limited to these two; the finer scope lives in Job Group.
 const JOB_TYPE_NAMES = ["Residential", "Commercial"];
+import { statusChoices } from "@/lib/jobs/lifecycle";
 import { ALL_JOB_STATUSES, JOB_STATUS_META } from "@/lib/jobs/status";
 import { CONTRACT_TYPES, INSURANCE_STATUSES } from "@/lib/jobs/types";
 import type { JobType, JobGroup, JobStatus } from "@/lib/jobs/types";
@@ -29,7 +30,7 @@ type StaffOpt = { id: string; label: string; role: string };
 
 const input = "h-9 w-full rounded-md border border-border bg-background px-3 text-sm outline-none focus:border-accent";
 
-export function NewJobClient({ types, groups }: { types: JobType[]; groups: JobGroup[] }) {
+export function NewJobClient({ types, groups, lifecycle = false }: { types: JobType[]; groups: JobGroup[]; lifecycle?: boolean }) {
   const router = useRouter();
   const [tab, setTab] = React.useState<TabKey>("details");
   const [saving, setSaving] = React.useState(false);
@@ -147,7 +148,7 @@ export function NewJobClient({ types, groups }: { types: JobType[]; groups: JobG
                   <Field label="Job Color"><input type="color" className="h-9 w-16 rounded-md border border-border bg-background" value={d.job_color} onChange={(e) => setD({ ...d, job_color: e.target.value })} /></Field>
                   <Field label="Job Type"><Select value={d.job_type_id} onChange={(e) => setD({ ...d, job_type_id: e.target.value })}><option value="">— Select —</option>{types.filter((t) => JOB_TYPE_NAMES.includes(t.name)).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</Select></Field>
                   <Field label="Job Group"><Select value={d.job_group_id} onChange={(e) => setD({ ...d, job_group_id: e.target.value })}><option value="">— None —</option>{groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</Select></Field>
-                  <Field label="Status"><Select value={d.status} onChange={(e) => setD({ ...d, status: e.target.value as JobStatus })}>{ALL_JOB_STATUSES.map((st) => <option key={st} value={st}>{JOB_STATUS_META[st].label}</option>)}</Select></Field>
+                  <Field label="Status"><Select value={d.status} onChange={(e) => setD({ ...d, status: e.target.value as JobStatus })}>{statusChoices(ALL_JOB_STATUSES, lifecycle).map((st) => <option key={st} value={st}>{JOB_STATUS_META[st].label}</option>)}</Select></Field>
                 </div>
               </Section>
               <Section title="Contract">

@@ -16,6 +16,10 @@ import { ALL_JOB_STATUSES, JOB_STATUS_META } from "@/lib/jobs/status";
 import type { JobListRow } from "@/lib/jobs/data";
 import type { JobType, JobStatus } from "@/lib/jobs/types";
 import type { JobReport } from "@/lib/jobs/reporting";
+import { boardColumns, onBoard, statusChoices } from "@/lib/jobs/lifecycle";
+import { JobTabs, type JobTabCounts } from "@/components/jobs/hold-pages";
+import { HoldDialog, sendJson } from "@/components/jobs/move-dialogs";
+import { confirmAction } from "@/components/ui/confirm-action";
 import { JobStatusBadge, JobColorDot, money, formatDate } from "./job-ui";
 import { RecordsImportModal } from "@/components/dashboard/records-import-modal";
 import { exportJobsCsv } from "@/lib/records-io/export";
@@ -34,14 +38,13 @@ const VIEWS: { key: ViewMode; label: string; icon: typeof ListIcon }[] = [
   { key: "calendar", label: "Calendar", icon: CalendarIcon },
 ];
 
-const STATUS_OPTIONS = ALL_JOB_STATUSES.map((s) => ({ value: s, label: JOB_STATUS_META[s].label }));
 // The Status filter leaves out statuses that belong to the Pipeline / Pre-Con stage or to dead leads.
-const FILTER_STATUSES = ALL_JOB_STATUSES.filter((s) => !["draft", "opportunity", "long_lead", "not_moving_forward"].includes(s));
+const filterStatuses = (on: boolean) => statusChoices(ALL_JOB_STATUSES, on).filter((s) => !["draft", "opportunity", "long_lead", "not_moving_forward"].includes(s));
 
 type Sel = { selected: Set<string>; setSelected: React.Dispatch<React.SetStateAction<Set<string>>> };
 
 export function JobsListClient({
-  initialRows, types, staffNames, report, role = null,
+  initialRows, types, staffNames, report, role = null, lifecycle = null,
 }: {
   initialRows: JobListRow[];
   types: JobType[];
@@ -49,7 +52,14 @@ export function JobsListClient({
   staffNames: string[];
   report: JobReport;
   role?: string | null;
+  /** job_lifecycle on: the four-column board, Punchlist, On Hold and Warranty. */
+  lifecycle?: { counts: JobTabCounts; today: string } | null;
 }) {
+  const on = !!lifecycle;
+  const STATUS_OPTIONS = statusChoices(ALL_JOB_STATUSES, on).map((s) => ({ value: s, label: JOB_STATUS_META[s].label }));
+  const FILTER_STATUSES = filterStatuses(on);
+  const [holding, setHolding] = React.useState<JobListRow | null>(null);
+  const [notice, setNotice] = React.useState<string | null>(null);
   const canWrite = !!role && WRITE_ROLES.jobs.includes(role);
   const canDelete = !!role && DELETE_ROLES.jobs.includes(role);
   const router = useRouter();
@@ -78,6 +88,7 @@ export function JobsListClient({
       // "Show archived" switches the list to archived jobs only, so Restore
       // always acts on what is on screen.
       if (showArchived ? !r.archived_at : r.archived_at) return false;
+      if (on && r.status === "on_hold" && !showArchived) return false;
       if (view !== "kanban" && statusFilter.length && !statusFilter.includes(r.status)) return false;
       if (typeFilter.length && !typeFilter.includes(r.job_type_id ?? "")) return false;
       if (pmFilter.length && !r.project_managers.some((p) => pmFilter.includes(p))) return false;
@@ -90,7 +101,7 @@ export function JobsListClient({
     });
     const dir = sort.dir === "asc" ? 1 : -1;
     return out.sort((a, b) => String(a[sort.key] ?? "").localeCompare(String(b[sort.key] ?? "")) * dir);
-  }, [rows, view, search, statusFilter, typeFilter, pmFilter, activeOnly, sort, showArchived]);
+  }, [rows, view, search, statusFilter, typeFilter, pmFilter, activeOnly, sort, showArchived, on]);
 
   function toggleSort(key: SortKey) {
     setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
@@ -118,13 +129,25 @@ export function JobsListClient({
   }
 
   // Kanban drag → change status (optimistic, rollback on failure).
-  async function updateStatus(id: string, status: JobStatus) {
+  async function updateStatus(id: string, status: JobStatus, override = false) {
     const snapshot = rows;
+    const job = rows.find((r) => r.id === id);
+    setNotice(null);
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
     try {
-      const res = await fetch(`/api/jobs/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
-      if (!res.ok) throw new Error();
-    } catch { setRows(snapshot); }
+      const saved = await sendJson<{ closed_on?: string | null }>(`/api/jobs/${id}`, "PATCH", { status, ...(override ? { override_punch: true } : {}) });
+      setRows((prev) => prev.map((r) => (r.id === id ? { ...r, closed_on: saved.closed_on ?? null } : r)));
+      if (on && status === "punchlist" && job && !job.punch.lists
+        && (await confirmAction({ title: "Start a punch list?", body: `${job.job_name} has no punch list yet.`, confirmLabel: "Start one", cancelLabel: "Not now" }))) {
+        router.push(`/dashboard/jobs/${id}/punch-list`);
+      }
+    } catch (e) {
+      setRows(snapshot);
+      const err = e as Error & { code?: string; canOverride?: boolean };
+      if (err.code === "PUNCH_OPEN" && err.canOverride && !override) {
+        if (await confirmAction({ title: "Close this job anyway?", body: `${err.message} As an admin you can close it anyway. This is logged.`, confirmLabel: "Close anyway", tone: "danger" })) await updateStatus(id, status, true);
+      } else setNotice(err.message);
+    }
   }
 
   // Desktop toolbar and the phone sheet render the same controls.
@@ -260,6 +283,8 @@ export function JobsListClient({
           </div>
         </div>
 
+        {lifecycle && <JobTabs active="jobs" counts={lifecycle.counts} />}
+
         {/* Stat tiles */}
         {showStats && <div className="mt-4 flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&>*]:min-w-[30%] [&>*]:shrink-0 sm:grid sm:grid-cols-6 sm:overflow-visible sm:pb-0 sm:[&>*]:min-w-0 [&::-webkit-scrollbar]:hidden">
           {tiles.map((t) => (
@@ -278,6 +303,13 @@ export function JobsListClient({
         </div>
       </div>
 
+      {notice && <div role="alert" className="mx-4 mt-2 flex items-center justify-between gap-3 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive md:mx-6">{notice}<button type="button" className="text-xs underline" onClick={() => setNotice(null)}>Dismiss</button></div>}
+      {holding && <HoldDialog name={holding.job_name} onClose={() => setHolding(null)} onHold={async (hold_reason, hold_until) => {
+        await sendJson(`/api/jobs/${holding.id}`, "PATCH", { status: "on_hold", hold_reason, hold_until });
+        setHolding(null);
+        await reload();
+      }} />}
+
       {/* Projects from Pipeline or Pre-Con pinned to Jobs (not counted in its totals). */}
       <PinnedStrip area="jobs" className="mx-4 mt-2 md:mx-6" />
 
@@ -286,7 +318,7 @@ export function JobsListClient({
         {view === "table" && <TableView rows={filtered} sort={sort} onSort={toggleSort} onOpen={open} {...sel} />}
         {view === "list" && <JobListView rows={filtered} onOpen={open} {...sel} />}
         {view === "card" && <CardView rows={filtered} onOpen={open} {...sel} />}
-        {view === "kanban" && <KanbanView rows={filtered} onOpen={open} onStatusChange={updateStatus} {...sel} />}
+        {view === "kanban" && <KanbanView rows={filtered} onOpen={open} onStatusChange={(id, st) => void updateStatus(id, st)} today={lifecycle?.today ?? null} onHold={on && canWrite ? setHolding : undefined} {...sel} />}
         {view === "calendar" && <CalendarView rows={filtered} onOpen={open} {...sel} />}
       </div>
       <QuickActionBar
@@ -425,7 +457,13 @@ function CardView({ rows, onOpen, ...sel }: { rows: JobListRow[]; onOpen: (id: s
 }
 
 // ─── Kanban (drag to change status) ──────────────────────────
-function KanbanView({ rows, onOpen, onStatusChange, ...sel }: { rows: JobListRow[]; onOpen: (id: string) => void; onStatusChange: (id: string, status: JobStatus) => void } & Sel) {
+function KanbanView({ rows: all, onOpen, onStatusChange, today, onHold, ...sel }: {
+  rows: JobListRow[]; onOpen: (id: string) => void; onStatusChange: (id: string, status: JobStatus) => void;
+  /** Set while job_lifecycle is on: the four-column board. */
+  today: string | null; onHold?: (job: JobListRow) => void;
+} & Sel) {
+  const rows = today ? all.filter((j) => onBoard(j, today)) : all;
+  const columns = today ? boardColumns(rows, ALL_JOB_STATUSES) : statusChoices(ALL_JOB_STATUSES, false);
   const [dragId, setDragId] = React.useState<string | null>(null);
   const [over, setOver] = React.useState<JobStatus | null>(null);
   function drop(status: JobStatus) {
@@ -434,7 +472,7 @@ function KanbanView({ rows, onOpen, onStatusChange, ...sel }: { rows: JobListRow
   }
   return (
     <div className="flex h-full gap-3 overflow-x-auto p-4">
-      {ALL_JOB_STATUSES.map((status) => {
+      {columns.map((status) => {
         const items = rows.filter((j) => j.status === status);
         return (
           <div key={status} onDragOver={(e) => { e.preventDefault(); setOver(status); }} onDragLeave={() => setOver((s) => (s === status ? null : s))} onDrop={() => drop(status)}
@@ -449,6 +487,12 @@ function KanbanView({ rows, onOpen, onStatusChange, ...sel }: { rows: JobListRow
                   className={cn("cursor-grab rounded-md border bg-background p-2.5 transition hover:border-accent/50 active:cursor-grabbing", sel.selected.has(j.id) ? "border-accent" : "border-border", dragId === j.id && "opacity-50")}>
                   <div className="flex items-center gap-2"><Check id={j.id} {...sel} /><JobColorDot color={j.job_color} /><span className="text-sm font-medium leading-tight">{j.job_name}</span></div>
                   <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground"><span className="truncate">{j.type_name ?? "—"}</span><span className="shrink-0">{money(j.contract_price)}</span></div>
+                  {today && (j.status === "punchlist" || onHold) && (
+                    <div className="mt-1 flex items-center justify-between text-xs">
+                      <span className={j.punch.open ? "font-medium text-warning" : "text-muted-foreground"}>{j.status !== "punchlist" ? "" : j.punch.total ? `${j.punch.open} of ${j.punch.total} open` : "No punch items"}</span>
+                      {onHold && j.status !== "closed" && <button type="button" className="text-muted-foreground hover:text-accent" onClick={(e) => { e.stopPropagation(); onHold(j); }}>Put on hold</button>}
+                    </div>
+                  )}
                 </div>
               ))}
               {items.length === 0 && <div className="px-2 py-6 text-center text-xs text-muted-foreground">Drop here</div>}

@@ -3,7 +3,7 @@
 // Settings is split into tabs so each area stays short. ?tab= keeps the choice
 // in the URL, so a link can open straight to a tab (e.g. ?tab=features).
 import * as React from "react";
-import { Bus, CalendarDays, KeyRound, LayoutDashboard, PanelLeft, Puzzle, SlidersHorizontal, Sparkles, ToggleRight } from "lucide-react";
+import { Bus, CalendarDays, KeyRound, LayoutDashboard, PanelLeft, Puzzle, ShieldCheck, SlidersHorizontal, Sparkles, ToggleRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -13,6 +13,7 @@ const TABS = [
   { key: "claude", label: "Claude", icon: Sparkles },
   { key: "sidebar", label: "Sidebar Navigation", icon: PanelLeft },
   { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { key: "warranty", label: "Warranty", icon: ShieldCheck },
   { key: "extension", label: "Extension Access", icon: Puzzle },
   { key: "credentials", label: "Credentials", icon: KeyRound },
   // Only for the people on its list: the page passes no panel to anyone else.

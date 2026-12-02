@@ -9,6 +9,7 @@ export type JobStatus =
   | "active_budget"
   | "pre_construction_design"
   | "active_project"
+  | "punchlist"
   | "warranty"
   | "closed"
   | "long_lead"
@@ -47,6 +48,15 @@ export type Job = {
   job_type_id: string | null;
   job_group_id: string | null;
   status: JobStatus;
+  // Job lifecycle (2026-12-02_job_lifecycle.sql, behind job_lifecycle). Set by
+  // updateJob and the warranty routes, never by a plain edit.
+  on_hold_at?: string | null;
+  on_hold_reason?: string | null;
+  on_hold_until?: string | null;
+  on_hold_from?: string | null;
+  closed_on?: string | null;
+  warranty_start_date?: string | null;
+  warranty_months?: number | null;
   job_color: string | null;
   contract_type: ContractType | null;
   contract_price: number | null;

@@ -42,7 +42,8 @@ export type ToolResult = Record<string, unknown>;
 // A staged action that must be confirmed by the staff member before it runs.
 export type PendingAction = {
   id: string;
-  kind: "delete" | "send" | "punch_list";
+  /** mcp: a Claude tool staged on the server; id is its confirmation id. */
+  kind: "delete" | "send" | "punch_list" | "mcp";
   summary: string;
   // For delete:
   entity?: string;

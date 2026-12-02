@@ -4,9 +4,10 @@ import { confirmAction } from "@/components/ui/confirm-action";
 import * as React from "react";
 import {
   Archive, ArchiveRestore, Copy, ExternalLink, Link2, Mail, MessageSquare,
-  MoreHorizontal, Send, Smartphone, Trash2, X,
+  MoreHorizontal, PauseCircle, Send, Smartphone, Trash2, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HoldDialog, sendJson } from "@/components/jobs/move-dialogs";
 import { cn } from "@/lib/utils";
 import type { Deal } from "@/lib/deals/types";
 import type { ShareChannel, ShareRecipient } from "@/lib/deals/notify";
@@ -16,6 +17,8 @@ export type DealActionRow = Pick<Deal, "id" | "title" | "job_number" | "archived
 type Handlers = {
   canWrite: boolean;
   isSuperAdmin: boolean;
+  /** Offer Put on hold (job_lifecycle on). */
+  canHold?: boolean;
   onChanged: () => void;            // data changed; refresh the views
   onRemoved?: () => void;           // archived / deleted; close any open panel
   onOpen?: (id: string) => void;    // open a deal (used after Duplicate)
@@ -34,6 +37,7 @@ export function DealActions({ row, variant, ...h }: { row: DealActionRow; varian
   const [menuAt, setMenuAt] = React.useState<{ top: number; left: number } | null>(null);
   const [busy, setBusy] = React.useState(false);
   const [toast, setToast] = React.useState<string | null>(null);
+  const [holding, setHolding] = React.useState(false);
   const menuRef = React.useRef<HTMLDivElement>(null);
   const menuOpen = menuAt !== null;
 
@@ -122,6 +126,7 @@ export function DealActions({ row, variant, ...h }: { row: DealActionRow; varian
     { key: "sms", label: "SMS", icon: Smartphone, run: () => setChannel("sms") },
     { key: "dm", label: "Message", icon: MessageSquare, run: () => setChannel("dm") },
     { key: "duplicate", label: "Duplicate", icon: Copy, run: () => void duplicate(), hidden: !h.canWrite },
+    { key: "hold", label: "Put on hold", icon: PauseCircle, run: () => setHolding(true), hidden: !h.canWrite || !h.canHold || archived },
     archived
       ? { key: "restore", label: "Restore", icon: ArchiveRestore, run: () => void restore(), hidden: !h.canWrite }
       : { key: "archive", label: "Archive", icon: Archive, run: () => void archive(), hidden: !h.canWrite },
@@ -170,6 +175,10 @@ export function DealActions({ row, variant, ...h }: { row: DealActionRow; varian
         </div>
       )}
 
+      {holding && <HoldDialog name={label(row)} onClose={() => setHolding(false)} onHold={async (reason, until) => {
+        await sendJson(`/api/deals/${row.id}/hold`, "POST", { reason, until });
+        setHolding(false); h.onChanged(); setToast("On hold.");
+      }} />}
       {channel && (
         <ShareDialog
           id={row.id} name={label(row)} channel={channel}

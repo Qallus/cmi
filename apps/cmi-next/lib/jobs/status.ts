@@ -20,6 +20,7 @@ export const JOB_STATUS_META: Record<JobStatus, JobStatusMeta> = {
   active_budget:           { status: "active_budget",           label: "Active Budget",            tone: "accent",  bt: "Presale",  open: true },
   pre_construction_design: { status: "pre_construction_design", label: "Pre-Construction / Design", tone: "accent", bt: "Presale",  open: true },
   active_project:          { status: "active_project",          label: "Active Project",           tone: "success", bt: "Open",     open: true },
+  punchlist:               { status: "punchlist",               label: "Punchlist",                tone: "info",    bt: "Open",     open: true },
   warranty:                { status: "warranty",                label: "Warranty",                 tone: "warning", bt: "Warranty", open: true },
   closed:                  { status: "closed",                  label: "Closed",                   tone: "muted",   bt: "Closed",   open: false },
   long_lead:               { status: "long_lead",               label: "Long Lead",                tone: "warning", bt: "Presale",  open: true },

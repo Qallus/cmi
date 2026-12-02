@@ -118,7 +118,7 @@ export function matchHeaders(headers: string[], target: RecordTarget): { keys: (
 // ─── Value coercion (used client-side for preview, server-side as the authority) ──
 const ENUM_ALIASES: Record<string, string> = {
   precon: "pre_construction_design", pre_con: "pre_construction_design", pre_construction: "pre_construction_design",
-  design: "pre_construction_design", budget: "active_budget", active: "active_project", in_progress: "active_project",
+  design: "pre_construction_design", budget: "active_budget", active: "active_project", in_progress: "active_project", punch_list: "punchlist", punch: "punchlist",
   lead: "opportunity", complete: "closed", completed: "closed", lost: "not_moving_forward",
   fixed: "fixed_price", cost_plus: "open_book", open: "open_book",
 };

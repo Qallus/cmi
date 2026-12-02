@@ -11,11 +11,13 @@ import { api, loadPunchMeta, type PunchMeta } from "./shared";
 import { PunchListCard } from "./punch-list-card";
 import { ListDialog } from "./list-dialog";
 
-export function PunchListPanel({ parentType, parentId, parentLabel, heading = true }: {
+export function PunchListPanel({ parentType, parentId, parentLabel, heading = true, onAllDone }: {
   parentType: PunchParentType;
   parentId: string;
   parentLabel: string;
   heading?: boolean;
+  /** Called when the last open item is checked off. */
+  onAllDone?: () => void;
 }) {
   const [meta, setMeta] = React.useState<PunchMeta | null>(null);
   const [lists, setLists] = React.useState<PunchList[] | null>(null);
@@ -36,6 +38,13 @@ export function PunchListPanel({ parentType, parentId, parentLabel, heading = tr
     }
   }, [parentType, parentId, showArchived]);
   React.useEffect(() => { void load(); }, [load]);
+
+  // Ask the server, so an item someone else just added counts.
+  async function itemDone() {
+    if (!onAllDone) return;
+    const now = await api<PunchList[]>(`/api/punch-lists?parent_type=${parentType}&parent_id=${parentId}`).catch(() => null);
+    if (now?.some((l) => l.items.length) && now.every((l) => l.items.every((i) => i.completed_at))) onAllDone();
+  }
 
   const parent = { type: parentType, id: parentId, label: parentLabel, href: "" };
   const open = lists?.reduce((n, l) => n + l.items.filter((i) => !i.completed_at).length, 0) ?? 0;
@@ -74,6 +83,7 @@ export function PunchListPanel({ parentType, parentId, parentLabel, heading = tr
           onChanged={(next) => setLists((prev) => prev?.map((x) => (x.id === next.id ? next : x)) ?? prev)}
           onRemoved={(id) => setLists((prev) => (showArchived ? prev : prev?.filter((x) => x.id !== id)) ?? prev)}
           onMetaChanged={() => void loadPunchMeta(true).then(setMeta)}
+          onItemDone={() => void itemDone()}
         />
       ))}
 

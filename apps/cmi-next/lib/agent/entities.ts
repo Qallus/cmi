@@ -100,7 +100,7 @@ export const ENTITIES: AgentEntity[] = [
     fields: [
       { name: "job_name", type: "string", desc: "Unique job name", required: true },
       { name: "job_number", type: "string", desc: "Auto-assigned YY_###_Name. Do not set.", readonly: true },
-      { name: "status", type: "enum", desc: "Job status", enumValues: ["draft", "opportunity", "active_budget", "pre_construction_design", "active_project", "warranty", "closed", "long_lead", "not_moving_forward", "on_hold", "cancelled"] },
+      { name: "status", type: "enum", desc: "Job status", enumValues: ["draft", "opportunity", "active_budget", "pre_construction_design", "active_project", "punchlist", "warranty", "closed", "long_lead", "not_moving_forward", "on_hold", "cancelled"] },
       { name: "job_type_id", type: "string", desc: "Job type id" },
       { name: "job_group_id", type: "string", desc: "Job group id" },
       { name: "related_opportunity_id", type: "string", desc: "Source opportunity id" },

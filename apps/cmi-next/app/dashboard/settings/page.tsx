@@ -15,6 +15,8 @@ import { InspectionSettingsPanel } from "@/components/inspections/inspection-set
 import { SettingsTabs } from "./settings-tabs";
 import { YellowBusPanel } from "@/components/yellow-bus/yellow-bus-panel";
 import { canUseYellowBus } from "@/lib/yellow-bus/access";
+import { WarrantySettingsPanel } from "@/components/jobs/job-warranty-panel";
+import { loadWarrantySettings } from "@/lib/jobs/warranty-data";
 import { DashboardSettingsPanel } from "@/components/dashboard/home/dashboard-settings-panel";
 
 export const metadata = { title: "Settings — CMI Dashboard" };
@@ -224,6 +226,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     </div>
   );
 
+  const warrantyOn = flags.some((f) => f.key === "job_lifecycle" && f.enabled);
   return (
     <div className="p-4 md:p-6">
       <div className="mb-5">
@@ -234,6 +237,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <SettingsTabs initialTab={tab} panels={{
         general, features, scheduling, claude, sidebar, extension, credentials,
         dashboard: <DashboardSettingsPanel flagOn={flags.some((f) => f.key === "dashboard_v2" && f.enabled)} canSetDefault={staff?.role_slug === "super_admin"} />,
+        warranty: <WarrantySettingsPanel flagOn={warrantyOn} initial={warrantyOn ? await loadWarrantySettings() : null} canEdit={staff?.role_slug === "super_admin"} />,
         "yellow-bus": yellowBus ? <YellowBusPanel /> : undefined,
       }} />
     </div>

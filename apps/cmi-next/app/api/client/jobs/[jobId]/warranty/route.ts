@@ -10,7 +10,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ job
     const { jobId } = await params;
     await assertJobAccess(contact.id, jobId);
     const [perms, job] = await Promise.all([getJobPerms(contact.id, jobId), getClientJob(contact.id, jobId)]);
-    if (!job || !clientCanSubmitWarranty(perms, job.status)) return NextResponse.json({ error: "Warranty submissions are not enabled for your account." }, { status: 403 });
+    if (!job || !clientCanSubmitWarranty(perms, job.status, job.warranty_covered)) return NextResponse.json({ error: "Warranty submissions are not enabled for your account." }, { status: 403 });
 
     const body = await request.json() as { request_title?: string; request_description?: string; category?: string; location_in_home?: string; priority?: string; photos?: string[] };
     if (!body?.request_title?.trim()) return NextResponse.json({ error: "A title is required." }, { status: 400 });

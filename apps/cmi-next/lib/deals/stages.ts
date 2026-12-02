@@ -23,12 +23,15 @@ export const DEAL_STAGE_META: Record<DealStage, DealStageMeta> = {
   proposal:     { stage: "proposal",     label: "Proposal",      sublabel: "Sent to client",tone: "accent",  order: 5, open: true },
   negotiation:  { stage: "negotiation",  label: "Negotiation",   sublabel: "Terms",         tone: "warning", order: 6, open: true },
   closed_won:   { stage: "closed_won",   label: "Closed Won",    sublabel: "To Pre-Con",    tone: "success", order: 7, open: false },
-  lost_on_hold: { stage: "lost_on_hold", label: "Lost / On Hold",sublabel: "From any stage",tone: "danger",  order: 99, open: false },
+  lost_on_hold: { stage: "lost_on_hold", label: "Lost",          sublabel: "From any stage",tone: "danger",  order: 99, open: false },
+  // Set with Put on hold, not picked from a stage list; lives on its own page.
+  on_hold:      { stage: "on_hold",      label: "On Hold",       sublabel: "Paused",        tone: "warning", order: 98, open: false },
 };
 
 // Ordered stages for the List view / progression reasoning. The terminal
 // lost_on_hold sorts last.
 export const DEAL_STAGES: DealStage[] = Object.values(DEAL_STAGE_META)
+  .filter((m) => m.stage !== "on_hold")
   .sort((a, b) => a.order - b.order)
   .map((m) => m.stage);
 
@@ -103,6 +106,7 @@ export const DEAL_STAGE_CHECKLIST: Record<DealStage, ChecklistItem[]> = {
     { key: "won_agreement", label: "Agreement signed", required: true },
     { key: "won_precon", label: "Pre-Con record created" },
   ],
+  on_hold: [],
   lost_on_hold: [
     { key: "lost_reason_logged", label: "Reason recorded", required: true },
   ],

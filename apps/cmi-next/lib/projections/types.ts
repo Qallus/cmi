@@ -6,7 +6,7 @@ export type AllocationState = "balanced" | "under" | "over";
 export type ActualsSource = "cmi_invoices" | "external";
 
 // Job statuses included by "Add all active jobs".
-export const ACTIVE_JOB_STATUSES = ["active_project", "pre_construction_design"];
+export const ACTIVE_JOB_STATUSES = ["active_project", "punchlist", "pre_construction_design"];
 
 export const PROJECTION_STATUS_META: Record<ProjectionStatus, { label: string; tone: "success" | "accent" | "info" | "warning" | "default" }> = {
   contracted:      { label: "Contracted",      tone: "success" },

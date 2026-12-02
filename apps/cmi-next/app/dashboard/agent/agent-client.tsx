@@ -238,7 +238,7 @@ export function AgentClient({ configured }: { configured: boolean }) {
                                 {action.kind === "delete" ? <AlertTriangle className="h-4 w-4 text-destructive" /> : <Send className="h-4 w-4 text-accent" />}
                                 {action.summary}
                               </div>
-                              {action.kind === "send" && action.body && (
+                              {(action.kind === "send" || action.kind === "mcp") && action.body && (
                                 <div className="mt-2 rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
                                   {action.subject && <div className="font-medium text-foreground">{action.subject}</div>}
                                   <div className="whitespace-pre-wrap">{action.body}</div>
@@ -251,8 +251,8 @@ export function AgentClient({ configured }: { configured: boolean }) {
                               ) : (
                                 <div className="mt-2 flex gap-2">
                                   <Button size="sm" variant={action.kind === "delete" ? "destructive" : "accent"} disabled={st.state === "running"} onClick={() => confirmAction(action)}>
-                                    {st.state === "running" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : action.kind === "delete" ? <Trash2 className="h-3.5 w-3.5" /> : <Send className="h-3.5 w-3.5" />}
-                                    {action.kind === "delete" ? "Confirm delete" : "Confirm & send"}
+                                    {st.state === "running" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : action.kind === "delete" ? <Trash2 className="h-3.5 w-3.5" /> : (action.kind === "mcp" ? <Check className="h-3.5 w-3.5" /> : <Send className="h-3.5 w-3.5" />)}
+                                    {action.kind === "delete" ? "Confirm delete" : action.kind === "mcp" ? "Confirm" : "Confirm & send"}
                                   </Button>
                                   <Button size="sm" variant="outline" disabled={st.state === "running"} onClick={() => dismissAction(action.id)}>Dismiss</Button>
                                 </div>

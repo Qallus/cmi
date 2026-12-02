@@ -119,6 +119,7 @@ export function allocation(remaining: number, futureProjected: number): { unallo
 export function statusFromJob(jobStatus: string | null | undefined): ProjectionStatus {
   switch (jobStatus) {
     case "active_project":
+    case "punchlist":
     case "warranty":
     case "closed":
       return "contracted";

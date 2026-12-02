@@ -1,13 +1,14 @@
 // Data-access layer for the Pipeline (deals) early funnel. All access goes
 // through the service-role client (RLS is deny-by-default; role gating lives in
 // the API routes), matching lib/pipeline/data.ts.
+import { bringBackTo } from "@/lib/jobs/lifecycle";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { dealValueMid, formatDealRange, hasRange } from "./value";
 import { createOpportunity, getOpportunity, setOpportunityArchived, notePreconMove, liveJobOppIds } from "@/lib/pipeline/data";
 import { linkDealToOpportunity } from "@/lib/projections/links";
 import { geocodeAddress } from "@/lib/jobs/geocode";
 import { notifyDealOwner, notifyTaskAssignee } from "@/lib/notifications/assignments";
-import { requiredFieldsForStage, DEAL_STAGE_META } from "./stages";
+import { requiredFieldsForStage, DEAL_STAGE_META, DEAL_STAGES } from "./stages";
 import { isPipelineNumber, nameFromTitle, titleFor } from "./numbering";
 import type {
   Actor, Activity, ActivityDraft, Deal, DealChecklistItem, DealChecklistProgress, DealDraft, DealSourceType,
@@ -18,7 +19,7 @@ import type {
 function sanitizeDraft<T extends Record<string, unknown>>(draft: Partial<T>): Partial<T> {
   const clone = { ...draft } as Record<string, unknown>;
   // Archive state moves through archiveDeal/unarchiveDeal, never a PATCH body.
-  for (const k of ["id", "opportunity_id", "job_number", "created_at", "updated_at", "archived_at", "archived_by"]) delete clone[k];
+  for (const k of ["id", "opportunity_id", "job_number", "created_at", "updated_at", "archived_at", "archived_by", "on_hold_at", "on_hold_reason", "on_hold_until", "on_hold_from"]) delete clone[k];
   return clone as Partial<T>;
 }
 
@@ -81,6 +82,7 @@ export async function updateDeal(id: string, patch: Partial<DealDraft>, actor?: 
   const previousOwner = "owner_id" in patch
     ? (await supabase.from("deals").select("owner_id").eq("id", id).maybeSingle()).data?.owner_id ?? null
     : undefined;
+  if (patch.stage === "on_hold") throw new StageChangeError("Use Put on hold, so the reason is kept.");
   const clean = sanitizeDraft(patch);
   const finalPatch = addressTouched ? await withGeocode({ ...clean, latitude: null, longitude: null }) : clean;
   if (actor?.id) (finalPatch as Record<string, unknown>).updated_by = actor.id;
@@ -240,6 +242,8 @@ export async function changeStage(
   const current = await getDeal(id);
   if (!current) throw new StageChangeError("Deal not found.", [], 404);
 
+  if (to === "on_hold") throw new StageChangeError("Use Put on hold, so the reason is kept.");
+
   const merged = { ...current, ...patch } as Deal;
   const missing = requiredFieldsForStage(to).filter((f) => {
     const v = merged[f];
@@ -263,6 +267,10 @@ export async function changeStage(
 
   const from = current.stage;
   const updated = await updateDeal(id, { ...sanitizeDraft(patch), stage: to }, actor);
+  if (from === "on_hold") {
+    await getSupabaseAdmin().from("deals").update(HOLD_CLEARED).eq("id", id);
+    Object.assign(updated, HOLD_CLEARED);
+  }
   await recordStageChange(id, updated.job_number, from, to, actor, note);
 
   if (leavingWon && opp && !opp.archived_at) {
@@ -280,6 +288,37 @@ export async function changeStage(
     await notePreconMove(opp.id, opp.job_number, opp.stage, opp.stage, actor, "Back from the Pipeline (Closed Won again)");
   }
   return updated;
+}
+
+const HOLD_CLEARED = { on_hold_at: null, on_hold_reason: null, on_hold_until: null, on_hold_from: null };
+
+/** Put a deal on hold: it leaves the Pipeline board for the On Hold page. */
+export async function holdDeal(id: string, input: { reason: string; until?: string | null }, actor?: Actor): Promise<Deal> {
+  const reason = input.reason.trim().slice(0, 500);
+  if (!reason) throw new StageChangeError("Give a reason for putting this deal on hold.");
+  const current = await getDeal(id);
+  if (!current) throw new StageChangeError("Deal not found.", [], 404);
+  if (current.stage === "on_hold") throw new StageChangeError("This deal is already on hold.", [], 409);
+  if (current.stage === "closed_won") throw new StageChangeError("This deal has moved to Pre-Con, so it can't be put on hold here.", [], 409);
+  const { data, error } = await getSupabaseAdmin().from("deals").update({
+    stage: "on_hold", on_hold_at: new Date().toISOString(), on_hold_reason: reason, on_hold_until: input.until ?? null, on_hold_from: current.stage,
+    updated_by: actor?.id ?? null,
+  }).eq("id", id).eq("stage", current.stage).select().maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new StageChangeError("This deal just changed. Reload and try again.", [], 409);
+  await recordStageChange(id, current.job_number, current.stage, "on_hold", actor, reason);
+  return data as Deal;
+}
+
+/** On Hold → where the deal was, or `stage`. */
+export async function bringBackDeal(id: string, stage: string | null, actor?: Actor): Promise<Deal> {
+  const deal = await getDeal(id);
+  if (!deal) throw new StageChangeError("Deal not found.", [], 404);
+  if (deal.stage !== "on_hold") throw new StageChangeError("This deal isn't on hold.", [], 409);
+  const allowed = DEAL_STAGES.filter((s) => DEAL_STAGE_META[s].open);
+  if (stage && !allowed.includes(stage as DealStage)) throw new StageChangeError("A deal can't be brought back to that stage.");
+  const to = (stage ?? bringBackTo(deal.on_hold_from, allowed, "new_working")) as DealStage;
+  return changeStage(id, to, {}, actor, "Brought back from On Hold");
 }
 
 async function recordStageChange(

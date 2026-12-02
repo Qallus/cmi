@@ -6,7 +6,7 @@ import { clientCan, clientCanSubmitWarranty } from "./permissions";
 
 export type ClientTab = { slug: string; label: string };
 
-export function clientTabsFor(job: { status: string; permissions: Record<string, boolean> }, hasPunch: boolean): ClientTab[] {
+export function clientTabsFor(job: { status: string; warranty_covered?: boolean; permissions: Record<string, boolean> }, hasPunch: boolean): ClientTab[] {
   const p = job.permissions;
   const tabs: ClientTab[] = [
     { slug: "overview", label: "Overview" },
@@ -23,6 +23,6 @@ export function clientTabsFor(job: { status: string; permissions: Record<string,
   if (clientCan(p, "price_summary") || clientCan(p, "invoices")) tabs.push({ slug: "financials", label: "Financials" });
   tabs.push({ slug: "change-orders", label: "Change Orders" });
   if (clientCan(p, "messages")) tabs.push({ slug: "messages", label: "Messages" });
-  if (clientCanSubmitWarranty(p, job.status)) tabs.push({ slug: "warranty", label: "Warranty" });
+  if (clientCanSubmitWarranty(p, job.status, job.warranty_covered)) tabs.push({ slug: "warranty", label: "Warranty" });
   return tabs;
 }

@@ -20,7 +20,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 
 // A single job's detail pages (…/jobs/<id>/…), excluding the list/new/map routes.
 function isJobDetailPath(pathname: string): boolean {
-  return /^\/dashboard\/jobs\/[^/]+/.test(pathname) && !/^\/dashboard\/jobs\/(new|map|new-from-template|client-engagement)(\/|$)/.test(pathname);
+  return /^\/dashboard\/jobs\/[^/]+/.test(pathname) && !/^\/dashboard\/jobs\/(new|map|new-from-template|client-engagement|on-hold|warranty)(\/|$)/.test(pathname);
 }
 
 // A single deal's detail page (…/pipeline/<id>) — collapse the sidebar to a rail

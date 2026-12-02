@@ -6,6 +6,9 @@ import type { JobListRow } from "@/lib/jobs/data";
 import type { JobType } from "@/lib/jobs/types";
 import { JobsListClient } from "./jobs-list-client";
 import { getSessionStaff } from "@/lib/auth/server-session";
+import { isFeatureEnabled } from "@/lib/flags";
+import { jobTabCounts, LIFECYCLE_FLAG } from "@/lib/jobs/lifecycle";
+import { arizonaToday } from "@/lib/jobs/warranty";
 
 export const metadata = { title: "Jobs — CMI Dashboard" };
 export const dynamic = "force-dynamic";
@@ -26,7 +29,12 @@ export default async function JobsPage() {
   } catch {
     // empty fallback
   }
-  const report = computeJobReport(rows, new Date().toISOString().slice(0, 10));
+  const lifecycle = await isFeatureEnabled(LIFECYCLE_FLAG);
+  const counts = jobTabCounts(rows);
+  // Held jobs have their own page and aren't counted here.
+  if (lifecycle) rows = rows.filter((j) => j.status !== "on_hold");
+  const today = arizonaToday();
+  const report = computeJobReport(rows, today);
   const staff = await getSessionStaff();
-  return <JobsListClient initialRows={rows} types={types} staffNames={staffNames} report={report} role={staff?.role_slug ?? null} />;
+  return <JobsListClient initialRows={rows} types={types} staffNames={staffNames} report={report} role={staff?.role_slug ?? null} lifecycle={lifecycle ? { counts, today } : null} />;
 }

@@ -1,6 +1,7 @@
 // OpenAI-compatible tool (function) definitions for Bolt + the dispatcher that
 // executes them. Reads/creates/updates run inline; deletes and sends are staged
 // as pending actions for the staff member to confirm.
+import { bridgeAllowed, confirmCmiTool, findCmiTools, MCP_BRIDGE_DEFS, useCmiTool as runCmiTool } from "./mcp-bridge";
 import { ENTITIES, getEntity } from "./entities";
 import { PUNCH_TOOL_DEF, executePunchPending, stagePunchList } from "@/lib/punch/bolt";
 import { canWritePunch } from "@/lib/punch/types";
@@ -210,6 +211,7 @@ export async function toolDefsFor(ctx: StaffContext): Promise<any[]> {
   const defs = canWritePunch(ctx.role) ? [...TOOL_DEFS, PUNCH_TOOL_DEF] : [...TOOL_DEFS];
   if (dealArchiveAllowed(ctx)) defs.push(FIND_ARCHIVED_DEALS_DEF, RESTORE_DEAL_DEF);
   if (await eventToolsAllowed(ctx)) defs.push(...EVENT_TOOL_DEFS);
+  if (await bridgeAllowed(ctx)) defs.push(...MCP_BRIDGE_DEFS);
   return (await projectionsAllowed(ctx)) ? [...defs, PROJECTIONS_TOOL_DEF] : defs;
 }
 
@@ -265,6 +267,18 @@ export async function dispatchTool(name: string, args: Record<string, unknown>, 
         const r = await runEventTool(name, args, ctx);
         const ok = !("error" in r);
         return { result: r, activity: act(ok ? `Events: ${name.replace(/_/g, " ")}` : String(r.error), ok) };
+      }
+
+      case "find_cmi_tool": {
+        const r = await findCmiTools(String(args.keywords ?? ""), ctx);
+        return { result: r, activity: act(r.error ? String(r.error) : `Looked for a CMI tool: ${String(args.keywords ?? "")}`, !r.error) };
+      }
+
+      case "use_cmi_tool": {
+        const tool = String(args.name ?? "");
+        const r = await runCmiTool(tool, (args.args as Record<string, unknown>) ?? {}, ctx);
+        const label = tool.replace(/^cmi_/, "").replace(/_/g, " ");
+        return { ...r, activity: act(r.result.error ? String(r.result.error) : r.pending ? `Staged: ${r.pending.summary}` : `Used ${label}`, !r.result.error) };
       }
 
       case "find_archived_deals": {
@@ -383,6 +397,7 @@ export async function executePending(action: PendingAction, ctx: StaffContext): 
   if (action.kind === "delete" && action.entity && action.recordId) {
     return deleteRecord(action.entity, action.recordId, ctx);
   }
+  if (action.kind === "mcp") return confirmCmiTool(String(action.id), ctx);
   if (action.kind === "punch_list" && action.punch) {
     return executePunchPending(action.punch, ctx);
   }

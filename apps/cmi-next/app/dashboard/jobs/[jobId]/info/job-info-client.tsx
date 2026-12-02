@@ -12,6 +12,8 @@ import { AddressAutocomplete } from "@/components/ui/address-autocomplete";
 import { SearchableSelect, SearchableMultiSelect } from "@/components/ui/searchable-select";
 import { cn } from "@/lib/utils";
 import { ALL_JOB_STATUSES, JOB_STATUS_META } from "@/lib/jobs/status";
+import { statusChoices } from "@/lib/jobs/lifecycle";
+import { HoldDialog, ParkDialog, sendJson } from "@/components/jobs/move-dialogs";
 import { JOB_TEAM_ROLES, jobTeamRole, jobTeamRoleValue, type JobTeamRole } from "@/lib/jobs/team-roles";
 
 // Job Type is limited to these two; the finer scope lives in Job Group.
@@ -37,7 +39,7 @@ type StaffOpt = { id: string; label: string; role: string };
 const input = "h-9 w-full rounded-md border border-border bg-background px-3 text-sm outline-none focus:border-accent";
 
 
-export function JobInfoClient({ job, types, groups, inspections = null }: { job: JobWithRelations; types: JobType[]; groups: JobGroup[]; inspections?: InspectionsProp }) {
+export function JobInfoClient({ job, types, groups, inspections = null, lifecycle = false }: { job: JobWithRelations; types: JobType[]; groups: JobGroup[]; inspections?: InspectionsProp; lifecycle?: boolean }) {
   const [tab, setTab] = React.useState<TabKey>("details");
   const [contacts, setContacts] = React.useState<Contact[]>([]);
   const [staff, setStaff] = React.useState<StaffOpt[]>([]);
@@ -63,7 +65,7 @@ export function JobInfoClient({ job, types, groups, inspections = null }: { job:
 
       <div className="flex-1 overflow-auto p-4 md:p-6">
         <div className="max-w-5xl">
-          {tab === "details" && <DetailsTab job={job} types={types} groups={groups} inspections={inspections} />}
+          {tab === "details" && <DetailsTab job={job} types={types} groups={groups} inspections={inspections} lifecycle={lifecycle} />}
           {tab === "clients" && <ClientsTab job={job} contacts={contacts} />}
           {tab === "internal" && <InternalTab job={job} staff={staff} />}
           {tab === "vendors" && <VendorsTab job={job} contacts={contacts} />}
@@ -90,7 +92,8 @@ function toDetails(job: Job) {
   };
 }
 
-function DetailsTab({ job, types, groups, inspections }: { job: JobWithRelations; types: JobType[]; groups: JobGroup[]; inspections: InspectionsProp }) {
+function DetailsTab({ job, types, groups, inspections, lifecycle }: { job: JobWithRelations; types: JobType[]; groups: JobGroup[]; inspections: InspectionsProp; lifecycle: boolean }) {
+  const [dialog, setDialog] = React.useState<null | "hold" | "long_lead" | "not_moving_forward">(null);
   const [d, setD] = React.useState(() => toDetails(job));
   // The inspection fields are only sent while the feature is on (the columns arrive with its migration).
   const { jurisdiction_code, inspection_scope, inspection_conditions, ...rest } = d;
@@ -124,16 +127,25 @@ function DetailsTab({ job, types, groups, inspections }: { job: JobWithRelations
         {job.related_lead_id && <Link href={`/dashboard/contacts?focus=${job.related_lead_id}`} className="font-medium text-accent hover:underline">Lead</Link>}
         <div className="flex-1" />
         <PinControl recordType="job" recordId={job.id} />
+        {lifecycle && job.status !== "on_hold" && <Button size="sm" variant="outline" onClick={() => setDialog("hold")}>Put on hold</Button>}
+        {lifecycle && job.status === "on_hold" && <Link href="/dashboard/jobs/on-hold" className="font-medium text-accent hover:underline">On hold: bring back</Link>}
+        {lifecycle && <Button size="sm" variant="outline" onClick={() => setDialog("long_lead")}>Move to Long Lead</Button>}
+        {lifecycle && <Button size="sm" variant="outline" onClick={() => setDialog("not_moving_forward")}>Not moving forward</Button>}
         <Button size="sm" variant="outline" disabled={movingBack} onClick={() => void moveBackToPrecon()} title="Archive this Job and put the project back in Pre-Con">
           <Undo2 className="h-3.5 w-3.5" /> {movingBack ? "Moving…" : "Move back to Pre-Con"}
         </Button>
       </div>
+      {dialog === "hold" && <HoldDialog name={job.job_name} onClose={() => setDialog(null)} onHold={async (hold_reason, hold_until) => {
+        await sendJson(`/api/jobs/${job.id}`, "PATCH", { status: "on_hold", hold_reason, hold_until });
+        window.location.href = "/dashboard/jobs/on-hold";
+      }} />}
+      {(dialog === "long_lead" || dialog === "not_moving_forward") && <ParkDialog jobId={job.id} name={job.job_name} to={dialog} onClose={() => setDialog(null)} onDone={(id) => { window.location.href = `/dashboard/sales/${id}`; }} />}
       <Section title="Job">
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Job Name" className="sm:col-span-2"><input className={input} value={d.job_name} onChange={(e) => setD({ ...d, job_name: e.target.value })} /></Field>
           <Field label="Prefix"><input className={input} value={d.prefix} onChange={(e) => setD({ ...d, prefix: e.target.value })} /></Field>
           <Field label="Job Color"><input type="color" className="h-9 w-16 rounded-md border border-border bg-background" value={d.job_color} onChange={(e) => setD({ ...d, job_color: e.target.value })} /></Field>
-          <Field label="Status"><Select value={d.status} onChange={(e) => setD({ ...d, status: e.target.value as JobStatus })}>{ALL_JOB_STATUSES.map((s) => <option key={s} value={s}>{JOB_STATUS_META[s].label}</option>)}</Select></Field>
+          <Field label="Status"><Select value={d.status} onChange={(e) => setD({ ...d, status: e.target.value as JobStatus })}>{statusChoices(ALL_JOB_STATUSES, lifecycle, job.status).map((s) => <option key={s} value={s}>{JOB_STATUS_META[s].label}</option>)}</Select></Field>
           <Field label="Job Type"><Select value={d.job_type_id} onChange={(e) => setD({ ...d, job_type_id: e.target.value })}><option value="">— Select —</option>{types.filter((t) => JOB_TYPE_NAMES.includes(t.name)).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</Select></Field>
           <Field label="Job Group"><Select value={d.job_group_id} onChange={(e) => setD({ ...d, job_group_id: e.target.value })}><option value="">— None —</option>{groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</Select></Field>
           <Field label="Contract Type"><Select value={d.contract_type} onChange={(e) => setD({ ...d, contract_type: e.target.value })}><option value="">— Select —</option>{CONTRACT_TYPES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</Select></Field>

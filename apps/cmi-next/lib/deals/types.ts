@@ -12,7 +12,8 @@ export type DealStage =
   | "proposal"
   | "negotiation"
   | "closed_won"
-  | "lost_on_hold";
+  | "lost_on_hold"
+  | "on_hold";
 
 // Where a deal was created from (used to avoid double-converting a source).
 export type DealSourceType =
@@ -67,6 +68,12 @@ export type Deal = {
   next_action_owner_id: string | null;
 
   lost_reason: string | null;
+
+  // On Hold (2026-12-02_job_lifecycle.sql). Set by holdDeal / changeStage only.
+  on_hold_at?: string | null;
+  on_hold_reason?: string | null;
+  on_hold_until?: string | null;
+  on_hold_from?: string | null;
 
   notes: string | null;
   tags: string[] | null;
