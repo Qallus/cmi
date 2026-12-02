@@ -1,14 +1,17 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
-import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
+import { AuthError } from "@/lib/auth/require-admin";
+import { assertAccountChange, requireAccountManager } from "@/lib/users/guard";
 import { normalizeUser } from "@/lib/users/data";
 import { generateInviteLink, sendInviteEmail } from "@/lib/email/invite";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    await requireAdmin(request);
+    const { staff } = await requireAccountManager(request);
     const { id } = await params;
     const supabase = getSupabaseAdmin();
+    const { data: target } = await supabase.from("staff_users").select("role_slug").eq("id", id).maybeSingle();
+    assertAccountChange(staff.role_slug, target?.role_slug ?? null);
     const timestamp = new Date().toISOString();
 
     const { data: user, error: userError } = await supabase

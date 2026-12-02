@@ -1,0 +1,116 @@
+"use client";
+
+// The Yellow Bus slide-out: everything about one tool, or the add/edit form.
+import * as React from "react";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input, Textarea } from "@/components/ui/input";
+import { SidePanel } from "@/components/ui/side-panel";
+import { CATEGORIES, type YellowBusItem } from "@/lib/yellow-bus/rules";
+import { api, CopyButton, LoginLink, Secret } from "./item-card";
+
+function Line({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-1 border-b border-border py-3 text-sm last:border-0 sm:grid-cols-[130px_1fr]">
+      <span className="text-xs text-muted-foreground sm:pt-1">{label}</span>
+      <div className="flex min-w-0 items-center gap-2">{children}</div>
+    </div>
+  );
+}
+
+export function DetailsPanel({ item, onClose, onEdit }: { item: YellowBusItem; onClose: () => void; onEdit: () => void }) {
+  return (
+    <SidePanel title={item.name} subtitle={item.tagline ?? undefined} onClose={onClose} footer={
+      <div className="flex justify-between gap-2">{item.login_url ? <LoginLink url={item.login_url} /> : <span />}<Button variant="accent" size="sm" onClick={onEdit}>Edit</Button></div>
+    }>
+      {item.description ? <p className="mb-3 whitespace-pre-line text-sm leading-relaxed">{item.description}</p> : null}
+      <Line label="Login page">{item.login_url ? <><span className="min-w-0 flex-1 break-all">{item.login_url}</span><CopyButton value={item.login_url} label="login page" /></> : <span className="text-muted-foreground">Not added yet</span>}</Line>
+      <Line label="Username">{item.username ? <><span className="min-w-0 flex-1 break-all">{item.username}</span><CopyButton value={item.username} label="username" /></> : <span className="text-muted-foreground">Not saved yet</span>}</Line>
+      <Line label="Password"><Secret itemId={item.id} field="password" has={item.has_password} /></Line>
+      <Line label="2FA">{item.two_factor ?? <span className="text-muted-foreground">None noted</span>}</Line>
+      <Line label="MCP connector">{item.mcp_url ? <><span className="min-w-0 flex-1 break-all">{item.mcp_url}</span><CopyButton value={item.mcp_url} label="MCP connector" /></> : <span className="text-muted-foreground">None</span>}</Line>
+      {item.mcp_note ? <Line label="MCP notes"><span className="whitespace-pre-line">{item.mcp_note}</span></Line> : null}
+      {item.owner_note ? <Line label="Account holder"><span className="whitespace-pre-line">{item.owner_note}</span></Line> : null}
+      <Line label="Secure notes"><Secret itemId={item.id} field="notes" has={item.has_notes} multiline /></Line>
+    </SidePanel>
+  );
+}
+
+const TEXT = ["name", "category", "tagline", "description", "login_url", "username", "two_factor", "mcp_url", "mcp_note", "owner_note"] as const;
+type Form = Record<(typeof TEXT)[number], string>;
+
+function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return <label className="block space-y-1.5 text-sm"><span className="font-medium">{label}</span>{children}{hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}</label>;
+}
+
+export function ItemForm({ item, categories, keyReady, onClose, onSaved }: {
+  item: YellowBusItem | null; categories: string[]; keyReady: boolean; onClose: () => void; onSaved: (i: YellowBusItem) => void;
+}) {
+  const [form, setForm] = React.useState<Form>(() => Object.fromEntries(TEXT.map((k) => [k, item?.[k] ?? (k === "category" ? "Other" : "")])) as Form);
+  const [password, setPassword] = React.useState("");
+  const [notes, setNotes] = React.useState("");
+  const [clearPassword, setClearPassword] = React.useState(false);
+  const [clearNotes, setClearNotes] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const bind = (k: keyof Form) => ({ value: form[k], onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value })) });
+
+  async function save() {
+    setBusy(true);
+    setError(null);
+    const body: Record<string, unknown> = { ...form };
+    if (password) body.password = password; else if (clearPassword) body.password = "";
+    if (notes) body.secure_notes = notes; else if (clearNotes) body.secure_notes = "";
+    try {
+      const r = await api<{ item: YellowBusItem }>(item ? `/api/yellow-bus/items/${item.id}` : "/api/yellow-bus/items", item ? "PATCH" : "POST", body);
+      onSaved(r.item);
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+    }
+  }
+
+  const clearBox = (has: boolean | undefined, on: boolean, set: (v: boolean) => void, label: string) => has ? (
+    <label className="flex items-center gap-2 text-xs text-muted-foreground"><input type="checkbox" checked={on} onChange={(e) => set(e.target.checked)} /> Remove the saved {label}</label>
+  ) : null;
+
+  return (
+    <SidePanel title={item ? `Edit ${item.name}` : "Add tool"} onClose={onClose} wide footer={
+      <div className="flex items-center justify-end gap-2">
+        {error ? <span role="alert" className="mr-auto text-sm text-destructive">{error}</span> : null}
+        <Button variant="ghost" onClick={onClose}>Cancel</Button>
+        <Button variant="accent" disabled={busy || !form.name.trim()} onClick={() => void save()}>{busy ? <Loader2 className="size-4 animate-spin" /> : null} Save</Button>
+      </div>
+    }>
+      <div className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Name"><Input {...bind("name")} maxLength={120} /></Field>
+          <Field label="Category"><Input {...bind("category")} list="yellow-bus-categories" maxLength={60} /></Field>
+        </div>
+        <datalist id="yellow-bus-categories">{[...new Set([...CATEGORIES, ...categories])].map((c) => <option key={c} value={c} />)}</datalist>
+        <Field label="Tagline"><Input {...bind("tagline")} maxLength={120} placeholder="Vector Database" /></Field>
+        <Field label="What it does and why we use it"><Textarea {...bind("description")} maxLength={2000} rows={4} /></Field>
+        <Field label="Login page"><Input {...bind("login_url")} type="url" maxLength={500} placeholder="https://" /></Field>
+        <Field label="Username"><Input {...bind("username")} maxLength={200} autoComplete="off" /></Field>
+        <div className="space-y-1.5">
+          <Field label="Password" hint={!keyReady ? "Needs YELLOW_BUS_KEY in Coolify first." : item?.has_password ? "Leave blank to keep the saved password." : "Stored encrypted."}>
+            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" maxLength={500} disabled={!keyReady} />
+          </Field>
+          {clearBox(item?.has_password, clearPassword, setClearPassword, "password")}
+        </div>
+        <Field label="2FA"><Input {...bind("two_factor")} maxLength={200} placeholder="MS Authenticator" /></Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="MCP connector URL"><Input {...bind("mcp_url")} type="url" maxLength={500} placeholder="https://" /></Field>
+          <Field label="Account holder"><Input {...bind("owner_note")} maxLength={500} /></Field>
+        </div>
+        <Field label="MCP notes"><Textarea {...bind("mcp_note")} maxLength={1000} rows={2} /></Field>
+        <div className="space-y-1.5">
+          <Field label="Secure notes" hint={item?.has_notes ? "Leave blank to keep the saved notes. Typing here replaces them." : "Recovery codes, API keys, account numbers. Stored encrypted."}>
+            <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={5000} rows={3} disabled={!keyReady} autoComplete="off" />
+          </Field>
+          {clearBox(item?.has_notes, clearNotes, setClearNotes, "notes")}
+        </div>
+      </div>
+    </SidePanel>
+  );
+}

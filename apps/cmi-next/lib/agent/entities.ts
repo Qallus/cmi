@@ -530,7 +530,7 @@ export const ENTITIES: AgentEntity[] = [
     key: "user", label: "Staff User", plural: "staff users", table: "staff_users",
     description: "Staff accounts and roles. Sensitive — admin only.",
     idColumn: "id", hasUpdatedAt: true, searchColumns: ["email", "display_name", "first_name", "last_name"],
-    orderBy: { column: "created_at", ascending: false }, writeRoles: A, deleteRoles: ["super_admin"],
+    orderBy: { column: "created_at", ascending: false }, writeRoles: ["super_admin"], deleteRoles: ["super_admin"],
     fields: [
       { name: "email", type: "string", desc: "Email", required: true },
       { name: "first_name", type: "string", desc: "First name", required: true },

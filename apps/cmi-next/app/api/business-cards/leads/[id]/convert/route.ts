@@ -2,6 +2,7 @@
 // contact, staff user, quote, project, or document (contract/SOW/etc.).
 import { NextResponse } from "next/server";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
+import { accountChangeProblem } from "@/lib/users/account-rules";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 const ADMIN = ["super_admin", "admin"];
@@ -68,6 +69,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     }
 
     if (target === "user") {
+      const problem = accountChangeProblem(staff.role_slug, null, body?.role || "viewer");
+      if (problem) return NextResponse.json({ error: problem }, { status: 403 });
       const { data, error } = await sb.from("staff_users").insert({
         email: lead.email || "", first_name: first, last_name: last,
         display_name: lead.name || `${first} ${last}`.trim() || lead.email || "New user",

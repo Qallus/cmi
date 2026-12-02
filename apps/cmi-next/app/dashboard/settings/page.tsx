@@ -13,6 +13,8 @@ import { FeatureFlagsPanel } from "./features/feature-flags-panel";
 import { CalendarEditor } from "@/components/schedules/calendar-editor";
 import { InspectionSettingsPanel } from "@/components/inspections/inspection-settings-panel";
 import { SettingsTabs } from "./settings-tabs";
+import { YellowBusPanel } from "@/components/yellow-bus/yellow-bus-panel";
+import { canUseYellowBus } from "@/lib/yellow-bus/access";
 import { DashboardSettingsPanel } from "@/components/dashboard/home/dashboard-settings-panel";
 
 export const metadata = { title: "Settings — CMI Dashboard" };
@@ -60,6 +62,7 @@ function CredentialCard({ title, note, children }: { title: string; note?: strin
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const [staff, { tab }, flags] = await Promise.all([getSessionStaff(), searchParams, loadFlags()]);
+  const yellowBus = await canUseYellowBus(staff);
   const canSeeAiActivity = staff?.role_slug === "super_admin" || staff?.role_slug === "admin";
 
   const general = (
@@ -231,6 +234,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <SettingsTabs initialTab={tab} panels={{
         general, features, scheduling, claude, sidebar, extension, credentials,
         dashboard: <DashboardSettingsPanel flagOn={flags.some((f) => f.key === "dashboard_v2" && f.enabled)} canSetDefault={staff?.role_slug === "super_admin"} />,
+        "yellow-bus": yellowBus ? <YellowBusPanel /> : undefined,
       }} />
     </div>
   );

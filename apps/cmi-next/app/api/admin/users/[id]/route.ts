@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
-import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
+import { AuthError } from "@/lib/auth/require-admin";
+import { assertAccountChange, requireAccountManager } from "@/lib/users/guard";
 import { normalizeUser } from "@/lib/users/data";
 import type { UserInput, UserRole, UserStatus } from "@/lib/users/types";
 import { cleanJobRoles } from "@/lib/jobs/team-roles";
@@ -56,7 +57,7 @@ async function syncContact(supabase: ReturnType<typeof getSupabaseAdmin>, row: R
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    await requireAdmin(request);
+    const { staff } = await requireAccountManager(request);
     const { id } = await params;
     const supabase = getSupabaseAdmin();
     const body = await request.json();
@@ -64,9 +65,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
     const { data: existing, error: existingError } = await supabase.from("staff_users").select("*").eq("id", id).single();
     if (existingError) throw existingError;
+    assertAccountChange(staff.role_slug, existing.role_slug, body.role_slug);
 
-    if ((action === "disable" || body.status === "disabled") && !(await canDisableUser(supabase, id))) {
-      return NextResponse.json({ message: "The last Super Admin cannot be disabled." }, { status: 400 });
+    const losesSuperAdmin = existing.role_slug === "super_admin" && body.role_slug && body.role_slug !== "super_admin";
+    if ((action === "disable" || body.status === "disabled" || losesSuperAdmin) && !(await canDisableUser(supabase, id))) {
+      return NextResponse.json({ message: "The last Super Admin cannot be disabled or given another role." }, { status: 400 });
     }
 
     const nextStatus = action === "disable" ? "disabled" : action === "reactivate" ? "active" : body.status;

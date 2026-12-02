@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
-import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
+import { AuthError } from "@/lib/auth/require-admin";
+import { assertAccountChange, requireAccountManager } from "@/lib/users/guard";
 import { normalizeUser } from "@/lib/users/data";
 import type { UserInput, UserRole } from "@/lib/users/types";
 import { generateInviteLink, sendInviteEmail } from "@/lib/email/invite";
@@ -73,7 +74,7 @@ async function upsertContactForUser(supabase: ReturnType<typeof getSupabaseAdmin
 
 export async function GET(request: Request) {
   try {
-    await requireAdmin(request);
+    await requireAccountManager(request);
     const supabase = getSupabaseAdmin();
     const { data, error } = await supabase.from("staff_users").select("*").order("created_at", { ascending: false });
     if (error) throw error;
@@ -86,9 +87,10 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    await requireAdmin(request);
+    const { staff } = await requireAccountManager(request);
     const supabase = getSupabaseAdmin();
     const input = cleanInput(await request.json());
+    assertAccountChange(staff.role_slug, null, input.role_slug);
     const organizationId = await getOrganizationId(supabase);
     const contactId = await upsertContactForUser(supabase, input);
     const timestamp = new Date().toISOString();

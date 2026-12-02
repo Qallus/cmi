@@ -3,13 +3,14 @@
 // one-time sign-in token, so previewing never creates one.
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
-import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
+import { AuthError } from "@/lib/auth/require-admin";
+import { requireAccountManager } from "@/lib/users/guard";
 import { buildInviteHtml } from "@/lib/email/invite";
 import { publicAppUrl } from "@/lib/twilio";
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    await requireAdmin(request);
+    await requireAccountManager(request);
     const { id } = await params;
     const { data: user } = await getSupabaseAdmin()
       .from("staff_users").select("first_name, display_name, role_slug").eq("id", id).maybeSingle();
