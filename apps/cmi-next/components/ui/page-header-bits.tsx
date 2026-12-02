@@ -28,17 +28,18 @@ const MOBILE = "(max-width: 767px)";
 
 /**
  * Whether a page's stat cards show. Remembered per person per page; with no
- * saved choice they're open on larger screens and collapsed on phones.
+ * saved choice they're open on larger screens and collapsed on phones, or
+ * hidden everywhere with `startHidden`.
  */
-export function useStatsVisible(pageKey: string) {
+export function useStatsVisible(pageKey: string, startHidden = false) {
   const key = `cmi.stats.${pageKey}`;
-  const [shown, setShown] = React.useState(true);
+  const [shown, setShown] = React.useState(!startHidden);
   React.useEffect(() => {
     let saved: string | null = null;
     try { saved = window.localStorage.getItem(key); } catch { /* private window */ }
     // eslint-disable-next-line -- one-time restore of the saved / device default on mount
-    setShown(saved ? saved === "shown" : !window.matchMedia(MOBILE).matches);
-  }, [key]);
+    setShown(saved ? saved === "shown" : !startHidden && !window.matchMedia(MOBILE).matches);
+  }, [key, startHidden]);
   const toggle = React.useCallback(() => setShown((v) => {
     try { window.localStorage.setItem(key, v ? "hidden" : "shown"); } catch { /* fine */ }
     return !v;

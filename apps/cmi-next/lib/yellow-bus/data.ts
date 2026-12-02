@@ -15,7 +15,7 @@ type SecretField = "password" | "notes";
 const COLUMN = { password: "password_enc", notes: "secure_notes_enc" } as const;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const COLS = "id, name, category, tagline, description, login_url, username, password_enc, two_factor, mcp_url, mcp_note, secure_notes_enc, owner_note, renews_on, sort_order, archived_at, updated_at";
+const COLS = "id, name, category, tagline, description, login_url, ip_address, username, password_enc, two_factor, mcp_url, mcp_note, secure_notes_enc, owner_note, renews_on, sort_order, archived_at, updated_at";
 
 export const keyReady = () => parseKey(process.env.YELLOW_BUS_KEY) !== null;
 function requireKey(): Buffer {

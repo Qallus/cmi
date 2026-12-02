@@ -124,7 +124,7 @@ export function YellowBusPanel() {
   const counts: Record<Show, number> = { active: active.length, archived: all.length - active.length, all: all.length };
   const filtering = [filters.q.trim(), filters.category !== "all", filters.password !== "all", filters.twoFactor !== "all", filters.mcp !== "all"].filter(Boolean).length;
   const tiles = [
-    { label: "Tools", value: active.length, icon: Wrench }, { label: "With login page", value: active.filter((i) => i.login_url).length, icon: ExternalLink },
+    { label: "Tools", value: active.length, icon: Wrench }, { label: "With login page or IP", value: active.filter((i) => i.login_url || i.ip_address).length, icon: ExternalLink },
     { label: "Password saved", value: active.filter((i) => i.has_password).length, icon: KeyRound }, { label: "Using 2FA", value: active.filter((i) => i.two_factor).length, icon: ShieldCheck },
   ];
   const selectAll = (on: boolean) => setSelected(on ? new Set(shown.map((i) => i.id)) : new Set());

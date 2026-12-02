@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { arizonaDay, host, type SortKey } from "@/lib/yellow-bus/list";
+import { arizonaDay, loginAt, type SortKey } from "@/lib/yellow-bus/list";
 import type { YellowBusItem } from "@/lib/yellow-bus/rules";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -74,7 +74,7 @@ export function ListView({ items, onOpen, menu, ...sel }: ViewProps) {
             <div className="truncate text-xs text-muted-foreground">{subtitle(i)}</div>
           </div>
           <Marks i={i} />
-          <span className="hidden max-w-56 truncate text-xs text-muted-foreground sm:block">{host(i.login_url)}</span>
+          <span className="hidden max-w-56 truncate text-xs text-muted-foreground sm:block">{loginAt(i)}</span>
           <span onClick={stop}>{menu(i)}</span>
         </div>
       ))}
@@ -114,7 +114,7 @@ export function TableView({ items, onOpen, menu, sort, onSort, onSelectAll, ...s
               <td className="px-4 py-3"><Name i={i} onOpen={onOpen} /> {i.archived_at ? <Badge>Archived</Badge> : null}</td>
               <td className="px-4 py-3 text-muted-foreground">{i.category}</td>
               <td className="px-4 py-3 text-muted-foreground">{i.username ?? "—"}</td>
-              <td className="px-4 py-3 text-muted-foreground">{host(i.login_url) || "—"}</td>
+              <td className="px-4 py-3 text-muted-foreground">{loginAt(i) || "—"}</td>
               <td className="px-4 py-3 text-muted-foreground">{i.has_password ? "Saved" : "—"}</td>
               <td className="px-4 py-3 text-muted-foreground">{i.two_factor ?? "—"}</td>
               <td className="whitespace-nowrap px-4 py-3 text-muted-foreground"><Renews date={i.renews_on} /></td>
@@ -146,7 +146,7 @@ export function CardView({ items, onOpen, menu, ...sel }: ViewProps) {
           <dl className="mt-3 space-y-1 border-t border-border pt-3 text-xs">
             <div className={line}><dt className="text-muted-foreground">Category</dt><dd className="truncate">{i.category}</dd></div>
             <div className={line}><dt className="text-muted-foreground">Username</dt><dd className="truncate">{i.username ?? "—"}</dd></div>
-            <div className={line}><dt className="text-muted-foreground">Login page</dt><dd className="truncate">{host(i.login_url) || "—"}</dd></div>
+            <div className={line}><dt className="text-muted-foreground">Login page</dt><dd className="truncate">{loginAt(i) || "—"}</dd></div>
             <div className={line}><dt className="text-muted-foreground">Password</dt><dd>{i.has_password ? "Saved" : "—"}</dd></div>
             <div className={line}><dt className="text-muted-foreground">2FA</dt><dd className="truncate">{i.two_factor ?? "—"}</dd></div>
             <div className={line}><dt className="text-muted-foreground">Renews</dt><dd><Renews date={i.renews_on} /></dd></div>
@@ -176,7 +176,7 @@ export function KanbanView({ items, categories, onOpen, menu, onMove, ...sel }: 
                 <div key={i.id} draggable onDragStart={() => setDrag(i.id)} onDragEnd={() => { setDrag(null); setOver(null); }} onClick={() => onOpen(i.id)}
                   className={cn("cursor-grab rounded-md border bg-background p-2.5 hover:border-accent/50", sel.selected.has(i.id) ? "border-accent" : "border-border", drag === i.id && "opacity-50", i.archived_at && "opacity-60")}>
                   <div className="flex items-center gap-2 text-sm"><Check i={i} {...sel} /><span className="min-w-0 flex-1"><Name i={i} onOpen={onOpen} /></span><span onClick={stop}>{menu(i)}</span></div>
-                  <div className="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground"><span className="truncate">{host(i.login_url) || i.tagline || "—"}</span><Marks i={i} /></div>
+                  <div className="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground"><span className="truncate">{loginAt(i) || i.tagline || "—"}</span><Marks i={i} /></div>
                 </div>
               ))}
               {list.length === 0 ? <div className="px-2 py-6 text-center text-xs text-muted-foreground">Drop here</div> : null}

@@ -2,11 +2,12 @@
 
 // The Yellow Bus slide-out: everything about one tool, or the add/edit form.
 import * as React from "react";
-import { Archive, ArchiveRestore, ExternalLink, Loader2, Pencil, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, ExternalLink, Eye, EyeOff, Loader2, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { SidePanel } from "@/components/ui/side-panel";
+import { cn } from "@/lib/utils";
 import { CATEGORIES, type YellowBusItem } from "@/lib/yellow-bus/rules";
 import { api, CopyButton, Secret } from "./item-card";
 import { CategoryIcon, Renews, shortDate } from "./views";
@@ -39,6 +40,7 @@ export function DetailsPanel({ item, onClose, onEdit, onArchive, onDelete }: { i
       ) : null}
       {item.description ? <p className="mb-3 whitespace-pre-line text-sm leading-relaxed">{item.description}</p> : null}
       <Line label="Login page">{item.login_url ? <><span className="min-w-0 flex-1 break-all">{item.login_url}</span><CopyButton value={item.login_url} label="login page" /></> : <span className="text-muted-foreground">Not added yet</span>}</Line>
+      {item.ip_address ? <Line label="IP address"><span className="min-w-0 flex-1 break-all font-mono">{item.ip_address}</span><CopyButton value={item.ip_address} label="IP address" /></Line> : null}
       <Line label="Username">{item.username ? <><span className="min-w-0 flex-1 break-all">{item.username}</span><CopyButton value={item.username} label="username" /></> : <span className="text-muted-foreground">Not saved yet</span>}</Line>
       <Line label="Password"><Secret itemId={item.id} field="password" has={item.has_password} /></Line>
       <Line label="2FA">{item.two_factor ?? <span className="text-muted-foreground">None noted</span>}</Line>
@@ -52,7 +54,7 @@ export function DetailsPanel({ item, onClose, onEdit, onArchive, onDelete }: { i
   );
 }
 
-const TEXT = ["name", "category", "tagline", "description", "login_url", "username", "two_factor", "mcp_url", "mcp_note", "owner_note", "renews_on"] as const;
+const TEXT = ["name", "category", "tagline", "description", "login_url", "ip_address", "username", "two_factor", "mcp_url", "mcp_note", "owner_note", "renews_on"] as const;
 type Form = Record<(typeof TEXT)[number], string>;
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
@@ -64,6 +66,8 @@ export function ItemForm({ item, categories, keyReady, onClose, onSaved }: {
 }) {
   const [form, setForm] = React.useState<Form>(() => Object.fromEntries(TEXT.map((k) => [k, item?.[k] ?? (k === "category" ? "Other" : "")])) as Form);
   const [password, setPassword] = React.useState("");
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [useIp, setUseIp] = React.useState(!!item?.ip_address);
   const [notes, setNotes] = React.useState("");
   const [clearPassword, setClearPassword] = React.useState(false);
   const [clearNotes, setClearNotes] = React.useState(false);
@@ -74,7 +78,7 @@ export function ItemForm({ item, categories, keyReady, onClose, onSaved }: {
   async function save() {
     setBusy(true);
     setError(null);
-    const body: Record<string, unknown> = { ...form };
+    const body: Record<string, unknown> = { ...form, ip_address: useIp ? form.ip_address : "" };
     if (password) body.password = password; else if (clearPassword) body.password = "";
     if (notes) body.secure_notes = notes; else if (clearNotes) body.secure_notes = "";
     try {
@@ -106,11 +110,24 @@ export function ItemForm({ item, categories, keyReady, onClose, onSaved }: {
         <datalist id="yellow-bus-categories">{[...new Set([...CATEGORIES, ...categories])].map((c) => <option key={c} value={c} />)}</datalist>
         <Field label="Tagline"><Input {...bind("tagline")} maxLength={120} placeholder="Vector Database" /></Field>
         <Field label="What it does and why we use it"><Textarea {...bind("description")} maxLength={2000} rows={4} /></Field>
-        <Field label="Login page"><Input {...bind("login_url")} type="url" maxLength={500} placeholder="https://" /></Field>
+        <div className="space-y-2">
+          <Field label="Login page" hint={useIp ? "Optional. Leave blank if it only has an IP address." : undefined}><Input {...bind("login_url")} type="url" maxLength={500} placeholder="https://" /></Field>
+          <button type="button" role="switch" aria-checked={useIp} onClick={() => setUseIp(!useIp)} className="flex items-center gap-2 text-sm">
+            <span className={cn("relative h-5 w-9 shrink-0 rounded-full transition", useIp ? "bg-accent" : "bg-muted-foreground/30")}>
+              <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all", useIp ? "left-[18px]" : "left-0.5")} />
+            </span>
+            IP address
+          </button>
+          {useIp ? <Input {...bind("ip_address")} aria-label="IP address" maxLength={60} placeholder="192.168.1.10" autoComplete="off" spellCheck={false} /> : null}
+        </div>
         <Field label="Username"><Input {...bind("username")} maxLength={200} autoComplete="off" /></Field>
         <div className="space-y-1.5">
           <Field label="Password" hint={!keyReady ? "Needs YELLOW_BUS_KEY in Coolify first." : item?.has_password ? "Leave blank to keep the saved password." : "Stored encrypted."}>
-            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" maxLength={500} disabled={!keyReady} />
+            <span className="relative block">
+              <Input type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" spellCheck={false} autoCapitalize="off" maxLength={500} disabled={!keyReady} className="pr-10" />
+              <button type="button" disabled={!keyReady} onClick={(e) => { e.preventDefault(); setShowPassword(!showPassword); }} aria-label={showPassword ? "Hide typed password" : "Show typed password"} title={showPassword ? "Hide" : "Show"}
+                className="absolute inset-y-0 right-0 grid w-10 place-items-center text-muted-foreground hover:text-foreground disabled:opacity-50">{showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button>
+            </span>
           </Field>
           {clearBox(item?.has_password, clearPassword, setClearPassword, "password")}
         </div>

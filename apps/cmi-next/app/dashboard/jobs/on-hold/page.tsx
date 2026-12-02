@@ -1,3 +1,4 @@
+import "leaflet/dist/leaflet.css";
 import { notFound, redirect } from "next/navigation";
 import { getSessionStaff } from "@/lib/auth/server-session";
 import { isFeatureEnabled } from "@/lib/flags";
