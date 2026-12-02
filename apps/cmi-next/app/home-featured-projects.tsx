@@ -14,7 +14,7 @@ type FeaturedProject = {
   href: string;
 };
 
-export function HomeFeaturedProjects({ projects }: { projects: FeaturedProject[] }) {
+export function HomeFeaturedProjects({ projects, eyebrow, heading, linkLabel }: { projects: FeaturedProject[]; eyebrow: string; heading: string; linkLabel: string }) {
   const [selected, setSelected] = React.useState<FeaturedProject | null>(null);
 
   React.useEffect(() => {
@@ -45,11 +45,11 @@ export function HomeFeaturedProjects({ projects }: { projects: FeaturedProject[]
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">Selected Work</div>
-              <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight">Featured Projects</h2>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">{eyebrow}</div>
+              <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight">{heading}</h2>
             </div>
             <Link href="/portfolio" className="hidden items-center gap-1 text-sm font-medium text-accent transition hover:text-accent/80 sm:flex">
-              View full portfolio <ArrowRight className="h-4 w-4" />
+              {linkLabel} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -85,7 +85,7 @@ export function HomeFeaturedProjects({ projects }: { projects: FeaturedProject[]
 
         <div className="mx-auto mt-2 max-w-7xl px-5 lg:px-8">
           <Link href="/portfolio" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent/80 sm:hidden">
-            View full portfolio <ArrowRight className="h-3.5 w-3.5" />
+            {linkLabel} <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </section>

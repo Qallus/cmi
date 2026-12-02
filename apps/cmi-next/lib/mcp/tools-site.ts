@@ -46,7 +46,7 @@ const pageTools: McpTool[] = [
         live_url: p.status === "published" ? liveUrl(p.slug) : null, unpublished_changes: JSON.stringify(p.draft) !== JSON.stringify(p.published),
       })),
       hand_built_pages: ["/", "/about", "/services", "/portfolio", "/blog", "/contact", "/become-a-trade-partner", ...RESERVED_SLUGS.map((x) => `/lp/${x}`)],
-      note: "Hand-built pages change through a code pull request, not these tools.",
+      note: "Hand-built pages change through a code pull request, except the Home page's wording and photos (cmi_site_text_* when the website editor is on).",
     } }),
   },
   {

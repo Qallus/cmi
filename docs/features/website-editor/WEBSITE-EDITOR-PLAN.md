@@ -1,6 +1,6 @@
 # Website editor: plan
 
-Status: proposed, not started.
+Status: step 1 (storage, versions, Home) built 2026-12-02 behind `site_editor`. Jeremy's answers: Admins draft and Super Admins publish; menu labels only; start with Home.
 
 ## The problem
 Home, About, Services, ADU / Casita, Improve Your Home, the trade partner page and the site menu are written in code. Only a developer can change them. Claude and Bolt can't.

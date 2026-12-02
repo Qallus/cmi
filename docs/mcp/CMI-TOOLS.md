@@ -5,7 +5,7 @@ Every tool the CMI connector offers. What each person sees depends on their role
 - **read** looks something up. **write** makes a change at once and logs it. **high** shows a preview first and needs a yes.
 - Bolt uses the `cmi_` tools too (`find_cmi_tool`, `use_cmi_tool`), for people whose Claude access is on. High ones need a Confirm tap. Bolt does not get the Google tools.
 - Never through AI: Yellow Bus, sign-in and passwords, AI access settings.
-- Not editable by any tool yet: the website pages in code (Home, About, Services, menu). See `docs/features/website-editor/WEBSITE-EDITOR-PLAN.md`.
+- Not editable by any tool yet: the website pages in code (About, Services, menu; Home's layout). See `docs/features/website-editor/WEBSITE-EDITOR-PLAN.md`.
 
 A test (`lib/mcp/tools-content.test.mjs`) fails if a tool is missing here.
 
@@ -400,3 +400,11 @@ A test (`lib/mcp/tools-content.test.mjs`) fails if a tool is missing here.
 | `drive_read_file` | Read a Drive file | read |
 | `sheets_get_values` | Read a Google Sheet | read |
 | `calendar_list_events` | Google Calendar events | read |
+
+## Website wording (Home)
+
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `cmi_site_text_read` | Read a website page's wording | read |
+| `cmi_site_text_draft` | Draft website wording | write |
+| `cmi_site_text_publish` | Publish website wording | high |

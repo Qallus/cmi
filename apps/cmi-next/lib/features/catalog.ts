@@ -141,6 +141,7 @@ export function featureCatalog(appUrl: string): Feature[] {
     // Marketing
     { group: "Marketing", title: "Business Cards", href: "/dashboard/business-cards", icon: IdCard, roles: STAFF, keywords: "qr nfc",
       what: "Your digital business card, shared by link or QR; people who save it become leads." },
+    { group: "Marketing", title: "Website editor", href: "/dashboard/site-content/editor/home", icon: SquarePen, roles: ADMIN, flag: "site_editor", keywords: "home page wording photos publish", what: "Change the Home page's wording and photos, with drafts, preview and history." },
     { group: "Marketing", title: "Site Content", href: "/dashboard/site-content", icon: Globe, roles: ["super_admin", "admin", "designer"], what: "Edit the public website's pages." },
     { group: "Marketing", title: "Portfolio", href: "/dashboard/portfolio", icon: LayoutGrid, roles: ["super_admin", "admin", "designer"], what: "Projects shown on the website." },
     { group: "Marketing", title: "Blog", href: "/dashboard/blog", icon: Newspaper, roles: ["super_admin", "admin", "designer"], what: "Blog posts for the website." },
