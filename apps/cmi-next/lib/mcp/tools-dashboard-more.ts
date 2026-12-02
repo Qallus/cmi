@@ -15,7 +15,7 @@ import { canUseInterviews } from "@/lib/interviews/access";
 import { listCanvases, getCanvasWithScenes, updateCanvas, listComments as listCanvasComments, addComment as addCanvasComment } from "@/lib/canvas/data";
 import { canvasEnabled } from "@/lib/canvas/actor";
 import type { CanvasActor } from "@/lib/canvas/actor";
-import { loadCardsForViewer, loadLeads, updateLeadStatus, loadCardAnalytics } from "@/lib/business-cards/data";
+import { loadCardsForViewer, loadLeads, getLeadOwner, updateLeadStatus, loadCardAnalytics } from "@/lib/business-cards/data";
 import { addSection, addItem, moveItem, deleteItem as deleteReportItem, updateReport } from "@/lib/reporting/data";
 import { canEditReports, REPORTING_FLAG } from "@/lib/reporting/access";
 import { isFeatureEnabled, loadFlags, clearFlagCache } from "@/lib/flags";
@@ -175,7 +175,11 @@ const cardTools: McpTool[] = [
     risk: "write",
     available: () => true,
     inputSchema: () => obj({ lead_id: str("Lead id"), status: { type: "string", enum: ["new", "contacted", "qualified", "archived"] } }, ["lead_id", "status"]),
-    run: async (a) => { await updateLeadStatus(s(a.lead_id), s(a.status) as never); return { result: { updated: true }, entity: "business_card_lead", recordId: s(a.lead_id) }; },
+    run: async (a, c) => {
+      const lead = await getLeadOwner(s(a.lead_id));
+      if (!lead) throw new Error("No lead with that id.");
+      if (!isAdmin(c) && lead.owner_staff_id !== c.ctx.id) throw new Error("You can only manage leads for your own cards.");
+      await updateLeadStatus(s(a.lead_id), s(a.status) as never); return { result: { updated: true }, entity: "business_card_lead", recordId: s(a.lead_id) }; },
   },
 ];
 

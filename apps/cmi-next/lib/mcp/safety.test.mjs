@@ -54,7 +54,7 @@ test("trash: archive where the table archives, snapshot only leaf rows, refuse t
   // Change orders have no child records, so they snapshot (PMs+ may trash them, 2026-10-30).
   assert.equal(trashRuleFor("change_order").method, "snapshot");
   assert.equal(trashRuleFor("site_page").method, "archive");
-  for (const parent of ["quote", "invoice", "selection", "project_item", "booking", "user", "document"]) {
+  for (const parent of ["project_item", "booking", "user", "document"]) {
     assert.equal(trashRuleFor(parent), null, `${parent} must not be trashable`);
   }
   // Every rule names a table.

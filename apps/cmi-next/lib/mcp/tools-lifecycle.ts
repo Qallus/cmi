@@ -164,7 +164,7 @@ const lifecycle: McpTool[] = [
     },
   },
   {
-    name: "cmi_warranty_update",
+    name: "cmi_warranty_coverage_update",
     title: "Change a warranty",
     description: "Super Admin: change a closed job's closed_on, warranty_start_date (YYYY-MM-DD) or warranty_months; add an extension (extend_months, purchased_on, note) or remove one (remove_extension id). Clients can send claims while covered, so this previews first.",
     risk: "high",

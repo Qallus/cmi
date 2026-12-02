@@ -67,15 +67,21 @@ export function capProblem(group: string, used: number, cap: number | undefined)
  * deleted from an AI client:
  *  - archive: the table already has an archive column; set it.
  *  - status: contacts use status = 'archived' (the previous status is kept).
- *  - snapshot: a leaf row with nothing hanging off it; copy it to record_trash
- *    and remove it. Restore puts the same row back.
- * Anything not listed (quotes, invoices, selections, schedule items…) has
- * child records a snapshot can't bring back, so it's refused: use the dashboard.
+ *  - snapshot: copy the row (and its listed children and links) to record_trash
+ *    and remove it. Restore puts the same rows back.
+ * Anything not listed (schedule items, bookings, users…) has records hanging off
+ * it that a snapshot can't bring back, so it's refused: use the dashboard.
  */
 export type TrashRule =
   | { method: "archive"; table: string; column: "archived_at" | "deleted_at"; byColumn?: string }
   | { method: "status"; table: string; column: "status"; value: string }
-  | { method: "snapshot"; table: string };
+  | {
+      method: "snapshot"; table: string;
+      /** Rows deleted along with it: kept in the snapshot and put back on restore. */
+      children?: { table: string; column: string }[];
+      /** Records that point at it: they stay, and point at it again on restore. */
+      links?: { table: string; column: string }[];
+    };
 
 export const TRASH_POLICY: Record<string, TrashRule> = {
   job: { method: "archive", table: "jobs", column: "archived_at" },
@@ -101,6 +107,16 @@ export const TRASH_POLICY: Record<string, TrashRule> = {
   change_order: { method: "snapshot", table: "change_orders" },
   commitment: { method: "snapshot", table: "commitments" },
   knowledge_doc: { method: "snapshot", table: "bolt_training_docs" },
+  invoice: { method: "snapshot", table: "invoices", children: [{ table: "invoice_line_items", column: "invoice_id" }] },
+  quote: { method: "snapshot", table: "quotes", links: [
+    { table: "project_selections", column: "quote_id" }, { table: "messages", column: "quote_id" },
+    { table: "meetings", column: "quote_id" }, { table: "pipeline_opportunities", column: "linked_quote_id" },
+  ] },
+  selection: { method: "snapshot", table: "project_selections", children: [
+    { table: "selection_comments", column: "selection_id" }, { table: "selection_documents", column: "selection_id" },
+    { table: "selection_activity", column: "selection_id" }, { table: "selection_associations", column: "selection_id" },
+  ] },
+  product: { method: "snapshot", table: "products", links: [{ table: "project_selections", column: "product_id" }] },
 };
 
 export function trashRuleFor(entity: string): TrashRule | null {

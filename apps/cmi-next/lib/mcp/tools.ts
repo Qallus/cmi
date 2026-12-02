@@ -31,6 +31,7 @@ import { siteTools } from "./tools-site";
 import { selectionTools } from "./tools-selections";
 import { inspectionTools } from "./tools-inspections";
 import { lifecycleTools } from "./tools-lifecycle";
+import { moreContentTools } from "./tools-content";
 
 export type Json = Record<string, unknown>;
 export type ToolOutput = {
@@ -322,6 +323,7 @@ export const MCP_TOOLS: McpTool[] = [
   ...eventTools(),
   ...dashboardTools(),
   ...lifecycleTools(),
+  ...moreContentTools(),
 ];
 
 /** The tools this caller may see and call: available to them, and within their app's tiers. */

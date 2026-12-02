@@ -22,7 +22,7 @@ export const MCP_BRIDGE_DEFS = [
     type: "function",
     function: {
       name: "find_cmi_tool",
-      description: "Find a CMI action beyond the basic record tools: deals, schedules, inspections, field reports, trade partners, punch lists, warranties, jobs on hold, weekly reports, projections, landing pages, blog, portfolio, team profiles, events, files, Workspace, commitments. Returns tool names, what each does and its inputs. Then call use_cmi_tool.",
+      description: "Find a CMI action beyond the basic record tools: deals, schedules, inspections, field reports, trade partners, punch lists, warranties, jobs on hold, weekly reports, projections, landing pages, blog, portfolio, team profiles, business cards, booking setup, events, files, Workspace, commitments. Returns tool names, what each does and its inputs. Then call use_cmi_tool.",
       parameters: { type: "object", properties: { keywords: { type: "string", description: "One or two words, e.g. 'warranty' or 'deal hold'" } }, required: ["keywords"] },
     },
   },

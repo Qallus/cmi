@@ -36,10 +36,30 @@ export async function trashRecord(
     if (error) throw new TrashError(error.message);
   }
 
+  // What hangs off it: children go with it, links get pointed back on restore.
+  const extras: Record<string, unknown> = {};
+  if (rule.method === "snapshot") {
+    const children: Record<string, unknown[]> = {}, links: Record<string, string[]> = {};
+    for (const ch of rule.children ?? []) {
+      const { data, error } = await supabase.from(ch.table).select("*").eq(ch.column, recordId).limit(1000);
+      if (error) throw new TrashError(error.message);
+      if ((data ?? []).length === 1000) throw new TrashError(`${label} has too many linked rows to move safely. Delete it from the dashboard.`);
+      children[ch.table] = data ?? [];
+    }
+    for (const l of rule.links ?? []) {
+      const { data, error } = await supabase.from(l.table).select("id").eq(l.column, recordId).limit(1000);
+      if (error) throw new TrashError(error.message);
+      if ((data ?? []).length === 1000) throw new TrashError(`${label} has too many linked rows to move safely. Delete it from the dashboard.`);
+      links[`${l.table}.${l.column}`] = (data ?? []).map((r) => String((r as { id: unknown }).id));
+    }
+    if (rule.children) extras.__children = children;
+    if (rule.links) extras.__links = links;
+  }
+
   // Record the trash entry before a snapshot delete, so a failed delete
   // leaves an extra trash row rather than a lost record.
   const { data: trash, error: trashErr } = await supabase.from("record_trash").insert({
-    entity, record_id: recordId, label, method: rule.method, snapshot: before, deleted_by: actor.id, deleted_via: via,
+    entity, record_id: recordId, label, method: rule.method, snapshot: { ...before, ...extras }, deleted_by: actor.id, deleted_via: via,
   }).select("id").single();
   if (trashErr || !trash) throw new TrashError(trashErr?.message ?? "Couldn't record the trash entry.");
 
@@ -73,8 +93,21 @@ export async function restoreRecord(trashId: string, actor: { id: string }): Pro
     const { error } = await supabase.from(rule.table).update({ [rule.column]: previous }).eq("id", t.record_id);
     if (error) throw new TrashError(error.message);
   } else {
-    const { error } = await supabase.from(rule.table).upsert(snapshot, { onConflict: "id" });
+    const { __children, __links, ...base } = snapshot as { __children?: Record<string, Record<string, unknown>[]>; __links?: Record<string, string[]> } & Record<string, unknown>;
+    const { error } = await supabase.from(rule.table).upsert(base, { onConflict: "id" });
     if (error) throw new TrashError(`Couldn't restore: ${error.message}`);
+    // Only the tables the rule names, never whatever the snapshot says.
+    for (const ch of rule.children ?? []) {
+      const rows = __children?.[ch.table] ?? [];
+      if (!rows.length) continue;
+      const { error: e } = await supabase.from(ch.table).upsert(rows, { onConflict: "id" });
+      if (e) throw new TrashError(`Restored, but not all of its ${ch.table.replace(/_/g, " ")}: ${e.message}`);
+    }
+    for (const l of rule.links ?? []) {
+      const ids = __links?.[`${l.table}.${l.column}`] ?? [];
+      // Leave a record alone if it has been pointed somewhere else since.
+      if (ids.length) await supabase.from(l.table).update({ [l.column]: t.record_id }).in("id", ids).is(l.column, null);
+    }
   }
 
   await supabase.from("record_trash").update({ restored_at: new Date().toISOString(), restored_by: actor.id }).eq("id", trashId);

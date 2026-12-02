@@ -1,6 +1,7 @@
 // OpenAI-compatible tool (function) definitions for Bolt + the dispatcher that
 // executes them. Reads/creates/updates run inline; deletes and sends are staged
 // as pending actions for the staff member to confirm.
+import { publicProblem } from "./public-gate";
 import { bridgeAllowed, confirmCmiTool, findCmiTools, MCP_BRIDGE_DEFS, useCmiTool as runCmiTool } from "./mcp-bridge";
 import { ENTITIES, getEntity } from "./entities";
 import { PUNCH_TOOL_DEF, executePunchPending, stagePunchList } from "@/lib/punch/bolt";
@@ -346,11 +347,15 @@ export async function dispatchTool(name: string, args: Record<string, unknown>, 
       }
 
       case "create_record": {
+        const stop = publicProblem("create", String(args.entity), (args.data as Record<string, unknown>) || {});
+        if (stop) return { result: { error: stop }, activity: act(stop, false) };
         const r = await createRecord(String(args.entity), (args.data as Record<string, unknown>) || {}, ctx);
         return { result: r, activity: act(r.error ? `Create failed: ${r.error}` : `Created ${String(args.entity)}`, !r.error) };
       }
 
       case "update_record": {
+        const stop = publicProblem("update", String(args.entity), (args.data as Record<string, unknown>) || {});
+        if (stop) return { result: { error: stop }, activity: act(stop, false) };
         const r = await updateRecord(String(args.entity), String(args.id), (args.data as Record<string, unknown>) || {}, ctx);
         return { result: r, activity: act(r.error ? `Update failed: ${r.error}` : `Updated ${String(args.entity)} ${String(args.id)}`, !r.error) };
       }

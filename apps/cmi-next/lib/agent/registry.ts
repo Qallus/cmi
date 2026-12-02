@@ -1,5 +1,6 @@
 // Executors behind Bolt's generic CRUD tools. All access goes through the
 // service-role client; role gating is enforced here per entity.
+import { createByRules, updateByRules } from "./rule-writers";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { logMessage } from "@/lib/communications/data";
 import { isSuppressed } from "@/lib/messaging/consent";
@@ -205,6 +206,12 @@ export async function createRecord(entityKey: string, data: Record<string, unkno
       return { error: `Missing required field "${f.name}" for ${entity.label}.` };
     }
   }
+  try {
+    const saved = await createByRules(entityKey, row, ctx);
+    if (saved) return { created: saved, message: `Created ${entity.label}.` };
+  } catch (err) {
+    return { error: (err as Error).message };
+  }
   if (entity.customIdPrefix) row[entity.idColumn] = `${entity.customIdPrefix}${Date.now()}`;
   if (entity.slugFrom && !row.slug && row[entity.slugFrom]) {
     row.slug = await ensureUniqueSlug(entity.table, String(row[entity.slugFrom]));
@@ -224,16 +231,11 @@ export async function updateRecord(entityKey: string, id: string, data: Record<s
 
   const row = pickAllowed(entity, data);
   if (Object.keys(row).length === 0) return { error: "No valid fields to update." };
-  // A job's status follows the lifecycle rules, so it goes through updateJob.
-  if (entityKey === "job" && "status" in row) {
-    const { updateJob } = await import("@/lib/jobs/data");
-    try {
-      await updateJob(id, { status: row.status } as never, { id: ctx.id, name: ctx.displayName }, { role: ctx.role });
-    } catch (err) {
-      return { error: (err as Error).message };
-    }
-    delete row.status;
-    if (Object.keys(row).length === 0) return { updated: await getSupabaseAdmin().from(entity.table).select(selectColumns(entity)).eq(entity.idColumn, id).single().then((r) => r.data), message: `Updated ${entity.label}.` };
+  try {
+    const saved = await updateByRules(entityKey, id, row, ctx);
+    if (saved) return { updated: saved, message: `Updated ${entity.label}.` };
+  } catch (err) {
+    return { error: (err as Error).message };
   }
   if (entity.hasUpdatedAt) row.updated_at = new Date().toISOString();
 
