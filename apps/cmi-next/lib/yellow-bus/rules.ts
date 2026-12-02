@@ -7,14 +7,14 @@ export const CATEGORIES = [
 export type YellowBusItem = {
   id: string; name: string; category: string; tagline: string | null; description: string | null; login_url: string | null;
   username: string | null; two_factor: string | null; mcp_url: string | null; mcp_note: string | null; owner_note: string | null;
-  sort_order: number; archived_at: string | null; updated_at: string; has_password: boolean; has_notes: boolean;
+  renews_on: string | null; sort_order: number; archived_at: string | null; updated_at: string; has_password: boolean; has_notes: boolean;
 };
 export type YellowBusMember = { id: string; name: string; email: string };
 export type YellowBusEvent = { id: number; item_name: string | null; staff_name: string | null; action: string; at: string };
 
 const LIMITS: Record<string, number> = {
   name: 120, category: 60, tagline: 120, description: 2000, login_url: 500, username: 200,
-  two_factor: 200, mcp_url: 500, mcp_note: 1000, owner_note: 500,
+  two_factor: 200, mcp_url: 500, mcp_note: 1000, owner_note: 500, renews_on: 10,
 };
 
 /** Text columns from input. With `partial`, only the fields that were sent. */
@@ -30,6 +30,10 @@ export function cleanFields(input: Record<string, unknown>, partial: boolean): R
       let ok = false;
       try { ok = v.startsWith("https://") && new URL(v).protocol === "https:"; } catch { /* not a URL */ }
       if (!ok) throw new Error("Links must be full https:// addresses.");
+    }
+    if (field === "renews_on" && v) {
+      const d = new Date(`${v}T00:00:00Z`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== v) throw new Error("The renewal date isn't a real date.");
     }
     out[field] = v || null;
   }

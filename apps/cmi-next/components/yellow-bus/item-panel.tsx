@@ -2,12 +2,14 @@
 
 // The Yellow Bus slide-out: everything about one tool, or the add/edit form.
 import * as React from "react";
-import { Loader2 } from "lucide-react";
+import { Archive, ArchiveRestore, ExternalLink, Loader2, Pencil, Trash2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { SidePanel } from "@/components/ui/side-panel";
 import { CATEGORIES, type YellowBusItem } from "@/lib/yellow-bus/rules";
-import { api, CopyButton, LoginLink, Secret } from "./item-card";
+import { api, CopyButton, Secret } from "./item-card";
+import { CategoryIcon, Renews, shortDate } from "./views";
 
 function Line({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -18,11 +20,23 @@ function Line({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-export function DetailsPanel({ item, onClose, onEdit }: { item: YellowBusItem; onClose: () => void; onEdit: () => void }) {
+export function DetailsPanel({ item, onClose, onEdit, onArchive, onDelete }: { item: YellowBusItem; onClose: () => void; onEdit: () => void; onArchive: () => void; onDelete: () => void }) {
   return (
-    <SidePanel title={item.name} subtitle={item.tagline ?? undefined} onClose={onClose} footer={
-      <div className="flex justify-between gap-2">{item.login_url ? <LoginLink url={item.login_url} /> : <span />}<Button variant="accent" size="sm" onClick={onEdit}>Edit</Button></div>
+    <SidePanel title={item.name} subtitle={item.tagline ?? item.category} onClose={onClose} resizable storageKey="yellow-bus" footer={
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="outline" size="sm" onClick={onEdit}><Pencil className="size-3.5" /> Edit</Button>
+        <Button variant="outline" size="sm" onClick={onArchive}>{item.archived_at ? <ArchiveRestore className="size-3.5" /> : <Archive className="size-3.5" />} {item.archived_at ? "Restore" : "Archive"}</Button>
+        <Button variant="ghost" size="sm" className="text-destructive" onClick={onDelete}><Trash2 className="size-3.5" /> Delete</Button>
+      </div>
     }>
+      <div className="mb-3 flex items-center gap-3">
+        <CategoryIcon category={item.category} />
+        <span className="text-sm text-muted-foreground">{item.category}</span>
+        {item.archived_at ? <Badge>Archived</Badge> : null}
+      </div>
+      {item.login_url ? (
+        <a href={item.login_url} target="_blank" rel="noopener noreferrer" className="mb-4 inline-flex h-9 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground hover:opacity-90"><ExternalLink className="size-4" /> Open login page</a>
+      ) : null}
       {item.description ? <p className="mb-3 whitespace-pre-line text-sm leading-relaxed">{item.description}</p> : null}
       <Line label="Login page">{item.login_url ? <><span className="min-w-0 flex-1 break-all">{item.login_url}</span><CopyButton value={item.login_url} label="login page" /></> : <span className="text-muted-foreground">Not added yet</span>}</Line>
       <Line label="Username">{item.username ? <><span className="min-w-0 flex-1 break-all">{item.username}</span><CopyButton value={item.username} label="username" /></> : <span className="text-muted-foreground">Not saved yet</span>}</Line>
@@ -32,11 +46,13 @@ export function DetailsPanel({ item, onClose, onEdit }: { item: YellowBusItem; o
       {item.mcp_note ? <Line label="MCP notes"><span className="whitespace-pre-line">{item.mcp_note}</span></Line> : null}
       {item.owner_note ? <Line label="Account holder"><span className="whitespace-pre-line">{item.owner_note}</span></Line> : null}
       <Line label="Secure notes"><Secret itemId={item.id} field="notes" has={item.has_notes} multiline /></Line>
+      <Line label="Renews on"><Renews date={item.renews_on} /></Line>
+      <Line label="Last updated">{shortDate(item.updated_at)}</Line>
     </SidePanel>
   );
 }
 
-const TEXT = ["name", "category", "tagline", "description", "login_url", "username", "two_factor", "mcp_url", "mcp_note", "owner_note"] as const;
+const TEXT = ["name", "category", "tagline", "description", "login_url", "username", "two_factor", "mcp_url", "mcp_note", "owner_note", "renews_on"] as const;
 type Form = Record<(typeof TEXT)[number], string>;
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
@@ -98,7 +114,10 @@ export function ItemForm({ item, categories, keyReady, onClose, onSaved }: {
           </Field>
           {clearBox(item?.has_password, clearPassword, setClearPassword, "password")}
         </div>
-        <Field label="2FA"><Input {...bind("two_factor")} maxLength={200} placeholder="MS Authenticator" /></Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="2FA"><Input {...bind("two_factor")} maxLength={200} placeholder="MS Authenticator" /></Field>
+          <Field label="Renews on" hint="Optional. Shows on the calendar."><Input type="date" {...bind("renews_on")} /></Field>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="MCP connector URL"><Input {...bind("mcp_url")} type="url" maxLength={500} placeholder="https://" /></Field>
           <Field label="Account holder"><Input {...bind("owner_note")} maxLength={500} /></Field>
