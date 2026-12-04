@@ -15,6 +15,7 @@ import { InspectionSettingsPanel } from "@/components/inspections/inspection-set
 import { SettingsTabs } from "./settings-tabs";
 import { YellowBusPanel } from "@/components/yellow-bus/yellow-bus-panel";
 import { canUseYellowBus } from "@/lib/yellow-bus/access";
+import { BackupsPanel } from "./backups-panel";
 import { WarrantySettingsPanel } from "@/components/jobs/job-warranty-panel";
 import { loadWarrantySettings } from "@/lib/jobs/warranty-data";
 import { DashboardSettingsPanel } from "@/components/dashboard/home/dashboard-settings-panel";
@@ -237,6 +238,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <SettingsTabs initialTab={tab} panels={{
         general, features, scheduling, claude, sidebar, extension, credentials,
         dashboard: <DashboardSettingsPanel flagOn={flags.some((f) => f.key === "dashboard_v2" && f.enabled)} canSetDefault={staff?.role_slug === "super_admin"} />,
+        backups: staff?.role_slug === "super_admin" || staff?.role_slug === "admin" ? <BackupsPanel flagOn={flags.some((f) => f.key === "office_backup" && f.enabled)} /> : null,
         warranty: <WarrantySettingsPanel flagOn={warrantyOn} initial={warrantyOn ? await loadWarrantySettings() : null} canEdit={staff?.role_slug === "super_admin"} />,
         "yellow-bus": yellowBus ? <YellowBusPanel /> : undefined,
       }} />

@@ -18,7 +18,7 @@ In Coolify → your CMI application → **Environment Variables**. Add all three
 then **Redeploy** (env changes don't take effect until the app restarts).
 
 ```
-AUTOMATION_SECRET=886287bc3f3ad48367f3055fa87a8245e3952c9fec7b7500ea364537e5314fd8
+AUTOMATION_SECRET=<a 64-character random value: openssl rand -hex 32>
 ```
 
 ```
@@ -211,3 +211,16 @@ Code: `apps/cmi-next/lib/briefing/` (build, summary, send),
 `lib/email/briefing-email.ts`, `app/api/briefings/run/route.ts`,
 `app/dashboard/today/page.tsx`, `app/dashboard/notifications/briefing-panel.tsx`,
 `app/api/notifications/briefing/` (settings, send now, preview).
+
+---
+
+## The nightly backup (office_backup)
+
+Two more tasks, same secret, same `wget` pattern. Coolify's clock is UTC; Arizona is UTC−7 all year.
+
+| Name | Command | Frequency |
+| --- | --- | --- |
+| `backup` | `wget -qO- --header="Authorization: Bearer $AUTOMATION_SECRET" http://127.0.0.1:3000/api/backup/run` | `0 9 * * *` (2:00 AM Arizona) |
+| `backup-check` | `wget -qO- --header="Authorization: Bearer $AUTOMATION_SECRET" "http://127.0.0.1:3000/api/backup/run?check=1"` | `0 15 * * *` (8:00 AM Arizona) |
+
+The backup task answers at once and the copy continues in the app, so a long first run can't time out. The check alerts Super Admins if no backup finished in the last 26 hours. Both do nothing while `office_backup` is off. Results: **Settings → Backups**.
