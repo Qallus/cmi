@@ -1,0 +1,2162 @@
+{
+ "uses": [
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/87ff87bb-8959-4f62-9bb7-a435fbdd039c/Peffer-Pitt+Residence-1.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/44e3160f-ecfb-4fd7-9958-d7b7bf8c8cc9/Peffer-Pitt+Residence-3.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/95b20940-20aa-4de8-9a49-969097db43d0/Peffer-Pitt+Residence-4.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fb6dd0f7-7482-43d7-be8f-ec3b6eab845e/Peffer-Pitt+Residence-12.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/939f521a-c61c-4fa4-89d7-d1770cc6f2d0/Peffer-Pitt+Residence-5.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/453ed5cb-bc49-433a-bdb3-4eb7a1650f93/Peffer-Pitt+Residence-11.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ee4d8433-5b36-4338-bda3-d3773d89c76d/Peffer-Pitt+Residence-10.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/98f152da-b40d-407d-8dd5-2c6625245860/Peffer-Pitt+Residence-13.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a6d07591-3c76-4497-a71d-54f4762c97e0/Peffer-Pitt+Residence-14.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/e47a1cf4-f1b0-40e2-875a-492528da55e2/Peffer-Pitt+Residence-2.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/05975efa-6385-45e1-86a6-3af1644a814c/Peffer-Pitt+Residence-15.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a8a642c-07a7-435e-89a2-29c9aa266fe7/Peffer-Pitt+Residence-6.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a913a8a8-ebf0-4e45-b0d9-47b914795603/Peffer-Pitt+Residence-19.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/468d96f3-5701-4135-bb09-ec92a93d2a9e/Peffer-Pitt+Residence-7.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/59f948be-a1f4-4904-a550-e569e2d8c229/Peffer-Pitt+Residence-8.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/53b7aeb0-ce80-4dcb-b3c1-97d40185e860/Peffer-Pitt+Residence-16.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/90f5a622-3c74-4a9e-b3da-2aa75ead68a8/Peffer-Pitt+Residence-17.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:c03aacb1-31ab-401f-b5c8-8953149f3979",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7dede715-7ff2-45ec-b033-fe7ecbe6d58f/Peffer-Pitt+Residence-18.jpg?format=1000w"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1e81aab0-672a-40ef-8ee4-324172b85e8b/Trinity+Church-14.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f6d950dc-4ea8-4283-b330-0ae350bd1b3b/Screenshot+2023-05-08+at+8.54.25+PM.png"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/aec8cd5c-743d-4ec3-b285-90a52dbd01e0/Trinity+Church-15.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/52e3781f-0dd7-420e-9f2c-971f7f028306/Trinity+Church-16.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b44acf0f-b3cb-4af9-9fa2-f40046cc8707/Trinity+Church-7.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bd631bff-603c-4681-aa82-ef0e099ca5b7/Trinity+Church-6.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4318ba63-2f0a-437c-9979-f9c1ab3045bb/Trinity+Church-8.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/87dda0a8-3040-4460-b233-f420750a780c/Trinity+Church-9.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/13988564-582c-455e-9b6f-29c723bed451/Trinity+Church-1.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fb56bf4f-0e7c-40cd-8a30-d06219172073/Trinity+Church-13.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:aec0a762-c35e-44b9-9db9-b445410dcdc6",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1e81aab0-672a-40ef-8ee4-324172b85e8b/Trinity+Church-14.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:82ac5ce6-b237-428d-a872-518cbe9ae5d2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/82492f12-6244-45a1-b882-0ddc7926cd86/Hotel-2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:82ac5ce6-b237-428d-a872-518cbe9ae5d2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/d8c9908c-63d7-4a28-91f1-1015024a4c49/Hotel-1.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:82ac5ce6-b237-428d-a872-518cbe9ae5d2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/e1d717ba-8bee-43d1-b612-58e50ef5a4f0/Hotel-4.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:82ac5ce6-b237-428d-a872-518cbe9ae5d2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/da83a59a-74c7-4bf2-8c1e-a6a98ce99a06/Hotel-3.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:82ac5ce6-b237-428d-a872-518cbe9ae5d2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b399db5c-ab00-4b98-9544-579ed580277b/Hotel-5.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:82ac5ce6-b237-428d-a872-518cbe9ae5d2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/76743656-1daf-404d-8805-b15d582d30a7/Hotel-6.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:82ac5ce6-b237-428d-a872-518cbe9ae5d2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/82492f12-6244-45a1-b882-0ddc7926cd86/Hotel-2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f7e8ec78-a4fd-4fac-9dcd-385ddce06322/Parco+Residence-12.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c1258a72-9178-431e-a1fa-003f91cc337a/Parco+Residence-13.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/45dec560-fa9b-4ec8-898c-a942503e44db/Parco+Residence-15.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/d255b48f-9d02-423e-b662-1c916d2d4fc1/Parco+Residence-14.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a1db389c-aba9-4c28-8c5d-be8526ed0b78/Parco+Residence-1.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/379d1330-f07c-4ff6-a3f5-0a0ebf14dbd3/Parco+Residence-2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a913f3ff-ae56-4afc-9da3-4dd6d319b104/Parco+Residence-3.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/15159832-62a7-412a-8b84-c8e713899393/Parco+Residence-9.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c6029b24-c8ec-4773-9182-372f53659426/Parco+Residence-8.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6be562f4-1463-48ba-9f45-51320e405a75/Parco+Residence-5.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1b9fabe3-5951-4d23-9d09-3bc7e2857b1f/Parco+Residence-7.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c768be1c-ea9c-4e4f-99dc-2e1f19d7c050/Parco+Residence-4.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:6274f92d-2064-4a9c-8d46-bfa6311e6a56",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f7e8ec78-a4fd-4fac-9dcd-385ddce06322/Parco+Residence-12.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/00e612d1-f64f-4d38-a078-b5afc12a4127/Conrad+Residence-14.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6889db1a-ea10-47e5-ab5f-5982b4e2123e/Conrad+Residence-15.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6adbbe37-54bf-400a-9e39-833d3ea06e47/Conrad+Residence-16.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7f8fcbb9-4fd9-4be5-8c8b-2c88c83a8e0e/Conrad+Residence-17.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/86e2b418-d63a-4a54-9d62-de9932e4aea6/Conrad+Residence-18.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6e7ca713-6471-4697-89fb-cff025f5bf90/Conrad+Residence-19.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b85fb321-92d3-44a8-8070-4e47deaae575/Conrad+Residence-20.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/29564708-0399-4ddd-b70a-68aace3da7c0/Conrad+Residence-21.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/43bd94ec-81be-473d-bb71-60c97d6c3352/Conrad+Residence-22.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/923fd76c-f6c1-4929-a6d7-a4237ff8b1a3/Conrad+Residence-23.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7f498c6c-d40f-4970-a0b4-d9475174c5fa/Conrad+Residence-24.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/841909a9-bd00-4104-8866-3bebeca81d6f/Conrad+Residence-25.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/521c2d92-2b75-4e08-a17a-f847c43e0c53/Conrad+Residence-26.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/98d27b0b-f626-4a97-b633-e5142d727c45/Conrad+Residence-27.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/57b33805-702d-4893-9045-f3ec277c9100/Conrad+Residence-28.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/04d1b84c-6fa8-468a-b66a-1fac5aa0112c/Conrad+Residence-30.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2c9b5bdc-e9f2-42a4-98aa-3729526a623a/Conrad+Residence-31.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/36d565b3-9bc6-4445-9a59-7df15ff884ed/Conrad+Residence-32.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1908f3fe-d28e-459c-a4a3-2e3feaaaae15/Conrad+Residence-33.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:167ac4a0-6a0a-43db-8eab-dcb1c551e77d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fa98872c-8902-4163-a99a-e94314e9486e/Brandons+House-8.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/9ff371d4-12b0-499b-928b-5e7dc27902bd/Brandons+House-2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ffd661c4-d6cc-43ad-82da-a83a6efcab53/Brandons+House-5.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/434a6045-cd83-42d4-9855-3d6f0e621dbf/Brandons+House-4.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/0d9a25ba-051c-432d-a79f-b6d09446d26e/Brandons+House-3.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/8e15bef4-fa19-4c7e-b458-4b90c2529509/Brandons+House-7.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bc55e6fe-b78d-4940-b484-53e592ad3466/Brandons+House-10.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4a40a962-e791-4581-a0fd-ec4ae11c2253/Brandons+House-6.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c8c45d07-8b89-40e2-947d-6c10e9c95a14/Brandons+House-9.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:7810ef5f-1ea1-4bce-90ef-71ccc9ea739d",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/123aab5a-5d9c-4da3-ade7-0c00a8ae39ea/Brandons+House-1.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5acfa8e2-ab12-4e79-9250-c56e77358799/Trinity+Church+Office-4+edit.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f0658d5e-5385-4180-964d-6c1d32fa1f44/Trinity+Church+Office-7.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c4abb930-3b38-4658-ba5e-9d1c6f553752/Trinity+Church+Office-9+edit.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/65cceffd-7348-454c-b5bc-65fcd3dde426/Trinity+Church+Office-6.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/79272505-1e82-4a4f-a18b-f1518777d775/Trinity+Church+Office-13.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/d1de37aa-de4d-4f94-83d0-542dfd73fa6a/Trinity+Church+Office-3+Edit.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4538d2a1-ba37-4512-af07-091ae0e5678e/Trinity+Church+Office-5.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/39cb7149-7e8c-4671-820c-ad372a64956a/Trinity+Church+Office-2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b32e375d-b66a-4968-80dc-cc3af7bfe7dc/Trinity+Church+Office-1.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bd4f1442-9392-4fe8-b2c5-b3af7734147f/Trinity+Church+Office-15+Edit.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/be142560-3187-44c6-937f-af9a5bb76c4e/Trinity+Church+Office-8.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2c2d6ebc-57ed-422f-90f2-c4fe753d7db1/Trinity+Church+Office-12.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:1278930d-054a-428e-8524-221c9c78158e",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5acfa8e2-ab12-4e79-9250-c56e77358799/Trinity+Church+Office-4+edit.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/eed88e19-ab27-4b5e-8a52-1adde7a6b5d8/Keim-10.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/478e6ad2-fc55-4762-b48c-b5fb05805e2d/Keim-16.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/35df99c4-71c0-4f9c-9e74-e1d50d74fc9b/Keim-11.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/61c0a0d3-8a9a-40df-bc54-eafd37aa462a/Keim-13.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/0709841a-0fbe-44b9-a158-4ffa29788c0a/Keim-14.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fdb1e197-5253-4f9b-8220-0164b36600db/Keim-12.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/68ded38a-b653-486f-9e94-b37967d14029/Keim-15.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bbe626a5-10f7-405c-a33d-48f36a1b78af/Keim-22.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7bbccbaa-9813-4fd3-bd46-42ba959e3473/Keim-28.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/73dadfab-1393-46a4-b4dd-756a667984bb/Keim-27.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c2f2528c-e86a-4524-9157-5a418b4cf671/Keim-29.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/e6b3e2aa-031c-4ece-ba7d-f88cdf9f056b/Keim-33.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b4ba5425-6348-42b4-ab33-1faa171914c3/Keim-35.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/9eba01b5-194f-4b87-a511-5fefe8625fe3/Keim-38.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7d129a68-79a0-4ad7-9e38-10e6d950e9d1/Keim-40.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:50333680-505c-4401-a9a9-fa8e41d07b64",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/eed88e19-ab27-4b5e-8a52-1adde7a6b5d8/Keim-10.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a162f250-9a9e-4534-8539-cf97fe354da8/Kit+Detail.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/347f1cc7-d335-4f7b-8ed5-0a6e29c0a386/Kit+Shelf.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/199ab360-67f6-4307-9d8a-b82ec369a930/Kit+Detail+3.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2552562b-0622-4402-9649-38b2cc78ac91/Living+Room+Detail.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7279d35a-716a-485a-8603-baf24f26626f/Chair.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c66e3390-0b69-4057-94a7-dc17d51e9d95/Bed+2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/3f6b3379-697b-423e-bdfa-accc6d1361b2/Vanity+Detail.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/be0c4f51-2299-4e39-9832-11801f512773/Vanity+Detail+2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5b86f7cc-57ea-40cb-8cf1-e68e1c9c8231/Bath+Towel+Detail.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7ef8128b-8fc2-48c3-aeca-58b7f26e8e07/Ext2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4484164b-6d54-4a3a-8650-654a14364de1/Ext.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/dabc3215-7ffd-402d-99d0-eab67c305b8c/DJI_0384.JPG"
+  },
+  {
+   "where": "portfolio.gallery_images:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/30ffd8a6-d378-454c-b765-a303f9bba3d9/DJI_0383.JPG"
+  },
+  {
+   "where": "portfolio.featured_image:1ae1c182-01e6-4160-aebd-66679262a9b2",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a36b7ac-c91d-4e07-aefa-d0c168014f1c/VW+Garage-4.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4e4d5a9e-d768-43a8-a6ba-6e9991c9f1b1/VW+Garage-1.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/0864c0f0-43c1-4df0-ac27-3c6688a2d963/VW+Garage-5.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/23fe45d3-4e1b-4716-b1c8-e6119553142f/VW+Garage-3.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/03213b7a-1a95-44ab-b32c-9fe62c46f955/VW+Garage-2.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/db57d7ea-109d-43cd-922c-76921ea255ee/VW+Garage-9.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/3c8b35a2-bd4b-4e4e-93d1-29024440248c/VW+Garage-8.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4edd91d7-4344-4544-80de-9bab1de452c7/VW+Garage-7.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/10a3094c-006a-4e84-8d7b-00128cd2ebc6/VW+Garage-6.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a120285-056b-4e3b-b388-1f30796bfbcf/VW+Garage-10.jpg"
+  },
+  {
+   "where": "portfolio.gallery_images:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c0f86a8d-511f-4448-841c-5e383c069a12/VW+Garage-11.jpg"
+  },
+  {
+   "where": "portfolio.featured_image:6756ef6b-d898-4809-bfa1-5828f6a686ac",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a36b7ac-c91d-4e07-aefa-d0c168014f1c/VW+Garage-4.jpg"
+  },
+  {
+   "where": "email_templates.html:5aca75e1-34e2-4e1d-932c-d5c5d5840a31",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4dc6b6ab-fa35-4a65-9cc2-5a0f0688b99a/Constructed+Matter+Projects-18.jpg?format=1000w"
+  },
+  {
+   "where": "email_templates.blocks:5aca75e1-34e2-4e1d-932c-d5c5d5840a31",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4dc6b6ab-fa35-4a65-9cc2-5a0f0688b99a/Constructed+Matter+Projects-18.jpg?format=1000w"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/eed88e19-ab27-4b5e-8a52-1adde7a6b5d8/Keim-10.jpg"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a36b7ac-c91d-4e07-aefa-d0c168014f1c/VW+Garage-4.jpg"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/82492f12-6244-45a1-b882-0ddc7926cd86/Hotel-2.jpg"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5acfa8e2-ab12-4e79-9250-c56e77358799/Trinity+Church+Office-4+edit.jpg"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f7e8ec78-a4fd-4fac-9dcd-385ddce06322/Parco+Residence-12.jpg"
+  },
+  {
+   "where": "email_templates.html:51b7238e-cd61-4584-af02-55ba0b00ff87",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1e81aab0-672a-40ef-8ee4-324172b85e8b/Trinity+Church-14.jpg"
+  },
+  {
+   "where": "email_templates.html:429db5de-be80-4ad9-aa5c-7b66385fc742",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a36b7ac-c91d-4e07-aefa-d0c168014f1c/VW+Garage-4.jpg"
+  },
+  {
+   "where": "email_templates.blocks:429db5de-be80-4ad9-aa5c-7b66385fc742",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a36b7ac-c91d-4e07-aefa-d0c168014f1c/VW+Garage-4.jpg"
+  },
+  {
+   "where": "staff_users.avatar_url:8b08000f-82c1-45c9-b4e0-11e90705c34e",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/05/yovana_hernandez.webp"
+  },
+  {
+   "where": "print_documents.html:440b0311-3697-4ae7-9841-308dd0e0abb7",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5acfa8e2-ab12-4e79-9250-c56e77358799/Trinity+Church+Office-4+edit.jpg"
+  },
+  {
+   "where": "print_documents.thumbnail_url:440b0311-3697-4ae7-9841-308dd0e0abb7",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5acfa8e2-ab12-4e79-9250-c56e77358799/Trinity+Church+Office-4+edit.jpg"
+  },
+  {
+   "where": "print_documents.blocks:440b0311-3697-4ae7-9841-308dd0e0abb7",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5acfa8e2-ab12-4e79-9250-c56e77358799/Trinity+Church+Office-4+edit.jpg"
+  },
+  {
+   "where": "team_members.profile_photo:47a3575c-1838-4d5b-b772-581067d06773",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/05/yovana_hernandez.webp"
+  },
+  {
+   "where": "blog_posts.featured_image:814ed609-089a-4381-8ed7-be69ce364154",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f7e8ec78-a4fd-4fac-9dcd-385ddce06322/Parco+Residence-12.jpg"
+  },
+  {
+   "where": "code:app/adu-casita/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738197942145-FYBTLO37J2J62G10XHFK/CMI_Ambassador_ADU_12.jpg?format=1800w"
+  },
+  {
+   "where": "code:app/home-view.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+  },
+  {
+   "where": "code:app/home-view.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a5134c71-2845-460c-98cc-a897b612b5d5/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "code:app/home-view.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg"
+  },
+  {
+   "where": "code:app/home-view.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712244593060-S7HC61T66LQH3IRBMVR9/Trinity+Church-14.jpg"
+  },
+  {
+   "where": "code:app/home-view.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c1b7f55a-c05b-415d-9dd4-8bdffe9f2949/Parco+Residence-12.jpg"
+  },
+  {
+   "where": "code:app/home-view.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712241900212-YJ82KS4IKVY52B3LLIZJ/Hotel-2.jpg"
+  },
+  {
+   "where": "code:app/improve-your-home/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg?format=1800w"
+  },
+  {
+   "where": "code:app/lp/design-build-enjoy/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "code:app/services/adu/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+  },
+  {
+   "where": "code:app/services/adu/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+  },
+  {
+   "where": "code:app/services/architectural-design/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7fac9d01-d6fb-4bd6-bcdf-aa1feb69aa7f/Schott+Residence-2.jpg?format=1500w"
+  },
+  {
+   "where": "code:app/services/architectural-design/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a5134c71-2845-460c-98cc-a897b612b5d5/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "code:app/services/commercial/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712241900212-YJ82KS4IKVY52B3LLIZJ/Hotel-2.jpg?format=1500w"
+  },
+  {
+   "where": "code:app/services/commercial/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712244593060-S7HC61T66LQH3IRBMVR9/Trinity+Church-14.jpg?format=1500w"
+  },
+  {
+   "where": "code:app/services/new-construction/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2dc42c14-bea2-4bcb-b8bd-d24b7b9cf1e7/Duff+Residence-2.jpg?format=1500w"
+  },
+  {
+   "where": "code:app/services/new-construction/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2dc42c14-bea2-4bcb-b8bd-d24b7b9cf1e7/Duff+Residence-2.jpg?format=1500w"
+  },
+  {
+   "where": "code:app/services/renovations-additions/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ca1f785c-2a89-43ad-a9a9-43e5d964e576/VW+Garage-4.jpg?format=1500w"
+  },
+  {
+   "where": "code:app/services/renovations-additions/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ca1f785c-2a89-43ad-a9a9-43e5d964e576/VW+Garage-4.jpg?format=1500w"
+  },
+  {
+   "where": "code:app/services/residential/page.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg?format=1500w"
+  },
+  {
+   "where": "code:components/auth/auth-layout.tsx",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "code:lib/site-editor/pages.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/VW-Garage-1-scaled.jpg"
+  },
+  {
+   "where": "code:lib/site-editor/pages.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/1_LorschKit3.jpg"
+  },
+  {
+   "where": "code:lib/site-editor/pages.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/Trinity-Church-Office-4.jpg"
+  },
+  {
+   "where": "code:lib/site-pages/data.ts",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/Brandon-Fadden.webp"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/brandon_fadden_2.jpg"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/11e8879b-0a8a-43df-8fa4-9ffb548f8e93/ConstructedMatter-LHP-26.jpg?format=1500w"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/joe_ballard_2-scaled.jpg"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/ben_peck.webp"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/ben_peck_2.png"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/angel_gutierrez.webp"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/552aef38-63f0-4d7e-b0ac-1ede2cb13a2a.jpeg"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/yovana_hernandez.webp"
+  },
+  {
+   "where": "code:lib/team/fallback.ts",
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/IMG_7145-scaled-e1776128272358.png"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/939f521a-c61c-4fa4-89d7-d1770cc6f2d0/Peffer-Pitt+Residence-5.jpg?format=1000w",
+   "status": 200,
+   "size": 137435,
+   "sha": "495da671380649b2d57272a26d0b574a8a043fc382e95a3734c71f0b260afb9d",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fb6dd0f7-7482-43d7-be8f-ec3b6eab845e/Peffer-Pitt+Residence-12.jpg?format=1000w",
+   "status": 200,
+   "size": 166022,
+   "sha": "c9b6f3a0242ae530e4006a45fcaa517e028d63406055b452e24ace58ce5c9ff6",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/453ed5cb-bc49-433a-bdb3-4eb7a1650f93/Peffer-Pitt+Residence-11.jpg?format=1000w",
+   "status": 200,
+   "size": 154288,
+   "sha": "d6c9f67065b6b24e193274b35f277058cb0aab9a5f5a86b8181d6ba2cb74d786",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/95b20940-20aa-4de8-9a49-969097db43d0/Peffer-Pitt+Residence-4.jpg?format=1000w",
+   "status": 200,
+   "size": 114499,
+   "sha": "d60b2c7e1777fa2f7c628353ebc9659292f6fb768756daa6b377732ff8dd7cf0",
+   "format": "jpeg",
+   "w": 1000,
+   "h": 667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/87ff87bb-8959-4f62-9bb7-a435fbdd039c/Peffer-Pitt+Residence-1.jpg?format=1000w",
+   "status": 200,
+   "size": 131235,
+   "sha": "5ce3bf5084feaee6869aaa03e7e4ddb989d514449f66570760fd8f4f3b8b072e",
+   "format": "jpeg",
+   "w": 1000,
+   "h": 668
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/44e3160f-ecfb-4fd7-9958-d7b7bf8c8cc9/Peffer-Pitt+Residence-3.jpg?format=1000w",
+   "status": 200,
+   "size": 127132,
+   "sha": "ee54fd95c14dc4d0404781d32d72a9df4a222ed4f0e3e6b08b337711f2238c9f",
+   "format": "jpeg",
+   "w": 1000,
+   "h": 666
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ee4d8433-5b36-4338-bda3-d3773d89c76d/Peffer-Pitt+Residence-10.jpg?format=1000w",
+   "status": 200,
+   "size": 95710,
+   "sha": "6c93727c42ab8a42df92e260687e31f37a510af12adc863ab6a18b1912f495d0",
+   "format": "jpeg",
+   "w": 1000,
+   "h": 667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/98f152da-b40d-407d-8dd5-2c6625245860/Peffer-Pitt+Residence-13.jpg?format=1000w",
+   "status": 200,
+   "size": 233457,
+   "sha": "415d21f08e5d5cf1957282983da13eccfc73cd8ae1ad3060ed62c20e61212f22",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a6d07591-3c76-4497-a71d-54f4762c97e0/Peffer-Pitt+Residence-14.jpg?format=1000w",
+   "status": 200,
+   "size": 184677,
+   "sha": "5167979bdf004245d3328a235386db1d4be70106466147b8a79074e0eb63393f",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/05975efa-6385-45e1-86a6-3af1644a814c/Peffer-Pitt+Residence-15.jpg?format=1000w",
+   "status": 200,
+   "size": 153761,
+   "sha": "ec5f715fe95aacb5cb38f9f0357254bf0bbe1fbe9d19a61d7410cacef4529915",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/e47a1cf4-f1b0-40e2-875a-492528da55e2/Peffer-Pitt+Residence-2.jpg?format=1000w",
+   "status": 200,
+   "size": 141087,
+   "sha": "ae548eb6e66de252af17e7bf849e10b4f9c5d8596947c44b4a9471e3e60ebaf5",
+   "format": "jpeg",
+   "w": 1000,
+   "h": 667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a913a8a8-ebf0-4e45-b0d9-47b914795603/Peffer-Pitt+Residence-19.jpg?format=1000w",
+   "status": 200,
+   "size": 104531,
+   "sha": "457324a44e9901dc30ceb3009f5a97041bf300a762b852056d8477b0a405b34e",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a8a642c-07a7-435e-89a2-29c9aa266fe7/Peffer-Pitt+Residence-6.jpg?format=1000w",
+   "status": 200,
+   "size": 95631,
+   "sha": "1cb2b31d29b4f2d900f302be14f15b927fbbaac53b79a50beef4d6b8354bb52f",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/59f948be-a1f4-4904-a550-e569e2d8c229/Peffer-Pitt+Residence-8.jpg?format=1000w",
+   "status": 200,
+   "size": 128582,
+   "sha": "f090459a53ca880da33f100b76a81ea46dd73fa3f2f98f67c1725ad00908f7fd",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/53b7aeb0-ce80-4dcb-b3c1-97d40185e860/Peffer-Pitt+Residence-16.jpg?format=1000w",
+   "status": 200,
+   "size": 174391,
+   "sha": "795c2e6213c150dff260f00c0275581dd3ba4684d8b712e60c7ec3bed1cdd209",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/468d96f3-5701-4135-bb09-ec92a93d2a9e/Peffer-Pitt+Residence-7.jpg?format=1000w",
+   "status": 200,
+   "size": 122646,
+   "sha": "f2ddddfd7bbddf58fc6f7fc99752523b448a7f694723aef4f7789adc6565c7a4",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/90f5a622-3c74-4a9e-b3da-2aa75ead68a8/Peffer-Pitt+Residence-17.jpg?format=1000w",
+   "status": 200,
+   "size": 110071,
+   "sha": "54d3257052c08874bb9ece1c32e249e033c137f8f8709a8abd8eef76c54464ec",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7dede715-7ff2-45ec-b033-fe7ecbe6d58f/Peffer-Pitt+Residence-18.jpg?format=1000w",
+   "status": 200,
+   "size": 102961,
+   "sha": "11939ddeaeb0150571fba249c8cfaa6e58600dce0711e85e1cc1b90f3f84ad7e",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/aec8cd5c-743d-4ec3-b285-90a52dbd01e0/Trinity+Church-15.jpg",
+   "status": 200,
+   "size": 617748,
+   "sha": "b65404d22ad13b5a2dcea5c821aaa230e3ced263bab65204ea1305bd73ce0dc1",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1e81aab0-672a-40ef-8ee4-324172b85e8b/Trinity+Church-14.jpg",
+   "status": 200,
+   "size": 589986,
+   "sha": "830ad0b52bf2232a183c910f6e05dc8d4d172b6443b1f38f0bfe9d22c51876ab",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f6d950dc-4ea8-4283-b330-0ae350bd1b3b/Screenshot+2023-05-08+at+8.54.25+PM.png",
+   "status": 200,
+   "size": 1697001,
+   "sha": "e1c7f82bae07433f8c047421132a5fa1af883c13e6e0ba24da54188df1ad00be",
+   "format": "png",
+   "w": 1870,
+   "h": 1244
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/52e3781f-0dd7-420e-9f2c-971f7f028306/Trinity+Church-16.jpg",
+   "status": 200,
+   "size": 642097,
+   "sha": "2bd8d354da942c53509405c8840ac921d8662f0e21fa985f99730e05981cb4d4",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b44acf0f-b3cb-4af9-9fa2-f40046cc8707/Trinity+Church-7.jpg",
+   "status": 200,
+   "size": 443317,
+   "sha": "5f32a00707e1d5c0c6969372fe24dd72d1b4419fa4729be2ae07b26800174225",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4318ba63-2f0a-437c-9979-f9c1ab3045bb/Trinity+Church-8.jpg",
+   "status": 200,
+   "size": 362029,
+   "sha": "fd3ea51cd6f87fe5ef8a774deb98b32f86ae6ecbc5c4dce463fd4b0feda826b4",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bd631bff-603c-4681-aa82-ef0e099ca5b7/Trinity+Church-6.jpg",
+   "status": 200,
+   "size": 387418,
+   "sha": "c20b0edb4f216fece5009b8d76368ed43c549bcb063dfe2621ff9a857f404fc2",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/87dda0a8-3040-4460-b233-f420750a780c/Trinity+Church-9.jpg",
+   "status": 200,
+   "size": 217220,
+   "sha": "1db21ab89e2716a7a433104d95153604b77eae06a07a54db8b4dd42047ae1f38",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/13988564-582c-455e-9b6f-29c723bed451/Trinity+Church-1.jpg",
+   "status": 200,
+   "size": 258566,
+   "sha": "80a682443050a0ae9758f4aa467a12f635d18a2ddbf4ba789eb5fcaf0cd21483",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fb56bf4f-0e7c-40cd-8a30-d06219172073/Trinity+Church-13.jpg",
+   "status": 200,
+   "size": 545549,
+   "sha": "f729065548aac0c2216127b1acc8669dced173527d21e81d6b0e4a67aaeb7ace",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/e1d717ba-8bee-43d1-b612-58e50ef5a4f0/Hotel-4.jpg",
+   "status": 200,
+   "size": 458609,
+   "sha": "250f4c6183c2d2c66768d787fbde39f2d8057d2c2b2733bb5feccfbb043c911c",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1199
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/d8c9908c-63d7-4a28-91f1-1015024a4c49/Hotel-1.jpg",
+   "status": 200,
+   "size": 443647,
+   "sha": "e8d4a6e2b5c8791951a83a164d9470282d2b97d6c4827ca519ee7c9b026fc61b",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/da83a59a-74c7-4bf2-8c1e-a6a98ce99a06/Hotel-3.jpg",
+   "status": 200,
+   "size": 389602,
+   "sha": "e37e9b1742ceb051e51d72776aee692190d98acf9b94577e38de2d07e27ba582",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/82492f12-6244-45a1-b882-0ddc7926cd86/Hotel-2.jpg",
+   "status": 200,
+   "size": 453449,
+   "sha": "7003ab4da6a07453313d7275680f00fc15178a95a5b87fc7233b748bac360b11",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f7e8ec78-a4fd-4fac-9dcd-385ddce06322/Parco+Residence-12.jpg",
+   "status": 200,
+   "size": 411522,
+   "sha": "a85bf64b0ed2e89b8b0132edf1076436607d20b3983208d85798b76ccda1b752",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b399db5c-ab00-4b98-9544-579ed580277b/Hotel-5.jpg",
+   "status": 200,
+   "size": 390105,
+   "sha": "295034c4743acf92c5ed86f30b7304ab2ef46149f68026e931381a25ff73d520",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/45dec560-fa9b-4ec8-898c-a942503e44db/Parco+Residence-15.jpg",
+   "status": 200,
+   "size": 174743,
+   "sha": "3e873889851a37819f5309702d12c03f0d1c5d276c8fa1e951ee63748430a94d",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/76743656-1daf-404d-8805-b15d582d30a7/Hotel-6.jpg",
+   "status": 200,
+   "size": 401225,
+   "sha": "54403838babcf04c3b49793d8fcdadd7b3dc7b170e7c76bf849407d8b9ad3886",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c1258a72-9178-431e-a1fa-003f91cc337a/Parco+Residence-13.jpg",
+   "status": 200,
+   "size": 351598,
+   "sha": "4c95ed16890cd5fdf60ace01d8add6f6614ac6e2914eaf7e1ac8d328fecab540",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/d255b48f-9d02-423e-b662-1c916d2d4fc1/Parco+Residence-14.jpg",
+   "status": 200,
+   "size": 302461,
+   "sha": "417cca13897b8bf48228debaac6b17aa8c7427849af67294c32509b5f169e2b2",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/379d1330-f07c-4ff6-a3f5-0a0ebf14dbd3/Parco+Residence-2.jpg",
+   "status": 200,
+   "size": 263014,
+   "sha": "def5b81c6507337e2303384ccd79107176459bc9326e6f73d9bd3185afa23d09",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a1db389c-aba9-4c28-8c5d-be8526ed0b78/Parco+Residence-1.jpg",
+   "status": 200,
+   "size": 288287,
+   "sha": "32779beb04768bca1357c6913fee818295b8b6a602af4bce47293f7fd9066f07",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a913f3ff-ae56-4afc-9da3-4dd6d319b104/Parco+Residence-3.jpg",
+   "status": 200,
+   "size": 281566,
+   "sha": "7d9aa580692ea166604f6f3ab8605bf4a6b82ee0fb511ac61428206c6fa1d1c8",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1199
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/15159832-62a7-412a-8b84-c8e713899393/Parco+Residence-9.jpg",
+   "status": 200,
+   "size": 118557,
+   "sha": "c10c27d6e21b684cca0102f54006dd5f01f3fd7dbf1507a77eb6f654ef50b3d8",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c6029b24-c8ec-4773-9182-372f53659426/Parco+Residence-8.jpg",
+   "status": 200,
+   "size": 96715,
+   "sha": "400df300024b2a201a59f55bb7b22d83fff53eccb1670a1c4f8aab8fe37a303f",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6be562f4-1463-48ba-9f45-51320e405a75/Parco+Residence-5.jpg",
+   "status": 200,
+   "size": 182859,
+   "sha": "0cf3e3456934739dc107da8cbf0db33cac89713b168dba915ca8f06eb229baad",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1b9fabe3-5951-4d23-9d09-3bc7e2857b1f/Parco+Residence-7.jpg",
+   "status": 200,
+   "size": 133445,
+   "sha": "8c80600ad1f1ecce56682c9a9d74ad1e49223df1e6df5889eb1cb762edd8affb",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg",
+   "status": 200,
+   "size": 321371,
+   "sha": "5d072b95b76b0b5a04b328e181b9bc6082236d187d68a01260ca7f3629dbb1b0",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c768be1c-ea9c-4e4f-99dc-2e1f19d7c050/Parco+Residence-4.jpg",
+   "status": 200,
+   "size": 299081,
+   "sha": "1a99b5e6220a466eaacb401ec19b605d6faf807a062bbe0dfba6497f09b82001",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/00e612d1-f64f-4d38-a078-b5afc12a4127/Conrad+Residence-14.jpg",
+   "status": 200,
+   "size": 184031,
+   "sha": "6988f9595e62b0cd04de8fedb08fec8b124877b9c32aeb7b58b2a3d43e45fa17",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6889db1a-ea10-47e5-ab5f-5982b4e2123e/Conrad+Residence-15.jpg",
+   "status": 200,
+   "size": 164101,
+   "sha": "a4bf343b707a357b13582667919d3a3a508d1901c5ae0770acda8a9cde8408e8",
+   "format": "jpeg",
+   "w": 801,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6adbbe37-54bf-400a-9e39-833d3ea06e47/Conrad+Residence-16.jpg",
+   "status": 200,
+   "size": 238250,
+   "sha": "37a9da5c4a10d200cded3923d602df26531a3e12619fcafb3a285649d3883e57",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1197
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7f8fcbb9-4fd9-4be5-8c8b-2c88c83a8e0e/Conrad+Residence-17.jpg",
+   "status": 200,
+   "size": 241358,
+   "sha": "8662c3e4211c8425a30d0fef432204a27d757c6a4d098dcfbeb913750f0f8ba1",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/86e2b418-d63a-4a54-9d62-de9932e4aea6/Conrad+Residence-18.jpg",
+   "status": 200,
+   "size": 141421,
+   "sha": "10a1ba5fd006da0ebc4805f66e06e71ebdf6dd99b3fa39b7bf7a81b2222f79e9",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b85fb321-92d3-44a8-8070-4e47deaae575/Conrad+Residence-20.jpg",
+   "status": 200,
+   "size": 152464,
+   "sha": "50fa485f8f03bedb1229dadcdce2dbb30ca7c89ca168fe3877a618e4a3331933",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/6e7ca713-6471-4697-89fb-cff025f5bf90/Conrad+Residence-19.jpg",
+   "status": 200,
+   "size": 292478,
+   "sha": "2fc207bc8bec0b8a1437305a2c90cfbe9d04850163f387fd734db2b3d26de3c1",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/43bd94ec-81be-473d-bb71-60c97d6c3352/Conrad+Residence-22.jpg",
+   "status": 200,
+   "size": 256249,
+   "sha": "d82305c84bc91b0360e8542ce9bebdbcb576c4460bb12568da1c9b9b53dfc824",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/29564708-0399-4ddd-b70a-68aace3da7c0/Conrad+Residence-21.jpg",
+   "status": 200,
+   "size": 318153,
+   "sha": "e6c5a921ac4456849798583615523797939e8ff67dc1de5b36149ba58539354c",
+   "format": "jpeg",
+   "w": 1798,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7f498c6c-d40f-4970-a0b4-d9475174c5fa/Conrad+Residence-24.jpg",
+   "status": 200,
+   "size": 247081,
+   "sha": "f8c259ec697a43a009d9a5d310181942de31e988457e6fece6ad98fbb6a04eae",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/923fd76c-f6c1-4929-a6d7-a4237ff8b1a3/Conrad+Residence-23.jpg",
+   "status": 200,
+   "size": 124331,
+   "sha": "38846a85625de747e288211564ccf975750a7f1ab7c87b6559da4de05b12fc88",
+   "format": "jpeg",
+   "w": 801,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/521c2d92-2b75-4e08-a17a-f847c43e0c53/Conrad+Residence-26.jpg",
+   "status": 200,
+   "size": 157564,
+   "sha": "c1faf466ee65e57feb1f3325fcce86d0cb6461aef411e39e3edef9666d517e20",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/841909a9-bd00-4104-8866-3bebeca81d6f/Conrad+Residence-25.jpg",
+   "status": 200,
+   "size": 131963,
+   "sha": "f0ff30249d1f63af65d5b761019255042d1d4d60f9b666bf636069867d1b73d5",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/57b33805-702d-4893-9045-f3ec277c9100/Conrad+Residence-28.jpg",
+   "status": 200,
+   "size": 152975,
+   "sha": "4adbaf7252b0c86856c9674d421bacb377a4100c1261d928a5502ed06dc27768",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/98d27b0b-f626-4a97-b633-e5142d727c45/Conrad+Residence-27.jpg",
+   "status": 200,
+   "size": 322059,
+   "sha": "9f9b83db5b5ac1d7dcae0ad858e381cf15a35127ec23e82cc2970b14135e5ff9",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/04d1b84c-6fa8-468a-b66a-1fac5aa0112c/Conrad+Residence-30.jpg",
+   "status": 200,
+   "size": 176942,
+   "sha": "661a91b54fe9374b6f1a3cd98c7188b630e8e5c9b88ab62f8dff05e9f1c7b6aa",
+   "format": "jpeg",
+   "w": 801,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2c9b5bdc-e9f2-42a4-98aa-3729526a623a/Conrad+Residence-31.jpg",
+   "status": 200,
+   "size": 128460,
+   "sha": "21e40af2653c14dcc222f16155dd892e8d7177e0d2778838ec88fea560f27555",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1908f3fe-d28e-459c-a4a3-2e3feaaaae15/Conrad+Residence-33.jpg",
+   "status": 200,
+   "size": 115979,
+   "sha": "f05d27d6831e581d71b8a87b32b020f0531256d09632cc800bef86ade47dd3a3",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/36d565b3-9bc6-4445-9a59-7df15ff884ed/Conrad+Residence-32.jpg",
+   "status": 200,
+   "size": 104336,
+   "sha": "9dc5e8cdcd2537265bd79532e325c0d5a3655914ac2a09d4e2283c5f317c0961",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fa98872c-8902-4163-a99a-e94314e9486e/Brandons+House-8.jpg",
+   "status": 200,
+   "size": 169038,
+   "sha": "cda1cbcb95ed6c58635a0f6e435d80dc9f3dc5997faf1fd7f426b59b04e7eb6b",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/9ff371d4-12b0-499b-928b-5e7dc27902bd/Brandons+House-2.jpg",
+   "status": 200,
+   "size": 295181,
+   "sha": "8ab790867b7298e3c2b30ae5a73857e5fbab3126b808f25bc41693df5198c4ee",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ffd661c4-d6cc-43ad-82da-a83a6efcab53/Brandons+House-5.jpg",
+   "status": 200,
+   "size": 156457,
+   "sha": "757b035d1c01ac63ef5059768c7b253ed57f568bf2c6a67ebd48e2ba7c41b874",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/434a6045-cd83-42d4-9855-3d6f0e621dbf/Brandons+House-4.jpg",
+   "status": 200,
+   "size": 161211,
+   "sha": "f4b440207681fc6048aeef83edc304de595f57722f3afc1db9b2398c2e397d02",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/0d9a25ba-051c-432d-a79f-b6d09446d26e/Brandons+House-3.jpg",
+   "status": 200,
+   "size": 156368,
+   "sha": "e0c2aa1a80e3697ce1436667423e5cba3ae681fc9830053b681c8e1c7109eee4",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/8e15bef4-fa19-4c7e-b458-4b90c2529509/Brandons+House-7.jpg",
+   "status": 200,
+   "size": 146480,
+   "sha": "cda77f21713c0b291ef43f043d2b6d1821a74e524f0463a3c3a7ec7117ab53bf",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bc55e6fe-b78d-4940-b484-53e592ad3466/Brandons+House-10.jpg",
+   "status": 200,
+   "size": 129597,
+   "sha": "8e1a4fe36606633c0cd5b6b04deea464cfbf7b5d80e05fe050cce0cd34ab61f8",
+   "format": "jpeg",
+   "w": 801,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c8c45d07-8b89-40e2-947d-6c10e9c95a14/Brandons+House-9.jpg",
+   "status": 200,
+   "size": 262967,
+   "sha": "42e764c30e3765426a2bf7d19b7ec06798d892702c12b180656e8701a8ad3ec4",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4a40a962-e791-4581-a0fd-ec4ae11c2253/Brandons+House-6.jpg",
+   "status": 200,
+   "size": 311054,
+   "sha": "2dc9f314943cbcd63de6624f206cf61c7b126c25960f0001ead09e3f7e51d295",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/123aab5a-5d9c-4da3-ade7-0c00a8ae39ea/Brandons+House-1.jpg",
+   "status": 200,
+   "size": 286451,
+   "sha": "b625bb0af0be4eabd7ecaf8f1eefd7e0a60de2bdfc5ad3d9b352be7595adbf09",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f0658d5e-5385-4180-964d-6c1d32fa1f44/Trinity+Church+Office-7.jpg",
+   "status": 200,
+   "size": 323170,
+   "sha": "9bfc76f637340064a1dd7382b944d9ccbf0b4b0de93da7d186d5801b51a49e02",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5acfa8e2-ab12-4e79-9250-c56e77358799/Trinity+Church+Office-4+edit.jpg",
+   "status": 200,
+   "size": 351374,
+   "sha": "def3e4b7243624343e4355e21d846b626f51fcf0de3337d59e42205d6bca999e",
+   "format": "jpeg",
+   "w": 1798,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c4abb930-3b38-4658-ba5e-9d1c6f553752/Trinity+Church+Office-9+edit.jpg",
+   "status": 200,
+   "size": 187517,
+   "sha": "4c0b3297311e85babcbda4c2d0de5e5a57e8e22be884643e9c3323f598593958",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/65cceffd-7348-454c-b5bc-65fcd3dde426/Trinity+Church+Office-6.jpg",
+   "status": 200,
+   "size": 407132,
+   "sha": "e47f3331e6182fef95695ae4aee3d3a05df79f08839a59805092ec4dba3465ab",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/79272505-1e82-4a4f-a18b-f1518777d775/Trinity+Church+Office-13.jpg",
+   "status": 200,
+   "size": 163771,
+   "sha": "e7036f526b257b0b08c83e800f499dc4441626b2f60cbe41258a277056d7ad03",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/d1de37aa-de4d-4f94-83d0-542dfd73fa6a/Trinity+Church+Office-3+Edit.jpg",
+   "status": 200,
+   "size": 472428,
+   "sha": "85dff1908487aa1c6598753610f8553d54c47e435b18a1688303f0389ada8ed2",
+   "format": "jpeg",
+   "w": 1796,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4538d2a1-ba37-4512-af07-091ae0e5678e/Trinity+Church+Office-5.jpg",
+   "status": 200,
+   "size": 128724,
+   "sha": "6e8088c05f790b22bdd17ebb93d59af6ba57b438cf99e426e16638fe58c4c374",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/39cb7149-7e8c-4671-820c-ad372a64956a/Trinity+Church+Office-2.jpg",
+   "status": 200,
+   "size": 407009,
+   "sha": "4879a0b37127db5b4073e4d438a7bc360cbf83cedf7af88f09ece9c912a8eb77",
+   "format": "jpeg",
+   "w": 1797,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/be142560-3187-44c6-937f-af9a5bb76c4e/Trinity+Church+Office-8.jpg",
+   "status": 200,
+   "size": 138712,
+   "sha": "dd5d461d66c8eccb025308eecb38ba8d9e438c5ee2a47e6a5d40ab91094eaedd",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bd4f1442-9392-4fe8-b2c5-b3af7734147f/Trinity+Church+Office-15+Edit.jpg",
+   "status": 200,
+   "size": 150765,
+   "sha": "d4e36838885e22085ca16fa7e2065182a6ffb9fb3b675d174dd632182c759369",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b32e375d-b66a-4968-80dc-cc3af7bfe7dc/Trinity+Church+Office-1.jpg",
+   "status": 200,
+   "size": 435974,
+   "sha": "f308b4f3eb6c1059de14f2e8b99d44707bf4b6fb30235ccdab1841361b1bb72a",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2c2d6ebc-57ed-422f-90f2-c4fe753d7db1/Trinity+Church+Office-12.jpg",
+   "status": 200,
+   "size": 250286,
+   "sha": "770a883f445027a913afccf35a42371c85482017fb03cea15f0fecdd95c89e0a",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/eed88e19-ab27-4b5e-8a52-1adde7a6b5d8/Keim-10.jpg",
+   "status": 200,
+   "size": 441818,
+   "sha": "e987e6b8af173e199e531598c829abd63bac9c1ce532b9592946b34449b2d0af",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/35df99c4-71c0-4f9c-9e74-e1d50d74fc9b/Keim-11.jpg",
+   "status": 200,
+   "size": 996787,
+   "sha": "aef8e03b597030dd6fc1b503523ee6658aab7018aa0d9bd40f2d3ffa88beafd0",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3751
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/478e6ad2-fc55-4762-b48c-b5fb05805e2d/Keim-16.jpg",
+   "status": 200,
+   "size": 1103626,
+   "sha": "50f280c9c8d6c5d78afb6a7dfb72cab48e202a7eadeaabb04f12970af0c17753",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/61c0a0d3-8a9a-40df-bc54-eafd37aa462a/Keim-13.jpg",
+   "status": 200,
+   "size": 1092653,
+   "sha": "5da6f4aeecae01869371a3b55af2ec94eacac0e19ff7421df07cc65ded697934",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3751
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/68ded38a-b653-486f-9e94-b37967d14029/Keim-15.jpg",
+   "status": 200,
+   "size": 471731,
+   "sha": "284a72b6b68282f762bbca40c0e238e9b8cb76ca709df91f97fee51e453b7950",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/fdb1e197-5253-4f9b-8220-0164b36600db/Keim-12.jpg",
+   "status": 200,
+   "size": 749202,
+   "sha": "2a59a2adc086096ad221fba24c44485ac360377e19ba02bd4b38e02eb4c73ab2",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/0709841a-0fbe-44b9-a158-4ffa29788c0a/Keim-14.jpg",
+   "status": 200,
+   "size": 1572479,
+   "sha": "668f08ad588db57ac26477384e2229e094337e919079a2a4e21694793775156c",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/bbe626a5-10f7-405c-a33d-48f36a1b78af/Keim-22.jpg",
+   "status": 200,
+   "size": 1248988,
+   "sha": "1488badd716425ad935259f066da6fd38df8e2d4d737c6c0530a0a8a62ce9875",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7bbccbaa-9813-4fd3-bd46-42ba959e3473/Keim-28.jpg",
+   "status": 200,
+   "size": 1154213,
+   "sha": "eb177e579e1d31eff69854e3086b840ee04f9b46c6aa6f7fb857ede4adf77492",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/73dadfab-1393-46a4-b4dd-756a667984bb/Keim-27.jpg",
+   "status": 200,
+   "size": 1457263,
+   "sha": "9fea2a98ef793391b596a3114d3d037719e7d2c845d59e34d1bbd96a2df0ae3f",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c2f2528c-e86a-4524-9157-5a418b4cf671/Keim-29.jpg",
+   "status": 200,
+   "size": 1120885,
+   "sha": "79c9633096984ca600e06f52079ce5d173ac252be9b71cb9d536657c60a314a4",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3741
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/e6b3e2aa-031c-4ece-ba7d-f88cdf9f056b/Keim-33.jpg",
+   "status": 200,
+   "size": 843716,
+   "sha": "a000dee1f51cc468606f731e394610725a8feedecaa72c906c5de6820ded2833",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/b4ba5425-6348-42b4-ab33-1faa171914c3/Keim-35.jpg",
+   "status": 200,
+   "size": 1201166,
+   "sha": "5bc4835e28fec21ee35ef24507761f2b0e9b95692d2dbb656e1738130a8173d9",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg",
+   "status": 200,
+   "size": 458840,
+   "sha": "19e53b50ed69e9ad06c300e116b24cff60d9395cb1d34f0cff716dcf4962efe4",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a162f250-9a9e-4534-8539-cf97fe354da8/Kit+Detail.jpg",
+   "status": 200,
+   "size": 891427,
+   "sha": "34a0f7998cfae3d53f44deac35e9a3e395f7cadbb8a75581d2ec625403404f03",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3313
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7d129a68-79a0-4ad7-9e38-10e6d950e9d1/Keim-40.jpg",
+   "status": 200,
+   "size": 707525,
+   "sha": "c7ffc7d1230cd48fbee533c31cd7a7ac445f6972631c0e679f74f0d72f1a1372",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/9eba01b5-194f-4b87-a511-5fefe8625fe3/Keim-38.jpg",
+   "status": 200,
+   "size": 1116453,
+   "sha": "670064069f70f55cf26fcfc92ecec9a3724ed69495acb665303aacc9d7ecfc76",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/347f1cc7-d335-4f7b-8ed5-0a6e29c0a386/Kit+Shelf.jpg",
+   "status": 200,
+   "size": 826868,
+   "sha": "dbde83c696b70ae95de176ff5457e25518a993e15ad223cc35e01a01c2816f94",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/199ab360-67f6-4307-9d8a-b82ec369a930/Kit+Detail+3.jpg",
+   "status": 200,
+   "size": 925078,
+   "sha": "478aa5061803a24815fd8576864ab8e77db3b648023e5b54f831809dd76376b7",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2552562b-0622-4402-9649-38b2cc78ac91/Living+Room+Detail.jpg",
+   "status": 200,
+   "size": 787983,
+   "sha": "da3fce713b44c27f2195de916ea66a56d74f0d01b54f7e5628b4ae8f460fe7ad",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c66e3390-0b69-4057-94a7-dc17d51e9d95/Bed+2.jpg",
+   "status": 200,
+   "size": 883499,
+   "sha": "d74d057792c2537dc3671f6c8cce61ceb757c8b4da2a74d27c2a0f87de992063",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3698
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7279d35a-716a-485a-8603-baf24f26626f/Chair.jpg",
+   "status": 200,
+   "size": 719207,
+   "sha": "bb6ee7876324241a01287a75d72978a3777f35b0851c8fe7ae17d59b1dca76a4",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/3f6b3379-697b-423e-bdfa-accc6d1361b2/Vanity+Detail.jpg",
+   "status": 200,
+   "size": 660610,
+   "sha": "4c0c6f73db3339b0171829e54f172730fd1bc3ba5bcd5e7462498b3dec22c3c2",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/be0c4f51-2299-4e39-9832-11801f512773/Vanity+Detail+2.jpg",
+   "status": 200,
+   "size": 961551,
+   "sha": "34c5351b5872b566f9656d123947bcc58fe05cd511fd14f618698c51eaca88f1",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/5b86f7cc-57ea-40cb-8cf1-e68e1c9c8231/Bath+Towel+Detail.jpg",
+   "status": 200,
+   "size": 831721,
+   "sha": "bcad2290de141a2615e5771fcfbf15df7ef38f266ba947a942d0bab7dd0afeae",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 3750
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7ef8128b-8fc2-48c3-aeca-58b7f26e8e07/Ext2.jpg",
+   "status": 200,
+   "size": 691541,
+   "sha": "12b377be4890bd259058c553129a153563fb37e33108fd816c932cf7c729801c",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4484164b-6d54-4a3a-8650-654a14364de1/Ext.jpg",
+   "status": 200,
+   "size": 944265,
+   "sha": "459feb11a77f745d03f15fb1eda5fa4957ee5d7b422091644b4f5eb1b825ccce",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a36b7ac-c91d-4e07-aefa-d0c168014f1c/VW+Garage-4.jpg",
+   "status": 200,
+   "size": 386019,
+   "sha": "779ab2d5eccffdb94a8ba51ea27d2c09bc1f9c04c3a67d48dddb9277063bea89",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1197
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4e4d5a9e-d768-43a8-a6ba-6e9991c9f1b1/VW+Garage-1.jpg",
+   "status": 200,
+   "size": 551789,
+   "sha": "c1a4bb1d31ec2c9362af994a9eddd48da275240b1d1ac95b72e2b39920dca338",
+   "format": "jpeg",
+   "w": 1798,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/30ffd8a6-d378-454c-b765-a303f9bba3d9/DJI_0383.JPG",
+   "status": 200,
+   "size": 1293650,
+   "sha": "f0ce6177d6f783f058cc5f0e40d7de41f68eca7398f42150570463d72d5b8108",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1875
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/0864c0f0-43c1-4df0-ac27-3c6688a2d963/VW+Garage-5.jpg",
+   "status": 200,
+   "size": 329180,
+   "sha": "0aee71378020acb03fb3ee48d4c4e5d0bba9564adad6b35c0c3374be1d4be787",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/dabc3215-7ffd-402d-99d0-eab67c305b8c/DJI_0384.JPG",
+   "status": 200,
+   "size": 1175616,
+   "sha": "a439015c6228459696870f6f92c63cf13ddd651681d0418846b354d988320b10",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1875
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/23fe45d3-4e1b-4716-b1c8-e6119553142f/VW+Garage-3.jpg",
+   "status": 200,
+   "size": 309879,
+   "sha": "3cbf26029b1c667bc14bc01d97ffdf12b93fb6cd5006f7adea5c12254d8cef7e",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/db57d7ea-109d-43cd-922c-76921ea255ee/VW+Garage-9.jpg",
+   "status": 200,
+   "size": 207320,
+   "sha": "d1e99d987c321ba6f88774dc4b0d7c9e0befd3dfe2527fd3c8f2cefc7b762c3b",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/03213b7a-1a95-44ab-b32c-9fe62c46f955/VW+Garage-2.jpg",
+   "status": 200,
+   "size": 300186,
+   "sha": "860b3ce44a79d7549dfa57ae5ff035b2f3f1749a1a4de926e8c6baac82d5cb8b",
+   "format": "jpeg",
+   "w": 1793,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/3c8b35a2-bd4b-4e4e-93d1-29024440248c/VW+Garage-8.jpg",
+   "status": 200,
+   "size": 208270,
+   "sha": "d86366013f8ffa92efd6452a059a0ac0095ab0b68514ccec5586ade40a5c6aa6",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/10a3094c-006a-4e84-8d7b-00128cd2ebc6/VW+Garage-6.jpg",
+   "status": 200,
+   "size": 131081,
+   "sha": "8c96a31d18db67072bd0f1e1833e7b2a3ed97a4d69f96ccd22cfab6ba01c7d02",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4edd91d7-4344-4544-80de-9bab1de452c7/VW+Garage-7.jpg",
+   "status": 200,
+   "size": 329704,
+   "sha": "96e7ac893a89a45257f0e1beded9ea374a33313fa9bbcf274fe0041a53106618",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738197942145-FYBTLO37J2J62G10XHFK/CMI_Ambassador_ADU_12.jpg?format=1800w",
+   "status": 404,
+   "error": "status 404"
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c0f86a8d-511f-4448-841c-5e383c069a12/VW+Garage-11.jpg",
+   "status": 200,
+   "size": 318023,
+   "sha": "a10a2f56f8dff77f86aaec5e8e6328b0c473919d51834ecd9bee8d311fe4e316",
+   "format": "jpeg",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1a120285-056b-4e3b-b388-1f30796bfbcf/VW+Garage-10.jpg",
+   "status": 200,
+   "size": 156184,
+   "sha": "a9ab064d7a183ecd9d3a25020fd9031140a6a43c0af7f60ab39710aacf8a8d40",
+   "format": "jpeg",
+   "w": 799,
+   "h": 1200
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/05/yovana_hernandez.webp",
+   "status": 200,
+   "size": 92950,
+   "sha": "3054b06222785a0ddd3e60c7ff15858ff91ab8f682f14822e3e6273d3d7c2e26",
+   "format": "webp",
+   "w": 750,
+   "h": 1124
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a5134c71-2845-460c-98cc-a897b612b5d5/Conrad+Residence-13.jpg",
+   "status": 200,
+   "size": 321371,
+   "sha": "5d072b95b76b0b5a04b328e181b9bc6082236d187d68a01260ca7f3629dbb1b0",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/4dc6b6ab-fa35-4a65-9cc2-5a0f0688b99a/Constructed+Matter+Projects-18.jpg?format=1000w",
+   "status": 200,
+   "size": 144598,
+   "sha": "69532d54d48afbeea7845190bb80f09c485b8590f6f1442de1373cdd9f1e1f45",
+   "format": "jpeg",
+   "w": 1000,
+   "h": 667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg",
+   "status": 200,
+   "size": 441818,
+   "sha": "e987e6b8af173e199e531598c829abd63bac9c1ce532b9592946b34449b2d0af",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712244593060-S7HC61T66LQH3IRBMVR9/Trinity+Church-14.jpg",
+   "status": 200,
+   "size": 589986,
+   "sha": "830ad0b52bf2232a183c910f6e05dc8d4d172b6443b1f38f0bfe9d22c51876ab",
+   "format": "jpeg",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c1b7f55a-c05b-415d-9dd4-8bdffe9f2949/Parco+Residence-12.jpg",
+   "status": 200,
+   "size": 411522,
+   "sha": "a85bf64b0ed2e89b8b0132edf1076436607d20b3983208d85798b76ccda1b752",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712241900212-YJ82KS4IKVY52B3LLIZJ/Hotel-2.jpg",
+   "status": 200,
+   "size": 453449,
+   "sha": "7003ab4da6a07453313d7275680f00fc15178a95a5b87fc7233b748bac360b11",
+   "format": "jpeg",
+   "w": 1799,
+   "h": 1200
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712241900212-YJ82KS4IKVY52B3LLIZJ/Hotel-2.jpg?format=1500w",
+   "status": 200,
+   "size": 340348,
+   "sha": "0437ca92f36c788831f4c7f1ec7598141fec8e6edec59d540ad934ac4fcd7929",
+   "format": "jpeg",
+   "w": 1500,
+   "h": 1001
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg?format=1800w",
+   "status": 200,
+   "size": 441818,
+   "sha": "e987e6b8af173e199e531598c829abd63bac9c1ce532b9592946b34449b2d0af",
+   "format": "jpeg",
+   "w": 2500,
+   "h": 1667
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7fac9d01-d6fb-4bd6-bcdf-aa1feb69aa7f/Schott+Residence-2.jpg?format=1500w",
+   "status": 200,
+   "size": 199930,
+   "sha": "cb2a82bada60c4e147258f3f014d8bad44bc87061bb89a206563ab9b6ea37d7c",
+   "format": "jpeg",
+   "w": 1500,
+   "h": 1001
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/VW-Garage-1-scaled.jpg",
+   "status": 200,
+   "size": 436409,
+   "sha": "b12147ea18ada1ee44488ad7b347d4d0c77538e411f85eb8b58f7bc61d96f518",
+   "format": "jpeg",
+   "w": 1600,
+   "h": 1068
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712244593060-S7HC61T66LQH3IRBMVR9/Trinity+Church-14.jpg?format=1500w",
+   "status": 200,
+   "size": 425657,
+   "sha": "409c5489ff07fb2e655c5e1f1b91300d87f33f0b6168734cd042912b7c50fb79",
+   "format": "jpeg",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ca1f785c-2a89-43ad-a9a9-43e5d964e576/VW+Garage-4.jpg?format=1500w",
+   "status": 200,
+   "size": 293689,
+   "sha": "e24c3875615c7d5df88a16866f69a5d3bb74359d34fa31d3cb17bc3b4693b486",
+   "format": "jpeg",
+   "w": 1500,
+   "h": 998
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2dc42c14-bea2-4bcb-b8bd-d24b7b9cf1e7/Duff+Residence-2.jpg?format=1500w",
+   "status": 200,
+   "size": 230308,
+   "sha": "452c77cd7db7937659f38de8f729961b70798549f1acd2cdf01c7ba396a193fa",
+   "format": "jpeg",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg?format=1500w",
+   "status": 200,
+   "size": 180553,
+   "sha": "8e7ca754b40b70103803550fc2d19d39b7ebba1e2d05dc635ab1313502ddddc7",
+   "format": "jpeg",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/1_LorschKit3.jpg",
+   "status": 200,
+   "size": 379138,
+   "sha": "dbe72c0a111fc8125034d6cfd10a7f8bfc1771acb3cc9bb3e2a81c129861fe45",
+   "format": "jpeg",
+   "w": 1600,
+   "h": 1497
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/Brandon-Fadden.webp",
+   "status": 200,
+   "size": 66572,
+   "sha": "da7cf23117102c0af95440cac1f189477e46a8069c0ad5d3c3fd8122a334615b",
+   "format": "webp",
+   "w": 500,
+   "h": 750
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/Trinity-Church-Office-4.jpg",
+   "status": 200,
+   "size": 241625,
+   "sha": "3e1ca8fd5aefa0a0bce1dbbbc81c109242ca2dead02f6f437fbe66af6c27d8e8",
+   "format": "jpeg",
+   "w": 1600,
+   "h": 1068
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/ben_peck.webp",
+   "status": 200,
+   "size": 99022,
+   "sha": "25692a7f068739f2eaa32b4893aa4dec3d53432c47df5c65b60093a4d050719f",
+   "format": "webp",
+   "w": 750,
+   "h": 1124
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/joe_ballard_2-scaled.jpg",
+   "status": 200,
+   "size": 390108,
+   "sha": "74e58861cb8cddb89680ab55d55d8db20918e20d32d9377fe28866ff55d08c81",
+   "format": "jpeg",
+   "w": 1600,
+   "h": 2133
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/552aef38-63f0-4d7e-b0ac-1ede2cb13a2a.jpeg",
+   "status": 200,
+   "size": 138115,
+   "sha": "54ff40ad4ea2f9d8cfaaa7eb66938f506282d16b32e940b71d133c4cf4938894",
+   "format": "jpeg",
+   "w": 1024,
+   "h": 1620
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/yovana_hernandez.webp",
+   "status": 200,
+   "size": 92950,
+   "sha": "3054b06222785a0ddd3e60c7ff15858ff91ab8f682f14822e3e6273d3d7c2e26",
+   "format": "webp",
+   "w": 750,
+   "h": 1124
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/angel_gutierrez.webp",
+   "status": 200,
+   "size": 83134,
+   "sha": "9917638cb73f023b30040a6e4ed27d9274019d62918fd8fbdbaacd259e3aa313",
+   "format": "webp",
+   "w": 750,
+   "h": 1124
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/brandon_fadden_2.jpg",
+   "status": 200,
+   "size": 475134,
+   "sha": "9cb6ca7b5138728e9e03e3726e1b1ac068d8f5c248f11672e969df7e93510db4",
+   "format": "jpeg",
+   "w": 1600,
+   "h": 2399
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/ben_peck_2.png",
+   "status": 200,
+   "size": 2504728,
+   "sha": "8d8a886dadd4313fe9c92853505f5f533d513607b70c3c96da0f64aca192dc1b",
+   "format": "png",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "url": "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/IMG_7145-scaled-e1776128272358.png",
+   "status": 200,
+   "size": 2082112,
+   "sha": "e5923a787d9584ff82c66c40210888bae3fb44e220968545416adfb079e97a00",
+   "format": "png",
+   "w": 980,
+   "h": 1463
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/11e8879b-0a8a-43df-8fa4-9ffb548f8e93/ConstructedMatter-LHP-26.jpg?format=1500w",
+   "status": 200,
+   "size": 386703,
+   "sha": "f72cc2b16b525fe05a531393f51758e75ad08f47683d7be60b78ff9218dbb50b",
+   "format": "jpeg",
+   "w": 1500,
+   "h": 2251
+  }
+ ]
+}

@@ -16,7 +16,7 @@ export default function ResidentialPage() {
       category="Residential"
       headline={"Custom Homes<br/>Built to Last"}
       subheadline="Crafting bespoke residences that blend Arizona living with timeless design, from single-family homes to luxury custom builds."
-      heroImage="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg?format=1500w"
+      heroImage="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/keim-10-63ebd44f53.jpg"
       stats={[
         { value: "150+", label: "Homes Built" },
         { value: "4,800", label: "Avg. Sq Ft" },

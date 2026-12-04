@@ -16,7 +16,7 @@ export default function NewConstructionPage() {
       category="New Construction"
       headline={"Ground-Up Builds<br/>Built to Endure"}
       subheadline="From foundation to final walkthrough, every phase is handled with uncompromising standards and expert oversight."
-      heroImage="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2dc42c14-bea2-4bcb-b8bd-d24b7b9cf1e7/Duff+Residence-2.jpg?format=1500w"
+      heroImage="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/duff-residence-2-26f3e00958.jpg"
       stats={[
         { value: "40+", label: "New Construction Projects" },
         { value: "6,200", label: "Avg. Sq Ft" },
@@ -37,7 +37,7 @@ export default function NewConstructionPage() {
       ]}
       ctaHeadline="Ready to Build from the Ground Up?"
       ctaBody="Talk to our new construction team about your site, timeline, and vision — no obligation."
-      ctaBg="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/2dc42c14-bea2-4bcb-b8bd-d24b7b9cf1e7/Duff+Residence-2.jpg?format=1500w"
+      ctaBg="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/duff-residence-2-26f3e00958.jpg"
       otherServices={OTHER}
     />
   );

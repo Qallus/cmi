@@ -16,7 +16,7 @@ export default function RenovationsAdditionsPage() {
       category="Renovations & Additions"
       headline={"Transform Your<br/>Existing Space"}
       subheadline="Thoughtful updates, expansions, and additions planned around the structure, schedule, and daily life of your space."
-      heroImage="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ca1f785c-2a89-43ad-a9a9-43e5d964e576/VW+Garage-4.jpg?format=1500w"
+      heroImage="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/vw-garage-4-68655f7592.jpg"
       stats={[
         { value: "80+", label: "Renovations Completed" },
         { value: "6 mo", label: "Avg. Timeline" },
@@ -37,7 +37,7 @@ export default function RenovationsAdditionsPage() {
       ]}
       ctaHeadline="Let's Plan Your Renovation"
       ctaBody="Get a free consultation with our renovation team and we'll walk through your goals, timeline, and budget."
-      ctaBg="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/ca1f785c-2a89-43ad-a9a9-43e5d964e576/VW+Garage-4.jpg?format=1500w"
+      ctaBg="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/vw-garage-4-68655f7592.jpg"
       otherServices={OTHER}
     />
   );

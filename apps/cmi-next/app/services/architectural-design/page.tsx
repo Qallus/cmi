@@ -16,7 +16,7 @@ export default function ArchitecturalDesignPage() {
       category="Architectural & Design Coordination"
       headline={"Design That<br/>Tells Your Story"}
       subheadline="Coordinated plans, selections, and construction details that keep the design intent aligned from concept through build."
-      heroImage="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/7fac9d01-d6fb-4bd6-bcdf-aa1feb69aa7f/Schott+Residence-2.jpg?format=1500w"
+      heroImage="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/schott-residence-2-b09e19aa64.jpg"
       stats={[
         { value: "60+", label: "Design Projects" },
         { value: "100%", label: "Design-Build Capable" },
@@ -37,7 +37,7 @@ export default function ArchitecturalDesignPage() {
       ]}
       ctaHeadline="Let's Talk About Your Design"
       ctaBody="Start with a consultation where we explore your style, goals, and how to bring the vision to life."
-      ctaBg="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a5134c71-2845-460c-98cc-a897b612b5d5/Conrad+Residence-13.jpg"
+      ctaBg="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/conrad-residence-13-03b3f53d02.jpg"
       otherServices={OTHER}
     />
   );

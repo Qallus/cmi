@@ -16,7 +16,7 @@ export default function AduPage() {
       category="ADU"
       headline={"Unlock Your<br/>Property's Potential"}
       subheadline="Accessory dwelling units that maximize your property's value with turnkey permitting, design, and construction."
-      heroImage="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+      heroImage="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/kit-detail-2-1af68d869a.jpg"
       stats={[
         { value: "30+", label: "ADUs Built" },
         { value: "6 mo", label: "Avg. Timeline" },
@@ -37,7 +37,7 @@ export default function AduPage() {
       ]}
       ctaHeadline="Ready to Add an ADU?"
       ctaBody="Schedule a site visit and we'll assess your property's ADU potential at no charge."
-      ctaBg="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg"
+      ctaBg="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/kit-detail-2-1af68d869a.jpg"
       otherServices={OTHER}
     />
   );

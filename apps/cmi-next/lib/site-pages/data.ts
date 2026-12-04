@@ -37,7 +37,7 @@ const DEFAULT_LANDING: MicroLandingContent = {
   source: "constructedmatter.com",
   domain: "constructedmatter.com",
   theme: "light",
-  heroImage: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/589cd039-0f3e-488c-a28a-dc00086c6c8a/Conrad+Residence-13.jpg",
+  heroImage: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/conrad-residence-13-1ed299a8d3.jpg",
   eyebrow: "Constructed Matter, Inc.",
   headline: "",
   sub: "",

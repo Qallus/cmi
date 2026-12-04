@@ -16,7 +16,7 @@ export default function CommercialPage() {
       category="Commercial"
       headline={"Boutique Commercial<br/>Spaces That Work"}
       subheadline="Functional, modern commercial spaces that elevate your brand and support the way your team works."
-      heroImage="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712241900212-YJ82KS4IKVY52B3LLIZJ/Hotel-2.jpg?format=1500w"
+      heroImage="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/hotel-2-89f3dec414.jpg"
       stats={[
         { value: "50+", label: "Commercial Projects" },
         { value: "12K+", label: "Avg. Sq Ft" },
@@ -37,7 +37,7 @@ export default function CommercialPage() {
       ]}
       ctaHeadline="Let's Build Your Commercial Space"
       ctaBody="Contact our commercial team for a free consultation and project estimate."
-      ctaBg="https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712244593060-S7HC61T66LQH3IRBMVR9/Trinity+Church-14.jpg?format=1500w"
+      ctaBg="https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/trinity-church-14-738c38b2d4.jpg"
       otherServices={OTHER}
     />
   );

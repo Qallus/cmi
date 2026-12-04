@@ -63,7 +63,7 @@ const FEATURED_PROJECTS = [
     location: "Arcadia / Scottsdale",
     year: "2024",
     body: "Full kitchen, private bath, custom interior detailing.",
-    image: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/f8d1c98a-e6b7-4b1d-ab9e-3ce111e9b817/Kit+Detail+2.jpg",
+    image: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/kit-detail-2-1af68d869a.jpg",
     href: "/portfolio/ambassador-adu",
   },
   {
@@ -72,7 +72,7 @@ const FEATURED_PROJECTS = [
     location: "Scottsdale",
     year: "2024",
     body: "Warm material palette, custom millwork, layered lighting.",
-    image: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/a5134c71-2845-460c-98cc-a897b612b5d5/Conrad+Residence-13.jpg",
+    image: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/conrad-residence-13-03b3f53d02.jpg",
     href: "/portfolio/conrad-interior",
   },
   {
@@ -81,7 +81,7 @@ const FEATURED_PROJECTS = [
     location: "Scottsdale",
     year: "2024",
     body: "Complex custom residential, clean finishes, refined detailing.",
-    image: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg",
+    image: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/keim-10-daea369436.jpg",
     href: "/portfolio/ply-place",
   },
   {
@@ -90,7 +90,7 @@ const FEATURED_PROJECTS = [
     location: "Scottsdale",
     year: "2023",
     body: "Tenant improvement, MEP coordination, interior build-out.",
-    image: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712244593060-S7HC61T66LQH3IRBMVR9/Trinity+Church-14.jpg",
+    image: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/trinity-church-14-fcf9c1ab4f.jpg",
     href: "/portfolio/garden-plaza",
   },
   {
@@ -99,7 +99,7 @@ const FEATURED_PROJECTS = [
     location: "Scottsdale",
     year: "2023",
     body: "High-end custom home, precision materials and finishes.",
-    image: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/c1b7f55a-c05b-415d-9dd4-8bdffe9f2949/Parco+Residence-12.jpg",
+    image: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/parco-residence-12-700b241e80.jpg",
     href: "/portfolio/parco",
   },
   {
@@ -108,7 +108,7 @@ const FEATURED_PROJECTS = [
     location: "Scottsdale",
     year: "2024",
     body: "12,000 sq ft · 6-month timeline.",
-    image: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1712241900212-YJ82KS4IKVY52B3LLIZJ/Hotel-2.jpg",
+    image: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/hotel-2-5cdbfdee31.jpg",
     href: "/portfolio/res-inn",
   },
 ];

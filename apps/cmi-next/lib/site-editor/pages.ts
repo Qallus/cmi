@@ -21,9 +21,9 @@ export const EDITOR_PAGES: EditorPage[] = [
         { key: "hero.body", label: "Text under the headline", kind: "long", value: "From concept to completion, we craft residential and commercial spaces that stand the test of time. Rooted in craftsmanship, driven by vision." },
         { key: "hero.work_button", label: "Portfolio button", kind: "text", value: "View Our Work" },
         { key: "hero.call_button", label: "Call button", kind: "text", value: "Call Us" },
-        { key: "hero.image_1", label: "Background photo 1 (one shows at random)", kind: "image", value: "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/VW-Garage-1-scaled.jpg" },
-        { key: "hero.image_2", label: "Background photo 2 (one shows at random)", kind: "image", value: "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/1_LorschKit3.jpg" },
-        { key: "hero.image_3", label: "Background photo 3 (one shows at random)", kind: "image", value: "https://wp-constructedmatter-com-985548.hostingersite.com/wp-content/uploads/2026/04/Trinity-Church-Office-4.jpg" },
+        { key: "hero.image_1", label: "Background photo 1 (one shows at random)", kind: "image", value: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/vw-garage-1-scaled-97794718eb.jpg" },
+        { key: "hero.image_2", label: "Background photo 2 (one shows at random)", kind: "image", value: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/1-lorschkit3-91e5685241.jpg" },
+        { key: "hero.image_3", label: "Background photo 3 (one shows at random)", kind: "image", value: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/trinity-church-office-4-75c5461a9f.jpg" },
       ] },
       { title: "Services", spots: [
         { key: "services.eyebrow", label: "Small line", kind: "text", value: "What We Do" },

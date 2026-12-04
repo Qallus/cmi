@@ -14,7 +14,7 @@ const content: LandingPageContent = {
   primaryCta: "Schedule a Consultation",
   secondaryCta: "Explore Remodeling Options",
   secondaryHref: "#options",
-  heroImage: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738363725187-C9L2JWZOXXQT2M517PCG/Keim-10.jpg?format=1800w",
+  heroImage: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/keim-10-e44291aef7.jpg",
   painTitle: "Why buy new when you can build more into the home you already love?",
   painBody:
     "Buying a different home can mean higher costs, moving stress, competitive inventory, unknown repairs, and leaving the neighborhood that already works for your life. A thoughtful remodel can help you stay rooted while creating a home that fits the way you live now.",
