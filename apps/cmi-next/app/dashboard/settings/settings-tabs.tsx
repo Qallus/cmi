@@ -14,9 +14,9 @@ const TABS = [
   { key: "sidebar", label: "Sidebar Navigation", icon: PanelLeft },
   { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { key: "warranty", label: "Warranty", icon: ShieldCheck },
-  { key: "backups", label: "Backups", icon: HardDrive },
   { key: "extension", label: "Extension Access", icon: Puzzle },
   { key: "credentials", label: "Credentials", icon: KeyRound },
+  { key: "backups", label: "Backups", icon: HardDrive },
   // Only for the people on its list: the page passes no panel to anyone else.
   { key: "yellow-bus", label: "Yellow Bus", icon: Bus },
 ] as const;
