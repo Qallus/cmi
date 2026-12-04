@@ -220,7 +220,7 @@ Two more tasks, same secret, same `wget` pattern. Coolify's clock is UTC; Arizon
 
 | Name | Command | Frequency |
 | --- | --- | --- |
-| `backup` | `wget -qO- --header="Authorization: Bearer $AUTOMATION_SECRET" http://127.0.0.1:3000/api/backup/run` | `0 9 * * *` (2:00 AM Arizona) |
+| `backup` | `wget -qO- --header="Authorization: Bearer $AUTOMATION_SECRET" "http://127.0.0.1:3000/api/backup/run?due=1"` | `0 * * * *` (every hour) |
 | `backup-check` | `wget -qO- --header="Authorization: Bearer $AUTOMATION_SECRET" "http://127.0.0.1:3000/api/backup/run?check=1"` | `0 15 * * *` (8:00 AM Arizona) |
 
-The backup task answers at once and the copy continues in the app, so a long first run can't time out. The check alerts Super Admins if no backup finished in the last 26 hours. Both do nothing while `office_backup` is off. Results: **Settings → Backups**.
+The backup task runs every hour but only starts a backup at the time and on the days set in **Settings → Backups** (2 AM every day unless changed); the other hours it answers "not the scheduled time". It answers at once and the copy continues in the app, so a long run can't time out. Execute Now on this task does nothing outside the scheduled hour: use **Back up now** on Settings → Backups instead (or the same command without `?due=1`). The check alerts Super Admins if the last scheduled backup (3 or more hours ago) didn't finish. Both do nothing while `office_backup` is off. Results: **Settings → Backups**.

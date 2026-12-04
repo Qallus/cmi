@@ -9,8 +9,9 @@ import {
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { notifyStaff } from "@/lib/notifications/dispatch";
 import {
-  arizonaDay, BACKUP_ROOT, runIsStale, databaseCopiesToDelete, databaseKey, fileKey, filesToCopy, MISSED_AFTER_MS, replacedKey, runStatus,
-  type BackedUp, type StoredObject,
+  arizonaDay, BACKUP_ROOT, backupDue, backupMissed, runIsStale, databaseCopiesToDelete, databaseKey, DEFAULT_SETTINGS, fileKey, filesToCopy,
+  normalizeSettings, replacedKey, runStatus,
+  type BackedUp, type BackupSettings, type StoredObject,
 } from "./rules";
 
 const sb = () => getSupabaseAdmin();
@@ -59,7 +60,37 @@ async function alert(title: string, body: string, dedupeKey: string) {
   });
 }
 
-type Options = { kind?: "nightly" | "manual" | "test"; maxFiles?: number; skipDatabase?: boolean; root?: string };
+type Options = { kind?: "nightly" | "manual" | "test"; maxFiles?: number; skipDatabase?: boolean; root?: string; startedBy?: string };
+
+/** When backups run and what they include (Settings → Backups). */
+export async function getBackupSettings(): Promise<BackupSettings & { updated_at: string | null }> {
+  const { data } = await sb().from("backup_settings").select("run_hour, days, include_database, excluded_buckets, updated_at").eq("id", 1).maybeSingle();
+  if (!data) return { ...DEFAULT_SETTINGS, updated_at: null };
+  return { ...normalizeSettings(data as Partial<BackupSettings>), updated_at: (data.updated_at as string) ?? null };
+}
+
+export async function saveBackupSettings(input: Partial<BackupSettings>, by: string): Promise<BackupSettings> {
+  const next = normalizeSettings(input, await getBackupSettings());
+  const { error } = await sb().from("backup_settings").upsert({ id: 1, ...next, updated_by: by, updated_at: new Date().toISOString() });
+  if (error) throw new Error(error.message);
+  return next;
+}
+
+/** Supabase storage areas with how many files and how much each holds, for the What to back up switches. */
+export async function storageAreas(): Promise<{ bucket: string; files: number; bytes: number }[]> {
+  const by = new Map<string, { files: number; bytes: number }>();
+  for (const o of await listStorageObjects()) {
+    const a = by.get(o.bucket) ?? { files: 0, bytes: 0 };
+    a.files++; a.bytes += Number(o.size ?? 0); by.set(o.bucket, a);
+  }
+  return [...by.entries()].map(([bucket, a]) => ({ bucket, ...a })).sort((x, y) => x.bucket.localeCompare(y.bucket));
+}
+
+/** For the hourly Coolify task: start a scheduled backup when one is due. */
+export async function scheduledBackupDue(): Promise<boolean> {
+  const { data } = await sb().from("backup_runs").select("started_at").eq("kind", "nightly").order("started_at", { ascending: false }).limit(1).maybeSingle();
+  return backupDue(await getBackupSettings(), (data?.started_at as string | undefined) ?? null);
+}
 export type RunSummary = { id: string; status: string; files_seen: number; files_copied: number; bytes_copied: number; failures: { what: string; error: string }[]; db_key: string | null };
 
 /** Every Supabase file, in pages: the API returns at most 1,000 rows per request. */
@@ -75,13 +106,14 @@ export async function listStorageObjects(): Promise<StoredObject[]> {
 
 /** Start a run, unless one is already going. Returns its id, or null when one is running. */
 export async function startRun(opts: Options = {}): Promise<string | null> {
-  const { data: running } = await sb().from("backup_runs").select("id, started_at").eq("status", "running").order("started_at", { ascending: false }).limit(1).maybeSingle();
+  const { data: running } = await sb().from("backup_runs").select("id, started_at, progress_at").eq("status", "running").order("started_at", { ascending: false }).limit(1).maybeSingle();
   if (running) {
     const { data: lastFile } = await sb().from("backup_files").select("backed_up_at").order("backed_up_at", { ascending: false }).limit(1).maybeSingle();
-    if (!runIsStale(running.started_at as string, (lastFile?.backed_up_at as string | undefined) ?? null)) return null;
+    const last = [running.progress_at as string | null, lastFile?.backed_up_at as string | undefined].filter(Boolean).sort().pop() ?? null;
+    if (!runIsStale(running.started_at as string, last)) return null;
   }
   if (running) await sb().from("backup_runs").update({ status: "failed", finished_at: new Date().toISOString(), error: "Stopped before finishing." }).eq("id", running.id);
-  const { data, error } = await sb().from("backup_runs").insert({ kind: opts.kind ?? "nightly" }).select("id").single();
+  const { data, error } = await sb().from("backup_runs").insert({ kind: opts.kind ?? "nightly", phase: "listing", progress_at: new Date().toISOString(), started_by: opts.startedBy ?? null }).select("id").single();
   if (error) throw new Error(error.message);
   return data.id as string;
 }
@@ -92,9 +124,14 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
   const root = opts.root ?? BACKUP_ROOT;
   const k = (key: string) => (root === BACKUP_ROOT ? key : key.replace(BACKUP_ROOT, root));
   let seen = 0, copied = 0, bytes = 0, dbKey: string | null = null, dbBytes: number | null = null, dbTables: number | null = null, fatal: string | null = null;
+  const settings = await getBackupSettings();
+  const skipDatabase = opts.skipDatabase ?? !settings.include_database;
+  const progress = (fields: Record<string, unknown>) =>
+    sb().from("backup_runs").update({ ...fields, progress_at: new Date().toISOString() }).eq("id", runId).then(() => undefined, () => undefined);
   try {
-    // 1. Files.
-    const objects = await listStorageObjects();
+    // 1. Files (leaving out any storage areas switched off in Settings → Backups).
+    const excluded = new Set(settings.excluded_buckets);
+    const objects = (await listStorageObjects()).filter((o) => !excluded.has(o.bucket));
     const done: BackedUp[] = [];
     for (let from = 0; ; from += 1000) {
       const { data: page, error: e } = await sb().from("backup_files").select("bucket, name, updated_at, size, sha256").range(from, from + 999);
@@ -106,6 +143,7 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
     seen = all.length;
     const shaOf = new Map(done.map((d) => [`${d.bucket}\u0000${d.name}`, (d as BackedUp & { sha256: string }).sha256]));
     const todo = filesToCopy(all, root === BACKUP_ROOT ? done : []).slice(0, opts.maxFiles ?? Infinity);
+    await progress({ phase: "files", files_seen: seen, files_total: todo.length, bytes_total: todo.reduce((n, o) => n + Number(o.size ?? 0), 0) });
     let next = 0;
     await Promise.all(Array.from({ length: 4 }, async () => {
       while (next < todo.length) {
@@ -127,7 +165,7 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
           }
           copied++; bytes += buf.length;
           // Show progress on Settings → Backups while the run goes.
-          if (copied % 10 === 0) await sb().from("backup_runs").update({ files_seen: seen, files_copied: copied, bytes_copied: bytes }).eq("id", runId);
+          if (copied % 5 === 0 || copied === todo.length) await progress({ files_copied: copied, bytes_copied: bytes, current_path: key });
         } catch (e) {
           failures.push({ what: `${o.bucket}/${o.name}`, error: (e as Error).message.slice(0, 200) });
         }
@@ -135,7 +173,8 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
     }));
 
     // 2. Database: every public table, plus the sign-in list, one JSON row per line.
-    if (!opts.skipDatabase) {
+    if (!skipDatabase) {
+      await progress({ phase: "database", files_copied: copied, bytes_copied: bytes });
       try {
         const { data: tables, error: te } = await sb().rpc("backup_table_names");
         if (te) throw new Error(te.message);
@@ -173,10 +212,10 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
     fatal = (e as Error).message;
   }
 
-  const dbOk = opts.skipDatabase ? true : !!dbKey;
+  const dbOk = skipDatabase ? true : !!dbKey;
   const status = fatal ? "failed" : runStatus(failures.length, dbOk);
   await sb().from("backup_runs").update({
-    status, finished_at: new Date().toISOString(), files_seen: seen, files_copied: copied, bytes_copied: bytes,
+    status, phase: "done", progress_at: new Date().toISOString(), finished_at: new Date().toISOString(), files_seen: seen, files_copied: copied, bytes_copied: bytes,
     db_key: dbKey, db_bytes: dbBytes, db_tables: dbTables, failures: failures.slice(0, 100), error: fatal,
   }).eq("id", runId);
   if (status !== "ok" && opts.kind !== "test") {
@@ -193,7 +232,7 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
 export async function checkRecentBackup(): Promise<{ ok: boolean; last: string | null }> {
   const { data } = await sb().from("backup_runs").select("finished_at").in("status", ["ok", "partial"]).neq("kind", "test").order("finished_at", { ascending: false }).limit(1).maybeSingle();
   const last = (data?.finished_at as string | undefined) ?? null;
-  const ok = !!last && Date.now() - new Date(last).getTime() < MISSED_AFTER_MS;
-  if (!ok) await alert("No backup last night", last ? `The last good backup finished ${new Date(last).toLocaleString("en-US", { timeZone: "America/Phoenix" })}.` : "No backup has finished yet.", `backup-missed:${arizonaDay()}`);
+  const ok = !backupMissed(await getBackupSettings(), last);
+  if (!ok) await alert("A scheduled backup didn't happen", last ? `The last good backup finished ${new Date(last).toLocaleString("en-US", { timeZone: "America/Phoenix" })}.` : "No backup has finished yet.", `backup-missed:${arizonaDay()}`);
   return { ok, last };
 }

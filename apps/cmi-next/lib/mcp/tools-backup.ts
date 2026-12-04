@@ -1,68 +1,50 @@
-// Nightly office backup, for Claude and Bolt. Admins and Super Admins can see
-// how backups are doing; only Super Admins can start one. Starting a backup
-// only copies Supabase files and the database to the office server; nothing in
+// Office backup, for Claude and Bolt. Admins and Super Admins can see how backups
+// are doing; Super Admins can start one and change the schedule and what's
+// included. Starting a backup only copies to the office server; nothing in
 // Supabase changes, so it runs straight away (no cmi_confirm).
-import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { isFeatureEnabled } from "@/lib/flags";
-import { backupConfigured, listStorageObjects, runBackup, startRun } from "@/lib/backup/run";
-import { BACKUP_FLAG, BACKUP_ROOT, MISSED_AFTER_MS, runIsStale } from "@/lib/backup/rules";
+import { backupConfigured, runBackup, saveBackupSettings, startRun, storageAreas } from "@/lib/backup/run";
+import { backupOverview } from "@/lib/backup/status";
+import { BACKUP_FLAG, DAY_NAMES, describeSchedule } from "@/lib/backup/rules";
 import type { McpCaller } from "./auth";
 import type { McpTool } from "./tools";
 
 const obj = (properties: Record<string, unknown> = {}, required: string[] = []) => ({ type: "object", properties, required });
-const sb = () => getSupabaseAdmin();
 const isAdmin = (c: McpCaller) => ["super_admin", "admin"].includes(c.ctx.role);
 const isSuperAdmin = (c: McpCaller) => c.ctx.role === "super_admin";
 const az = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString("en-US", { timeZone: "America/Phoenix" }) : null);
 const mb = (bytes: number | null | undefined) => (bytes == null ? null : `${(Number(bytes) / 1_048_576).toFixed(1)} MB`);
 
-const WHERE = {
-  server: "Garage (S3-compatible storage) on the CMI office server, in the bucket named by S3_BUCKET in Coolify.",
-  folders: {
-    files: `${BACKUP_ROOT}/files/<supabase bucket>/<file path>: the latest copy of every Supabase file. Files deleted in the dashboard stay here.`,
-    replaced: `${BACKUP_ROOT}/replaced/<YYYY-MM-DD>/<supabase bucket>/<file path>: the earlier version of a file that changed, kept from the day it was replaced.`,
-    database: `${BACKUP_ROOT}/database/<YYYY-MM-DD>.jsonl.gz: the database copy for that day (gzipped JSON lines, one table after another). The newest 30 days are kept, plus one a month for a year.`,
-  },
-  how_to_open: "Garage stores data in its own format, so the files can't be browsed as ordinary folders on the server's disk. Open them with an S3 app (for example Cyberduck or WinSCP, using the S3_* access key) or the Garage web UI. Restore steps: docs/features/office-backup/RESTORE.md.",
-};
-
 async function status() {
-  const [flagOn, runs, onServer, latestGood, storage, lastFile] = await Promise.all([
-    isFeatureEnabled(BACKUP_FLAG),
-    sb().from("backup_runs").select("*").neq("kind", "test").order("started_at", { ascending: false }).limit(5),
-    sb().from("backup_files").select("name", { count: "exact", head: true }),
-    sb().from("backup_runs").select("finished_at, db_key").in("status", ["ok", "partial"]).neq("kind", "test").order("finished_at", { ascending: false }).limit(1).maybeSingle(),
-    listStorageObjects().catch(() => null),
-    sb().from("backup_files").select("backed_up_at").order("backed_up_at", { ascending: false }).limit(1).maybeSingle(),
-  ]);
-  const list = (runs.data ?? []) as Record<string, unknown>[];
-  const running = list.find((r) => r.status === "running");
-  const totalFiles = storage ? storage.length : null;
-  const last = (latestGood.data?.finished_at as string | undefined) ?? null;
+  const o = await backupOverview();
+  const r = o.running;
   return {
-    switched_on: flagOn,
-    office_server_connected: backupConfigured(),
-    schedule: "Every night at 2 AM Arizona time (Coolify task 'backup', 0 9 * * * UTC). A 6 AM check alerts Super Admins if none finished.",
-    last_good_backup: az(last),
-    up_to_date: !!last && Date.now() - new Date(last).getTime() < MISSED_AFTER_MS,
-    files_on_office_server: onServer.count ?? 0,
-    files_in_supabase: totalFiles,
-    running_now: running
+    switched_on: o.flagOn,
+    office_server_connected: o.configured,
+    schedule: `${o.schedule}, Arizona time`,
+    includes: { database: o.settings.include_database, storage_areas_left_out: o.settings.excluded_buckets },
+    last_good_backup: az(o.lastGood),
+    missed_a_scheduled_backup: o.missed,
+    files_on_office_server: o.filesOnServer,
+    running_now: r
       ? {
-          started: az(running.started_at as string), files_on_server: onServer.count ?? 0, of: totalFiles,
-          last_file_copied: az(lastFile.data?.backed_up_at as string | undefined),
-          stopped: runIsStale(running.started_at as string, (lastFile.data?.backed_up_at as string | undefined) ?? null),
-          note: "Copies continue in the background. If stopped is true (nothing copied for 30 minutes, usually a redeploy), the next run, nightly or cmi_backup_run, marks it stopped and carries on where it left off.",
+          started: az(r.started_at), started_by: r.started_by ?? "schedule", step: r.phase,
+          files_copied: r.files_copied, of_files: r.files_total, size_copied: mb(r.bytes_copied), of_size: mb(r.bytes_total),
+          last_copied_to: r.current_path, last_update: az(r.progress_at),
         }
       : null,
-    recent_runs: list.map((r) => ({
-      kind: r.kind, result: r.status, started: az(r.started_at as string), finished: az(r.finished_at as string | null),
-      files_checked: r.files_seen, files_copied: r.files_copied, size: mb(r.bytes_copied as number),
-      database_copy: r.db_key ?? null, database_size: mb(r.db_bytes as number | null),
-      problems: Array.isArray(r.failures) ? (r.failures as unknown[]).length : 0, error: r.error ?? null,
+    a_run_stopped_before_finishing: o.runs.some((x) => x.stopped),
+    recent_runs: o.runs.slice(0, 5).map((x) => ({
+      kind: x.kind, by: x.started_by ?? (x.kind === "manual" ? null : "schedule"), result: x.stopped ? "stopped" : x.status,
+      started: az(x.started_at), finished: az(x.finished_at), files_copied: x.files_copied, of_files: x.files_total ?? x.files_seen,
+      size: mb(x.bytes_copied), database_copy: x.db_key ?? null, database_size: mb(x.db_bytes), problems: x.failures.length, error: x.error ?? null,
     })),
-    where_backups_are: WHERE,
-    dashboard: "Settings → Backups (to the right of Credentials).",
+    where_backups_are: {
+      server: `Garage (S3 storage) on the CMI office server${o.bucket ? `, bucket "${o.bucket}"` : ""}, folder "${o.location.folder}".`,
+      files: o.location.files, earlier_versions: o.location.replaced, database: o.location.database,
+      how_to_open: "Garage keeps data in its own format, so open backups with an S3 app (Cyberduck or WinSCP) using the S3_* settings, not the server's folders. Steps: docs/features/office-backup/RESTORE.md.",
+    },
+    dashboard: "Settings → Backups (to the right of Credentials) shows live progress, Back up now, the schedule and what's included.",
   };
 }
 
@@ -71,7 +53,7 @@ export function backupTools(): McpTool[] {
     {
       name: "cmi_backup_status",
       title: "Backup status",
-      description: "How the nightly office backup is doing: whether it's on, the last good backup, whether one is running and how far it's got, the last few runs (files copied, size, database copy, problems), and where the backups live on the office server. Admins and Super Admins.",
+      description: "How backups to the office server are doing: on or off, the schedule and what's included, the last good backup, whether one is running and how far it's got (files and size copied, last file path), recent runs, and where the backups live. Admins and Super Admins.",
       risk: "read",
       inputSchema: () => obj(),
       available: isAdmin,
@@ -80,17 +62,43 @@ export function backupTools(): McpTool[] {
     {
       name: "cmi_backup_run",
       title: "Start a backup now",
-      description: "Start a backup to the office server now, the same as the nightly one: new or changed Supabase files plus a database copy. Returns at once; the copy carries on in the background (the first full run can take a while). Check progress with cmi_backup_status. Refused when backups are switched off, the office server isn't connected, or one is already running. Super Admins only.",
+      description: "Start a backup to the office server now, the same as the scheduled one: new or changed Supabase files plus a database copy, following the settings. Returns at once; the copy carries on in the background. Follow it with cmi_backup_status. Refused when backups are switched off, the office server isn't connected, or one is already running. Super Admins only.",
       risk: "write",
       inputSchema: () => obj(),
       available: isSuperAdmin,
       run: async (_a, c) => {
         if (!(await isFeatureEnabled(BACKUP_FLAG))) throw new Error("Backups are switched off (Settings → Features → office_backup).");
         if (!backupConfigured()) throw new Error("The office server isn't connected (S3_* settings in Coolify).");
-        const id = await startRun({ kind: "manual" });
+        const startedBy = `${c.ctx.displayName} (via ${c.clientKind === "bolt" ? "Bolt" : "Claude"})`;
+        const id = await startRun({ kind: "manual", startedBy });
         if (!id) return { result: { started: false, message: "A backup is already running. Check it with cmi_backup_status." } };
-        void runBackup(id, { kind: "manual" }).catch((e) => console.error("[backup] manual run", e));
-        return { result: { started: true, run_id: id, requested_by: c.ctx.displayName, message: "Backup started. It carries on in the background; ask for the backup status to follow it." } };
+        void runBackup(id, { kind: "manual", startedBy }).catch((e) => console.error("[backup] manual run", e));
+        return { result: { started: true, run_id: id, message: "Backup started. It carries on in the background; Settings → Backups shows it live." } };
+      },
+    },
+    {
+      name: "cmi_backup_settings",
+      title: "Change the backup schedule or what's included",
+      description: `Change when backups run (Arizona time) and what they include. Give only what changes. run_hour 0–23; days as numbers 0–6 (${DAY_NAMES.map((d, i) => `${i}=${d}`).join(", ")}); include_database true/false; excluded_buckets = Supabase storage areas to leave out (empty list = back up everything). Call with list_areas true first to see the storage areas and their sizes. Say back the new schedule. Super Admins only.`,
+      risk: "write",
+      inputSchema: () => obj({
+        list_areas: { type: "boolean", description: "Only list the storage areas and the current settings; change nothing." },
+        run_hour: { type: "integer", minimum: 0, maximum: 23, description: "Hour to start, Arizona time (2 = 2 AM, 23 = 11 PM)." },
+        days: { type: "array", items: { type: "integer", minimum: 0, maximum: 6 }, description: "Days to run, 0 = Sunday … 6 = Saturday." },
+        include_database: { type: "boolean", description: "Back up the database too." },
+        excluded_buckets: { type: "array", items: { type: "string" }, description: "Storage areas to leave out. [] backs up all of them." },
+      }),
+      available: isSuperAdmin,
+      run: async (a, c) => {
+        if (a.list_areas) {
+          const o = await backupOverview();
+          return { result: { schedule: o.schedule, settings: o.settings, areas: (await storageAreas()).map((x) => ({ ...x, size: mb(x.bytes) })) } };
+        }
+        const settings = await saveBackupSettings({
+          run_hour: a.run_hour as number | undefined, days: a.days as number[] | undefined,
+          include_database: a.include_database as boolean | undefined, excluded_buckets: a.excluded_buckets as string[] | undefined,
+        }, c.ctx.id);
+        return { result: { saved: true, schedule: describeSchedule(settings), settings } };
       },
     },
   ];

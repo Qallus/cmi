@@ -58,3 +58,63 @@ export function runStatus(failures: number, dbOk: boolean): "ok" | "partial" | "
   if (!dbOk && failures) return "failed";
   return failures || !dbOk ? "partial" : "ok";
 }
+
+// ── Settings: when backups run and what they include ──
+
+export type BackupSettings = { run_hour: number; days: number[]; include_database: boolean; excluded_buckets: string[] };
+export const DEFAULT_SETTINGS: BackupSettings = { run_hour: 2, days: [0, 1, 2, 3, 4, 5, 6], include_database: true, excluded_buckets: [] };
+export const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** Arizona has no daylight saving: always UTC−7. */
+const AZ_OFFSET_MS = 7 * 3600 * 1000;
+const HOUR_MS = 3600 * 1000;
+
+/** Weekday (0 = Sunday) and hour in Arizona. */
+export function arizonaClock(at: Date = new Date()): { day: number; hour: number } {
+  const az = new Date(at.getTime() - AZ_OFFSET_MS);
+  return { day: az.getUTCDay(), hour: az.getUTCHours() };
+}
+
+/** Clean settings from the form or a tool: a valid hour, at least one day, sorted. */
+export function normalizeSettings(input: Partial<BackupSettings>, base: BackupSettings = DEFAULT_SETTINGS): BackupSettings {
+  const hour = Number(input.run_hour ?? base.run_hour);
+  const days = [...new Set((input.days ?? base.days).map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))].sort();
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) throw new Error("The time must be a whole hour from 0 to 23.");
+  if (!days.length) throw new Error("Pick at least one day.");
+  const excluded = [...new Set((input.excluded_buckets ?? base.excluded_buckets).map((b) => String(b).trim()).filter(Boolean))].sort();
+  return { run_hour: hour, days, include_database: input.include_database ?? base.include_database, excluded_buckets: excluded };
+}
+
+/**
+ * Whether the hourly Coolify task should start a backup now: it's the chosen
+ * hour on a chosen day, and no scheduled run has started in the last 50 minutes.
+ */
+export function backupDue(s: BackupSettings, lastScheduledStart: string | null, now: Date = new Date()): boolean {
+  const { day, hour } = arizonaClock(now);
+  if (hour !== s.run_hour || !s.days.includes(day)) return false;
+  return !lastScheduledStart || now.getTime() - new Date(lastScheduledStart).getTime() > 50 * 60 * 1000;
+}
+
+/** The most recent scheduled start at or before `at`, or null if none in the last 8 days. */
+export function lastScheduledSlot(s: BackupSettings, at: Date = new Date()): Date | null {
+  for (let i = 0; i <= 8; i++) {
+    const azMidnight = Math.floor((at.getTime() - AZ_OFFSET_MS) / (24 * HOUR_MS)) * 24 * HOUR_MS - i * 24 * HOUR_MS;
+    const slot = new Date(azMidnight + s.run_hour * HOUR_MS + AZ_OFFSET_MS);
+    if (slot.getTime() <= at.getTime() && s.days.includes(arizonaClock(slot).day)) return slot;
+  }
+  return null;
+}
+
+/** Missed: the last scheduled start at least 3 hours ago has no good backup after it. */
+export function backupMissed(s: BackupSettings, lastGoodFinished: string | null, now: Date = new Date()): boolean {
+  const slot = lastScheduledSlot(s, new Date(now.getTime() - 3 * HOUR_MS));
+  if (!slot) return false;
+  return !lastGoodFinished || new Date(lastGoodFinished).getTime() < slot.getTime();
+}
+
+/** "2 AM every day", "11 PM Mon, Wed, Fri". */
+export function describeSchedule(s: BackupSettings): string {
+  const h = s.run_hour % 12 === 0 ? 12 : s.run_hour % 12;
+  const time = `${h} ${s.run_hour < 12 ? "AM" : "PM"}`;
+  const days = s.days.length === 7 ? "every day" : s.days.join() === "1,2,3,4,5" ? "Monday to Friday" : s.days.map((d) => DAY_NAMES[d]).join(", ");
+  return `${time} ${days}`;
+}

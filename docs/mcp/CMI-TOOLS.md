@@ -412,9 +412,10 @@ A test (`lib/mcp/tools-content.test.mjs`) fails if a tool is missing here.
 
 ## Backups
 
-Admins and Super Admins see the status; only Super Admins start a backup. Backups live on the office server in Garage, under `CMI Backups/` (see `docs/features/office-backup/RESTORE.md`).
+Admins and Super Admins see the status; only Super Admins start a backup or change the schedule and what's included. Backups live on the office server in Garage, under `CMI Backups/` (see `docs/features/office-backup/RESTORE.md`).
 
 | Tool | What it does | Risk |
 | --- | --- | --- |
 | `cmi_backup_status` | How backups are doing: last good one, a run in progress, recent runs, where they're kept | read |
 | `cmi_backup_run` | Start a backup to the office server now | write |
+| `cmi_backup_settings` | Change the backup schedule or what's included (database, storage areas) | write |
