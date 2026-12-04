@@ -13,10 +13,12 @@ type Area = { bucket: string; files: number; bytes: number };
 type Overview = BackupOverview & { areas?: Area[] };
 
 const when = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString("en-US", { timeZone: "America/Phoenix", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "—");
-const size = (n: number | null | undefined) => (n == null ? "—" : n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : n < 1e9 ? `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)} MB` : `${(n / 1e9).toFixed(2)} GB`);
+const size = (n: number | null | undefined) => (n == null ? "—" : n === 0 ? "0 KB" : n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : n < 1e9 ? `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)} MB` : `${(n / 1e9).toFixed(2)} GB`);
+// Server clock minus this computer's clock, set on each load.
+let skew = 0;
 const ago = (iso: string | null | undefined) => {
   if (!iso) return "";
-  const s = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+  const s = Math.max(0, Math.round((Date.now() + skew - new Date(iso).getTime()) / 1000));
   return s < 60 ? `${s}s ago` : s < 3600 ? `${Math.round(s / 60)} min ago` : when(iso);
 };
 const hourLabel = (h: number) => `${h % 12 === 0 ? 12 : h % 12}:00 ${h < 12 ? "AM" : "PM"}`;
@@ -44,6 +46,7 @@ function Toggle({ on, onChange, disabled, label }: { on: boolean; onChange: (v: 
 
 function Progress({ run }: { run: BackupRun }) {
   const total = run.files_total ?? 0;
+  const nothingNew = run.phase !== "listing" && run.files_total === 0;
   const pct = total ? Math.min(100, Math.round((run.files_copied / total) * 100)) : run.phase === "database" ? 100 : 0;
   return (
     <div className="rounded-lg border border-accent/40 bg-card p-5">
@@ -54,8 +57,8 @@ function Progress({ run }: { run: BackupRun }) {
       <div className="mt-3 text-sm font-medium">{PHASE[run.phase ?? "listing"] ?? "Working"}</div>
       <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-accent transition-all" style={{ width: `${pct}%` }} /></div>
       <div className="mt-2 grid gap-3 text-sm sm:grid-cols-3">
-        <div><span className="text-muted-foreground">Files: </span><span className="tabular-nums">{run.files_copied.toLocaleString()} of {total.toLocaleString()}</span> <span className="text-muted-foreground">({pct}%)</span></div>
-        <div><span className="text-muted-foreground">Size: </span><span className="tabular-nums">{size(run.bytes_copied)} of {size(run.bytes_total)}</span></div>
+        <div><span className="text-muted-foreground">Files: </span>{nothingNew ? <span>no new or changed files</span> : <><span className="tabular-nums">{run.files_copied.toLocaleString()} of {total.toLocaleString()}</span> <span className="text-muted-foreground">({pct}%)</span></>}</div>
+        <div><span className="text-muted-foreground">Size: </span><span className="tabular-nums">{nothingNew ? "—" : `${size(run.bytes_copied)} of ${size(run.bytes_total)}`}</span></div>
         <div><span className="text-muted-foreground">Already backed up, skipped: </span><span className="tabular-nums">{Math.max(0, (run.files_seen ?? 0) - total).toLocaleString()}</span></div>
       </div>
       {run.current_path ? <p className="mt-3 break-all rounded-md bg-muted px-3 py-2 font-mono text-xs">Last copied to: {run.current_path}</p> : null}
@@ -76,6 +79,7 @@ export function BackupsClient({ initial, canManage }: { initial: Overview; canMa
     const r = await fetch(`/api/backup/status${withAreas ? "?areas=1" : ""}`, { cache: "no-store" });
     if (!r.ok) return;
     const j = (await r.json()) as Overview;
+    skew = new Date(j.now).getTime() - Date.now();
     setData(j);
     if (j.areas) setAreas(j.areas);
   }, []);
@@ -144,7 +148,7 @@ export function BackupsClient({ initial, canManage }: { initial: Overview; canMa
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-lg border border-border bg-card p-5">
           <h3 className="flex items-center gap-2 font-semibold"><HardDrive className="h-4 w-4" /> Where the backups are</h3>
-          <p className="mt-1 text-sm text-muted-foreground">In Garage on the office server{data.bucket ? <> , bucket <code className="rounded bg-muted px-1">{data.bucket}</code></> : null}, folder <code className="rounded bg-muted px-1">{data.location.folder}</code>. Garage keeps them in its own format, so open them with an S3 app (Cyberduck or WinSCP) rather than the server&apos;s folders.</p>
+          <p className="mt-1 text-sm text-muted-foreground">In Garage on the office server{data.bucket ? <>, bucket <code className="rounded bg-muted px-1">{data.bucket}</code></> : null}, folder <code className="rounded bg-muted px-1">{data.location.folder}</code>. Garage keeps them in its own format, so open them with an S3 app (Cyberduck or WinSCP) rather than the server&apos;s folders.</p>
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><span className="font-medium">Files:</span> <code className="break-all text-xs">{data.location.files}</code></li>
             <li><span className="font-medium">Earlier versions:</span> <code className="break-all text-xs">{data.location.replaced}</code></li>
@@ -180,7 +184,7 @@ export function BackupsClient({ initial, canManage }: { initial: Overview; canMa
             </div>
             {(areas ?? []).map((a) => (
               <div key={a.bucket} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
-                <div><div className="font-medium">{a.bucket}</div><div className="text-xs text-muted-foreground">{a.files.toLocaleString()} files · {size(a.bytes)}</div></div>
+                <div><div className="font-medium">{a.bucket}</div><div className="text-xs text-muted-foreground">{a.files.toLocaleString()} {a.files === 1 ? "file" : "files"} · {size(a.bytes)}</div></div>
                 <Toggle label={`Back up ${a.bucket}`} on={!offAreas.has(a.bucket)} disabled={!canManage}
                   onChange={(v) => setForm({ ...form, excluded_buckets: v ? form.excluded_buckets.filter((b) => b !== a.bucket) : [...form.excluded_buckets, a.bucket] })} />
               </div>
@@ -209,7 +213,7 @@ export function BackupsClient({ initial, canManage }: { initial: Overview; canMa
                   <td className="whitespace-nowrap px-4 py-3">{when(r.started_at)}</td>
                   <td className="px-4 py-3 text-muted-foreground">{r.started_by ?? (r.kind === "manual" ? "—" : "Schedule")}</td>
                   <td className="px-4 py-3"><span className={`rounded-full px-2 py-0.5 text-xs font-medium ${TONE[status] ?? ""}`}>{r.stopped ? "Stopped" : LABEL[r.status] ?? r.status}</span></td>
-                  <td className="px-4 py-3 tabular-nums">{r.files_copied.toLocaleString()} of {(r.files_total ?? r.files_seen).toLocaleString()}</td>
+                  <td className="px-4 py-3 tabular-nums">{r.files_total === 0 && r.status !== "running" ? <span className="text-muted-foreground">Nothing new</span> : `${r.files_copied.toLocaleString()} of ${(r.files_total ?? r.files_seen).toLocaleString()}`}</td>
                   <td className="px-4 py-3 tabular-nums">{r.bytes_copied ? size(r.bytes_copied) : "—"}</td>
                   <td className="px-4 py-3">{r.db_key ? size(r.db_bytes) : r.status === "running" && !r.stopped ? "…" : "—"}</td>
                   <td className="max-w-xs px-4 py-3 text-xs text-muted-foreground">{r.error ?? (r.failures.length ? r.failures.slice(0, 3).map((f) => `${f.what}: ${f.error}`).join("; ") + (r.failures.length > 3 ? ` and ${r.failures.length - 3} more` : "") : "—")}</td>

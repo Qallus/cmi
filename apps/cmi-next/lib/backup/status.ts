@@ -49,6 +49,8 @@ export async function backupOverview() {
     filesOnServer: onServer.count ?? 0,
     lastCopy,
     location: BACKUP_LOCATION,
+    /** The server's clock, so "updated … ago" doesn't depend on the viewer's computer clock. */
+    now: new Date().toISOString(),
   };
 }
 export type BackupOverview = Awaited<ReturnType<typeof backupOverview>>;
