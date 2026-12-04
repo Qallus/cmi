@@ -6,6 +6,7 @@ Every tool the CMI connector offers. What each person sees depends on their role
 - Bolt uses the `cmi_` tools too (`find_cmi_tool`, `use_cmi_tool`), for people whose Claude access is on. High ones need a Confirm tap. Bolt does not get the Google tools.
 - Never through AI: Yellow Bus, sign-in and passwords, AI access settings.
 - Not editable by any tool yet: the website pages in code (About, Services, menu; Home's layout). See `docs/features/website-editor/WEBSITE-EDITOR-PLAN.md`.
+- Site Content tools (landing pages, blog, portfolio, team profiles, website wording) show only for Jeremy, Brandon and Joe.
 
 A test (`lib/mcp/tools-content.test.mjs`) fails if a tool is missing here.
 
@@ -408,3 +409,12 @@ A test (`lib/mcp/tools-content.test.mjs`) fails if a tool is missing here.
 | `cmi_site_text_read` | Read a website page's wording | read |
 | `cmi_site_text_draft` | Draft website wording | write |
 | `cmi_site_text_publish` | Publish website wording | high |
+
+## Backups
+
+Admins and Super Admins see the status; only Super Admins start a backup. Backups live on the office server in Garage, under `CMI Backups/` (see `docs/features/office-backup/RESTORE.md`).
+
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `cmi_backup_status` | How backups are doing: last good one, a run in progress, recent runs, where they're kept | read |
+| `cmi_backup_run` | Start a backup to the office server now | write |

@@ -23,14 +23,14 @@ export const GLOSSARY = [
   "Search: the Search Constructed Matter box at the top of every dashboard page (Ctrl/⌘+K; on a phone, the magnifying glass next to the light/dark button slides a search field down under the top bar). Every word must match, in any order, so 'waters 26' finds The Waters Residence and 'ben framing' finds Ben's framing task. It finds dashboard pages (Go to, e.g. 'consent' → Messaging Consent), jobs, contacts, Pipeline deals, Pre-Con projects, trade partners, selections, change orders, invoices, schedule tasks (by title, location, assignee, job or schedule), daily logs (private ones only for their author), punch list items, Cloud files and Workspace documents. Pipeline, Pre-Con, trade partners and invoices show for Admins, Project Managers and Estimators. Pick a result to open its page.",
   "Contact: any person in the CRM (Contacts). Its Type says what they are: Lead, Client, Prospect, Customer, Vendor, Sub Contractor, Designer or Other.",
   "Lead: a Contact whose Type is Lead (Contacts → Leads tab). 'How many leads' means count contacts with type Lead, not quotes.",
-  "Quote: an estimate request from the website's quote form (Quotes & Leads page).",
-  "Deal: an early sales opportunity in the Pipeline (stages New/Working → Contacted → Qualified → Opportunity → Proposal → Negotiation → Closed Won / Lost; a paused deal is On Hold). A deal gets its number when it's marked Closed Won and moves into Pre-Con.",
-  "Pre-Con: the pre-construction stage after a deal is Closed Won (Pre-Con page, numbers like CM-2026-0007). Stages: Opportunity → Active Budget → Pre-Construction / Design → Active Project → Warranty → Closed.",
+  "Quote: an estimate request from the website's quote form. Quotes no longer have their own page: when adding a deal in the Pipeline, pick a quote as its source.",
+  "Deal: an early sales opportunity in the Pipeline (stages New/Working → Contacted → Qualified → Opportunity → Proposal → Negotiation → Closed Won / Lost; a paused deal is On Hold). A deal gets its job (pipeline) number, e.g. 26_059, when it enters the Pipeline; Closed Won moves it into Pre-Con, which keeps the number.",
+  "Pre-Con: the pre-construction stage after a deal is Closed Won (Pre-Con page, numbers like CM-2026-0007). Stages: Opportunity → Active Budget → Pre-Construction / Design, then Active Project makes it a Job and it leaves Pre-Con (one home per project). Warranty and Closed are Job statuses.",
   "Job: an active construction project (Jobs), numbered like 26_001_Name, with its own Summary, Schedule, Daily Logs, Files, Selections, Change Orders, Invoices and Client Portal.",
   "Daily Log: a record of a day on site for a Job or a Pre-Con project. Weather fills in automatically. Types: Standard (written), Photos, Voice (transcribed recordings).",
   "Phone quick menu: the footer bar on dashboard pages scrolls sideways (Dashboard, Daily Log, Jobs, Schedules, Selections, Bolt, Contacts, Call, SMS, Email, Record, Camera, Workspace; on a phone, Add daily log opens between the top bar and this bar so both stay on screen); the Hide tab on its top edge tucks it away and Show brings it back, remembered per device. Sign out is the door-and-arrow button at the top right. On phones and tablets the round Quick Actions button starts hidden; Settings → Appearance → Show brings it back.",
   "Hide stats: pages with stat cards have a Hide stats / Show stats button at the top right; it's remembered per person, and on phones the stats start hidden.",
-  "Morning Briefing: each staff member's 6 AM Arizona email (Monday to Friday) plus the Today page.",
+  "Morning Briefing: each staff member's 6 AM Arizona email (Monday to Friday) plus the Today page. The email only goes out while it's switched on (Communications → Notifications → Morning Briefing shows On or Paused).",
 ];
 
 export const DASHBOARD_GUIDE: GuideEntry[] = [
@@ -52,7 +52,7 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
   },
   {
     id: "today", name: "Today page & Morning Briefing", path: "/dashboard/today", nav: "Sidebar → Today",
-    summary: "Your day on one page: an AI summary, today's meetings, overdue / due-today / this-week tasks, what's waiting on you and overnight changes to your jobs and deals. The same content is emailed at 6 AM Arizona time, Monday to Friday. The greeting follows the time of day.",
+    summary: "Your day on one page: an AI summary, today's meetings, overdue / due-today / this-week tasks, what's waiting on you and overnight changes to your jobs and deals. The same content is emailed at 6 AM Arizona time, Monday to Friday, while the briefing is switched on (Notifications → Morning Briefing, On or Paused; the Today page works either way). The greeting follows the time of day.",
     keywords: ["today", "briefing", "morning", "daily summary", "my day", "agenda", "what's due"],
   },
 
@@ -126,7 +126,8 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
   {
     id: "precon", name: "Pre-Con", path: "/dashboard/sales", nav: "Sidebar → Jobs → Pre-Con (just above Jobs Map)",
     roles: "Super Admin, Admin, Project Manager, Estimator",
-    summary: "Pre-construction projects (CM-#### numbers) from Opportunity through Active Project, Warranty and Closed. Each has stage tabs with the fields that stage needs, history, and a Photos & voice notes section.",
+    summary: "Pre-construction projects, keeping the deal's job number, at Opportunity, Active Budget or Pre-Construction / Design (plus Long Lead and Not Moving Forward). Moving one to Active Project makes it a Job (or brings back its Job) and it leaves Pre-Con; Warranty and Closed are Job statuses. Views: list, table, Kanban (drag cards between stages) and more; each project has stage tabs with the fields that stage needs, history, and a Photos & voice notes section. The Reports tab shows conversion, forecast and loss reporting across the funnel. Moving back one phase, Pins and dragging on the Kanban are described under Reporting → One home per project.",
+    steps: ["Move a project to Jobs: drag it onto the Active Project → Jobs column, use the Stage quick action, or the record page's Move to Jobs button.", "See conversion and loss reports: Pre-Con → Reports tab."],
     keywords: ["pre-con", "precon", "pre construction", "sales", "budget", "design", "opportunities", "cm number"],
   },
   {
@@ -158,7 +159,7 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
   // ── Jobs ──
   {
     id: "jobs", name: "Jobs", path: "/dashboard/jobs", nav: "Sidebar → Jobs",
-    summary: "All construction jobs (list, table, card, kanban, calendar). Open a job for its own menu: Summary, Job Info, Price Summary, Client Portal, Schedule, Daily Logs, Projects & Tasks, Documents, Files, Messages, Communications, Change Orders, Invoices, Selections, Warranty, Notes and Activity. The Summary has stat cards (Documents, Contracts, Daily Logs, Selections, Change Orders, Invoices…) that link to each area.",
+    summary: "All construction jobs (list, table, card, kanban, calendar). Open a job for its own menu: Summary, Job Info, Price Summary, Client Portal, Schedule, Daily Logs, Projects & Tasks, Documents, Files, Messages, Communications, Change Orders, Invoices, Selections, Warranty, Notes and Client Activity, plus Photos and Punch List (after Daily Logs). The Summary has stat cards (Documents, Contracts, Daily Logs, Selections, Change Orders, Invoices…) that link to each area.",
     steps: [
       "Jobs board (when job lifecycle is on): Jobs → Kanban. Columns: Pre-Construction / Design, Active Project, Punchlist, Closed (closed in the last 30 days). Drag a card to move it.",
       "Punchlist: move a job there for close-out. The card shows open punch items. It can't move to Closed while items are open (Admins can override). Checking off the last item asks whether to close the job. Closing starts the warranty.",
@@ -366,7 +367,7 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
   {
     id: "site-content", name: "Site Content", path: "/dashboard/site-content", nav: "Sidebar → Site Content",
     roles: "Jeremy Waters, Brandon Fadden and Joe Ballard only",
-    summary: "The public website's content: Portfolio, Team and Blog. Only Jeremy, Brandon and Joe see it or change it, in the dashboard and through Bolt or Claude; other staff don't see it in the sidebar. (Messaging Consent, the SMS/email opt-in records, is under Communications → Messaging Consent.)",
+    summary: "The public website's content. The Site Content page is a hub for edit requests (Frontend, Dashboard and Resolved, in several views) and content blocks, plus Website pages (the website editor) and landing pages; under it are Portfolio, Team and Blog. Super Admins also have the Live Page Editor (/dashboard/site-content/live-editor: open a website page, click any part of it and write the change you want, which becomes an edit request) and Saved Reviews (/dashboard/site-content/live-editor/reviews). Only Jeremy, Brandon and Joe see it or change it, in the dashboard and through Bolt or Claude; other staff don't see it in the sidebar. (Messaging Consent, the SMS/email opt-in records, is under Communications → Messaging Consent.)",
     steps: [
       "Edit the Home page's wording and photos (when the website editor is on; Admins): Site Content → Website pages → Home. Change the text, Save draft, Preview draft. A Super Admin presses Publish. History brings back an earlier version; Use original goes back to the first wording. Layout, links, reviews and the other pages are in the code.",
       "Landing pages (Super Admin): Site Content → Landing pages lists them with Preview and Live links. Create or edit them by asking Claude (CMI connector), e.g. \"draft a landing page at /lp/kitchen-remodels\"; Claude shares a private preview link and publishes only after you confirm. Every publish is kept in history and can be rolled back.",
@@ -427,7 +428,7 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
   {
     id: "settings", name: "Settings", path: "/dashboard/settings", nav: "Sidebar → Settings",
     roles: "Super Admin, Admin",
-    summary: "Tabs: General (appearance, Project Canvas visibility), Features (turn staged features on or off: feature flags), Claude (who can connect Claude to CMI data, who has company-wide access, and who may receive AI-generated email, SMS, DMs and notifications; Super Admin edits), Sidebar Navigation (hide any sidebar item for everyone; Super Admin), Extension Access (who may use the Selection Card Builder Chrome extension) Credentials (which service keys are set), then Backups, to the right of Credentials (when office_backup is on): the nightly 2 AM copy of every Supabase file and the database to the CMI office server, with each run's result; Super Admins are alerted when a run fails or doesn't happen. Yellow Bus, the owners' list of tools and logins (List, Table, Card, Kanban and Calendar views, filters, and a slide-out for each tool), shows only to the people on its list; Bolt and Claude can't read it.",
+    summary: "Tabs: General (appearance, Project Canvas visibility), Features (turn staged features on or off: feature flags), Claude (who can connect Claude to CMI data, who has company-wide access, and who may receive AI-generated email, SMS, DMs and notifications; Super Admin edits), Scheduling (company work days and holidays for schedules), Sidebar Navigation (hide any sidebar item for everyone; Super Admin), Dashboard (the customizable Overview, when dashboard_v2 is on; a Super Admin can set the company default layout), Warranty (the default warranty length, 24 months; affects jobs closed afterward), Extension Access (who may use the Selection Card Builder Chrome extension), Credentials (which service keys are set), then Backups, to the right of Credentials (when office_backup is on): the nightly 2 AM copy of every Supabase file and the database to the CMI office server, with each run's result; Super Admins are alerted when a run fails or doesn't happen. Yellow Bus, the owners' list of tools and logins (List, Table, Card, Kanban and Calendar views, filters, a slide-out for each tool, IP address and renewal date fields, and passwords hidden until you press the eye to show them), shows only to the people on its list; Bolt and Claude can't read it.",
     steps: [
       "Turn a feature on or off (e.g. schedule_engine, schedule_builder, projections): Settings → Features → flip its switch; it takes effect within about 30 seconds.",
       "Company holidays and work days (Admin; schedule engine on): Settings → Scheduling → tick the working weekdays, add or remove holidays (Add CMI holidays fills a year) → Save. Critical-path schedules recalculate.",
@@ -440,6 +441,18 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
       "Change how many emails, texts or deletes one person can do through AI per day: Settings → Claude → Daily limits per person → Save limits (Super Admin).",
     ],
     keywords: ["settings", "sidebar", "hide menu", "feature flags", "credentials", "configuration", "claude", "mcp", "connector", "ai access", "company-wide", "allowlist"],
+  },
+  {
+    id: "backups", name: "Backups", path: "/dashboard/settings?tab=backups", nav: "Sidebar → Settings → Backups (to the right of Credentials)",
+    roles: "Super Admin, Admin to view; Super Admin to start one from Claude or Bolt",
+    summary: "The nightly office backup (when office_backup is on). Every night at 2 AM Arizona time a Coolify task copies every new or changed Supabase file, plus a copy of the database, to Garage on the CMI office server, and checks each copy. Files deleted in the dashboard stay in the backup; a file that changed keeps its earlier version. Database copies are kept for 30 days, and one a month for a year. A 6 AM check alerts Super Admins (bell and email) if no backup finished. The tab shows the last good backup, how many files are on the office server, the last database copy, and each run (Done, Some missed, Failed or Running) with files copied, size and problems. On the office server everything is under the CMI Backups folder of the Garage bucket: files/ (latest copy of each file, by Supabase bucket and path), replaced/<date>/ (earlier versions) and database/<date>.jsonl.gz. Garage keeps data in its own format, so open them with an S3 app (Cyberduck, WinSCP) or the Garage web UI, not the server's folders. Restoring: docs/features/office-backup/RESTORE.md.",
+    steps: [
+      "Check last night's backup: Settings → Backups → Last good backup and the top row of the table. Or ask Claude or Bolt \"did the backup finish?\" (cmi_backup_status).",
+      "Run a backup now: ask Claude or Bolt to start a backup (Super Admin; cmi_backup_run), or in Coolify → the CMI app → Scheduled Tasks → backup → Execute Now. It answers at once and keeps copying in the background; the first full run takes the longest.",
+      "Turn backups on or off: Settings → Features → office_backup.",
+      "A run stuck on Running: a redeploy during a backup stops it. Once nothing has been copied for 30 minutes, the next run (nightly, Execute Now, or Claude/Bolt) marks it stopped and carries on; files already copied aren't copied again. While a run goes, its files copied count updates every 10 files.",
+    ],
+    keywords: ["backup", "backups", "office server", "garage", "restore", "nightly backup", "database copy", "copy files", "run backup", "backup now", "did the backup finish", "cmi backups"],
   },
 
   // ── Pages a Super Admin may hide from the sidebar (dashboard_help notes it live) ──
@@ -478,8 +491,53 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
     summary: "Clients mark up photos of their space and fill in a project brief; staff review the briefs (Canvas Briefs).", keywords: ["project canvas", "canvas", "brief", "markup", "client photos"],
   },
   {
-    id: "quotes", name: "Quotes & Leads", path: "/dashboard/quotes-leads", nav: "Reachable by link",
-    summary: "Estimate requests from the website quote form.", keywords: ["quotes", "quote requests", "estimates"],
+    id: "messaging-consent", name: "Messaging Consent", path: "/dashboard/messaging-consent", nav: "Sidebar → Communications → Messaging Consent",
+    roles: "Super Admin, Admin",
+    summary: "Who has opted in to or out of CMI texts and emails, and when and how (website form, STOP reply, unsubscribe link, staff). Opt-outs always win: no email or text, by a person, Bolt or Claude, goes to someone who opted out. The public pages people use are /sms-opt-in, /sms-opt-out, /email-opt-in, /email-opt-out and /sms-consent-disclosure.",
+    keywords: ["consent", "opt in", "opt out", "stop", "unsubscribe", "sms consent", "a2p", "10dlc", "do not text", "suppression"],
+  },
+  {
+    id: "portfolio", name: "Portfolio (website projects)", path: "/dashboard/portfolio", nav: "Sidebar → Site Content → Portfolio",
+    roles: "Jeremy Waters, Brandon Fadden and Joe Ballard only",
+    summary: "The projects shown on the website's Portfolio page (/portfolio): add or edit a project with its photos and details, publish or hide it, and drag to set the order.",
+    keywords: ["portfolio", "website projects", "project gallery", "featured projects", "reorder portfolio"],
+  },
+  {
+    id: "blog", name: "Blog", path: "/dashboard/blog", nav: "Sidebar → Site Content → Blog",
+    roles: "Jeremy Waters, Brandon Fadden and Joe Ballard only",
+    summary: "The website's blog posts (/blog): write, edit, publish or unpublish posts, and send a post as an email blast (opt-outs win).",
+    keywords: ["blog", "blog post", "article", "news", "email blast", "publish post"],
+  },
+  {
+    id: "live-selection-builder", name: "Live Selection Builder", path: "/dashboard/selections/live-builder", nav: "Sidebar → Jobs → Selections → Live Selection Builder",
+    roles: "Super Admin, Admin, Project Manager, Designer",
+    summary: "Turn vendor product pages into reusable Selection Cards: paste a vendor link, the product details and photo are pulled in, and the three-column builder lets you edit the card and add it to one or more jobs' selections.",
+    keywords: ["live selection builder", "selection card", "vendor page", "product link", "finishes", "fixtures"],
+  },
+  {
+    id: "chrome-extension", name: "Chrome extension (Selection Card capture)", path: "/dashboard/chrome-extension", nav: "All features → Chrome extension (also linked from Selections)",
+    roles: "Super Admin, Admin, Project Manager, Designer (if allowed under Settings → Extension Access)",
+    summary: "A Chrome side panel that captures a product from any vendor website straight into a job's selections. This page explains how to install it and sign in; who may use it is set in Settings → Extension Access.",
+    keywords: ["chrome extension", "extension", "capture product", "side panel", "selection capture"],
+  },
+  {
+    id: "canvas-briefs", name: "Canvas Briefs", path: "/dashboard/canvas-briefs", nav: "Sidebar → Project Canvas → Canvas Briefs (when Project Canvas is on)",
+    summary: "Project briefs clients send through Project Canvas (their marked-up photos plus answers about the project), for staff to open and review; each brief opens on its own page.",
+    keywords: ["canvas briefs", "briefs", "client brief", "photo annotation", "project canvas inbox"],
+  },
+  {
+    id: "public-website", name: "Public website", path: "/", nav: "constructedmatter.com (not the dashboard)",
+    summary: "The public site: Home (/), About (/about), Services (/services/residential, /services/commercial, /services/new-construction, /services/renovations-additions, /services/architectural-design, /services/adu), landing pages (/adu-casita, /improve-your-home, and /lp/<address> made in Site Content), Portfolio (/portfolio), Blog (/blog), Resources (/resources), team profiles (/team/<name>), booking (/book), event RSVP pages (/events/<event>), digital business cards (/c/<name>), Project Canvas (/project-canvas), trade partner applications (/become-a-trade-partner, /prequalification), the client portal sign-in (/client/login) and the consent pages (/sms-opt-in, /sms-opt-out, /email-opt-in, /email-opt-out). Wording that can be changed without code: Home (website editor), landing pages, portfolio, blog and team profiles; the rest is in the code.",
+    keywords: ["website", "public site", "home page", "about page", "services page", "landing page", "constructedmatter.com", "front end", "frontend"],
+  },
+  {
+    id: "client-portal-app", name: "Client portal (what clients see)", path: "/client", nav: "Clients sign in at /client/login",
+    summary: "What a client sees after signing in: their jobs (progress, phases, schedule, photos, documents and files, messages, and anything else their portal permissions allow), Notifications (/client/notifications), Settings (/client/settings: whether notifications reach them by email and by text) and Project Canvas (/client/canvas) when it's on. Staff set it up from the job's Client Portal tab.",
+    keywords: ["client portal", "client view", "client login", "client notifications", "client settings", "what does the client see"],
+  },
+  {
+    id: "quotes", name: "Website quote requests", path: "/dashboard/pipeline", nav: "Sidebar → Pipeline → New deal (quote as the source)",
+    summary: "Estimate requests from the website quote form. The old Quotes & Leads page is gone (its link opens Pre-Con). To act on a quote, add a deal in the Pipeline and pick the quote as its source; Claude and Bolt can still list quotes as records.", keywords: ["quotes", "quote requests", "estimates", "quote form", "leads page"],
   },
   {
     id: "take-off", name: "Take-Off", path: "/dashboard/take-off", nav: "Sidebar → Take-Off (when the Take-Off feature is turned on in Settings → Features)",

@@ -9,7 +9,7 @@ import {
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { notifyStaff } from "@/lib/notifications/dispatch";
 import {
-  arizonaDay, BACKUP_ROOT, databaseCopiesToDelete, databaseKey, fileKey, filesToCopy, MISSED_AFTER_MS, replacedKey, runStatus, STALE_RUN_MS,
+  arizonaDay, BACKUP_ROOT, runIsStale, databaseCopiesToDelete, databaseKey, fileKey, filesToCopy, MISSED_AFTER_MS, replacedKey, runStatus,
   type BackedUp, type StoredObject,
 } from "./rules";
 
@@ -62,10 +62,24 @@ async function alert(title: string, body: string, dedupeKey: string) {
 type Options = { kind?: "nightly" | "manual" | "test"; maxFiles?: number; skipDatabase?: boolean; root?: string };
 export type RunSummary = { id: string; status: string; files_seen: number; files_copied: number; bytes_copied: number; failures: { what: string; error: string }[]; db_key: string | null };
 
+/** Every Supabase file, in pages: the API returns at most 1,000 rows per request. */
+export async function listStorageObjects(): Promise<StoredObject[]> {
+  const all: StoredObject[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await sb().rpc("backup_storage_objects").range(from, from + 999);
+    if (error) throw new Error(`Couldn't list Supabase files: ${error.message}`);
+    all.push(...((data ?? []) as StoredObject[]));
+    if ((data ?? []).length < 1000) return all;
+  }
+}
+
 /** Start a run, unless one is already going. Returns its id, or null when one is running. */
 export async function startRun(opts: Options = {}): Promise<string | null> {
   const { data: running } = await sb().from("backup_runs").select("id, started_at").eq("status", "running").order("started_at", { ascending: false }).limit(1).maybeSingle();
-  if (running && Date.now() - new Date(running.started_at).getTime() < STALE_RUN_MS) return null;
+  if (running) {
+    const { data: lastFile } = await sb().from("backup_files").select("backed_up_at").order("backed_up_at", { ascending: false }).limit(1).maybeSingle();
+    if (!runIsStale(running.started_at as string, (lastFile?.backed_up_at as string | undefined) ?? null)) return null;
+  }
   if (running) await sb().from("backup_runs").update({ status: "failed", finished_at: new Date().toISOString(), error: "Stopped before finishing." }).eq("id", running.id);
   const { data, error } = await sb().from("backup_runs").insert({ kind: opts.kind ?? "nightly" }).select("id").single();
   if (error) throw new Error(error.message);
@@ -80,8 +94,7 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
   let seen = 0, copied = 0, bytes = 0, dbKey: string | null = null, dbBytes: number | null = null, dbTables: number | null = null, fatal: string | null = null;
   try {
     // 1. Files.
-    const { data: objects, error } = await sb().rpc("backup_storage_objects");
-    if (error) throw new Error(`Couldn't list Supabase files: ${error.message}`);
+    const objects = await listStorageObjects();
     const done: BackedUp[] = [];
     for (let from = 0; ; from += 1000) {
       const { data: page, error: e } = await sb().from("backup_files").select("bucket, name, updated_at, size, sha256").range(from, from + 999);
@@ -113,6 +126,8 @@ export async function runBackup(runId: string, opts: Options = {}): Promise<RunS
             if (ue) throw new Error(ue.message);
           }
           copied++; bytes += buf.length;
+          // Show progress on Settings → Backups while the run goes.
+          if (copied % 10 === 0) await sb().from("backup_runs").update({ files_seen: seen, files_copied: copied, bytes_copied: bytes }).eq("id", runId);
         } catch (e) {
           failures.push({ what: `${o.bucket}/${o.name}`, error: (e as Error).message.slice(0, 200) });
         }

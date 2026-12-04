@@ -4,6 +4,16 @@ export const BACKUP_FLAG = "office_backup";
 export const BACKUP_ROOT = "CMI Backups";
 /** A run older than this is treated as dead, so a new one can start. */
 export const STALE_RUN_MS = 3 * 60 * 60 * 1000;
+/** A run that hasn't copied anything for this long was stopped (e.g. by a redeploy). */
+export const NO_PROGRESS_MS = 30 * 60 * 1000;
+
+/** Whether a run still marked running has really stopped: no progress for 30 minutes, or 3 hours in all. */
+export function runIsStale(startedAt: string, lastProgressAt: string | null, now = Date.now()): boolean {
+  const started = new Date(startedAt).getTime();
+  const last = Math.max(started, lastProgressAt ? new Date(lastProgressAt).getTime() : 0);
+  return now - started >= STALE_RUN_MS || now - last >= NO_PROGRESS_MS;
+}
+
 /** No good backup for this long means one was missed. */
 export const MISSED_AFTER_MS = 26 * 60 * 60 * 1000;
 

@@ -8,6 +8,16 @@ Backups live in Garage on the CMI office server, in the `CMI Backups/` folder of
 | A file's earlier version, from before it was replaced | `CMI Backups/replaced/<day>/<bucket>/<path>` |
 | The database | `CMI Backups/database/<YYYY-MM-DD>.jsonl.gz` |
 
+## Looking at the backups
+Garage keeps everything in its own format, split into blocks in its data folder (for example `/var/lib/garage/data`). You can't browse the backups as normal files in the server's folders. Open them through Garage's S3 access instead:
+
+1. Install an S3 app on a computer that can reach the server, such as Cyberduck or WinSCP.
+2. Add a connection: S3, server = the `S3_ENDPOINT` from Coolify (Garage listens on port 3900), access key = `S3_ACCESS_KEY_ID`, secret = `S3_SECRET_ACCESS_KEY`, region `garage`, path-style on.
+3. Open the `S3_BUCKET` bucket, then the `CMI Backups` folder. You'll see `files`, `replaced` and `database`.
+4. Download what you need. Downloading changes nothing in the backup.
+
+On the server itself, the Garage command line also lists them: `garage bucket info <bucket>` shows the totals. Settings → Backups in the dashboard, or asking Claude or Bolt for the backup status, shows the last run without opening anything.
+
 ## Put one file back
 1. Download it from Garage, for example with the Garage web UI, or `aws s3 cp` using the `S3_*` settings.
 2. Upload it to the same bucket and path in Supabase (Storage).
