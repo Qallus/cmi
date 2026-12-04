@@ -9,6 +9,8 @@ const content: LandingPageContent = {
   eyebrow: "Improve Your Current Home",
   title: "Love Your Location.",
   accent: "Reimagine Your Home.",
+  // No line with a single word.
+  headlineLines: [[["Love Your Location."]], [["Reimagine Your Home.", true]]],
   subtitle:
     "Your home may already have the location, memories, and foundation you love. Constructed Matter helps homeowners add square footage, improve functionality, and transform interior and exterior spaces into something that feels brand new.",
   primaryCta: "Schedule a Consultation",

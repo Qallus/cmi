@@ -1,3 +1,4 @@
+import type * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -31,6 +32,8 @@ export type LandingPageContent = {
   eyebrow: string;
   title: string;
   accent?: string;
+  /** Headline lines, each a list of [words, gold?]. Use it to choose where lines break. */
+  headlineLines?: [string, boolean?][][];
   subtitle: string;
   primaryCta: string;
   secondaryCta: string;
@@ -80,13 +83,21 @@ export function LandingPage({ content }: { content: LandingPageContent }) {
           <img src={content.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.66)_42%,rgba(0,0,0,0.24)_100%),linear-gradient(0deg,rgba(0,0,0,0.52)_0%,rgba(0,0,0,0.18)_55%,rgba(0,0,0,0.38)_100%)]" />
           <div className="relative z-10 mx-auto flex min-h-[680px] max-w-7xl flex-col justify-center px-5 py-24 lg:px-8">
-            <div className="max-w-3xl">
+            <div className="max-w-4xl">
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent">{content.eyebrow}</p>
-              <h1 className="mt-5 font-display text-5xl font-semibold leading-[0.98] tracking-tight text-white md:text-7xl">
-                {content.title}
-                {content.accent ? <span className="block text-accent">{content.accent}</span> : null}
+              <h1
+                // On phones the type shrinks so the longest line fits, so a chosen line never breaks.
+                style={{ "--hl-chars": Math.max(15, ...(content.headlineLines ?? []).map((l) => l.map(([w]) => w).join(" ").length)) } as React.CSSProperties}
+                className="mt-5 text-balance font-display text-[min(2.6rem,calc((100vw-2.5rem)/(var(--hl-chars)*0.68)))] font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl sm:leading-[0.98] md:text-6xl lg:text-7xl">
+                {content.headlineLines
+                  ? content.headlineLines.map((line, i) => (
+                      <span key={i} className="block text-balance">
+                        {line.map(([words, gold], j) => <span key={j} className={gold ? "text-accent" : undefined}>{j ? " " : ""}{words}</span>)}
+                      </span>
+                    ))
+                  : <>{content.title}{content.accent ? <span className="block text-balance text-accent">{content.accent}</span> : null}</>}
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-white/82 md:text-lg">{content.subtitle}</p>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 md:text-lg">{content.subtitle}</p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link href="/book" className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent/90">
                   {content.primaryCta} <ArrowRight className="h-4 w-4" />

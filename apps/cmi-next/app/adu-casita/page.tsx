@@ -9,12 +9,14 @@ const content: LandingPageContent = {
   eyebrow: "ADU / Casita Addition",
   title: "Add More Living Space",
   accent: "Without Leaving Home.",
+  // No line with a single word.
+  headlineLines: [[["Add More Living"]], [["Space"], ["Without", true]], [["Leaving Home.", true]]],
   subtitle:
     "Whether you need space for family, guests, rental potential, a private office, or a retreat of your own, Constructed Matter helps homeowners design and build ADUs and casitas that feel intentional, beautiful, and connected to the property.",
   primaryCta: "Schedule an ADU Consultation",
   secondaryCta: "Explore Casita Options",
   secondaryHref: "#options",
-  heroImage: "https://images.squarespace-cdn.com/content/v1/61045ebed448e64bea2d4efb/1738197942145-FYBTLO37J2J62G10XHFK/CMI_Ambassador_ADU_12.jpg?format=1800w",
+  heroImage: "https://uoerzrmeibavqgisfzso.supabase.co/storage/v1/object/public/cmi-media/website/ext-4e10eff63d.jpg",
   painTitle: "What is an ADU or casita?",
   painBody:
     "An ADU, accessory dwelling unit, or casita is a secondary living space added to your property. It can be attached to the main home, detached in the backyard, or designed as a private guest house depending on the property, local requirements, and homeowner goals.",
