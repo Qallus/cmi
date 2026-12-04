@@ -1,5 +1,6 @@
 // Executors behind Bolt's generic CRUD tools. All access goes through the
 // service-role client; role gating is enforced here per entity.
+import { canManageSiteContent, isSiteContentEntity, SITE_CONTENT_DENIED } from "@/lib/site-content/access";
 import { createByRules, updateByRules } from "./rule-writers";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { logMessage } from "@/lib/communications/data";
@@ -199,6 +200,7 @@ export async function createRecord(entityKey: string, data: Record<string, unkno
   const entity = getEntity(entityKey);
   if (!entity) return { error: `Unknown entity "${entityKey}".` };
   if (!canWrite(entity, ctx)) return { error: `Your role (${ctx.role}) can't create ${entity.plural}.` };
+  if (isSiteContentEntity(entityKey) && !canManageSiteContent(ctx.email)) return { error: SITE_CONTENT_DENIED };
 
   const row = pickAllowed(entity, data);
   for (const f of entity.fields) {
@@ -228,6 +230,7 @@ export async function updateRecord(entityKey: string, id: string, data: Record<s
   const entity = getEntity(entityKey);
   if (!entity) return { error: `Unknown entity "${entityKey}".` };
   if (!canWrite(entity, ctx)) return { error: `Your role (${ctx.role}) can't update ${entity.plural}.` };
+  if (isSiteContentEntity(entityKey) && !canManageSiteContent(ctx.email)) return { error: SITE_CONTENT_DENIED };
 
   const row = pickAllowed(entity, data);
   if (Object.keys(row).length === 0) return { error: "No valid fields to update." };
@@ -248,6 +251,7 @@ export async function deleteRecord(entityKey: string, id: string, ctx: StaffCont
   const entity = getEntity(entityKey);
   if (!entity) return { error: `Unknown entity "${entityKey}".` };
   if (!canDelete(entity, ctx)) return { error: `Your role (${ctx.role}) can't delete ${entity.plural}.` };
+  if (isSiteContentEntity(entityKey) && !canManageSiteContent(ctx.email)) return { error: SITE_CONTENT_DENIED };
   // AI never hard-deletes: the record goes to the trash (Settings → Claude →
   // Activity) and can be restored. Records others depend on are refused.
   try {

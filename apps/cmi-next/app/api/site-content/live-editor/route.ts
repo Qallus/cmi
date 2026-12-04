@@ -1,3 +1,4 @@
+import { requireSiteContent } from "@/lib/site-content/guard";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireSuperAdmin, AuthError } from "@/lib/auth/require-admin";
 import {
@@ -19,6 +20,7 @@ function authFail(err: unknown) {
 export async function GET(req: NextRequest) {
   try {
     await requireSuperAdmin(req);
+    await requireSiteContent(req);
   } catch (err) {
     return authFail(err) ?? NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
@@ -39,6 +41,7 @@ export async function POST(req: NextRequest) {
   let email = "";
   try {
     const { user } = await requireSuperAdmin(req);
+    await requireSiteContent(req);
     email = user.email ?? "";
   } catch (err) {
     return authFail(err) ?? NextResponse.json({ error: "Unauthorized." }, { status: 401 });

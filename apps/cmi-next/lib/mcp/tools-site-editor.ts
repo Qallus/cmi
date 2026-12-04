@@ -14,7 +14,7 @@ const str = (description: string) => ({ type: "string", description });
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const pageArg = { type: "string", enum: EDITOR_PAGES.map((p) => p.key), description: "Which page" };
 const on = () => isFeatureEnabled(SITE_EDITOR_FLAG);
-const drafters = async (c: McpCaller) => canDraft(c.ctx.role) && (await on());
+const drafters = async (c: McpCaller) => canDraft(c.ctx.role, c.ctx.email) && (await on());
 const actorOf = (c: McpCaller) => ({ id: c.ctx.id, name: c.ctx.displayName || c.ctx.email });
 const previewUrl = (page: string, token: string) => `${publicAppUrl()}/site-preview/${page}?token=${token}`;
 
@@ -61,7 +61,7 @@ export function siteEditorTools(): McpTool[] {
       description: "Super Admin: make a main website page's draft live. Shows every change first. A version is kept, so it can be undone.",
       risk: "high",
       openWorld: true,
-      available: async (c) => canPublish(c.ctx.role) && (await on()),
+      available: async (c) => canPublish(c.ctx.role, c.ctx.email) && (await on()),
       inputSchema: () => obj({ page: pageArg, note: str("What changed (kept in the history)"), rev: { type: "integer", description: "Leave out" } }, ["page"]),
       preview: async (a): Promise<Preview> => {
         const row = await getEditorRow(s(a.page));

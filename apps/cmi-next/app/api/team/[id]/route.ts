@@ -1,3 +1,4 @@
+import { requireSiteContent } from "@/lib/site-content/guard";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
 import { updateTeamMember, deleteTeamMember } from "@/lib/team/data";
@@ -6,8 +7,8 @@ const ADMIN = ["super_admin", "admin"];
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { staff } = await requireAdmin(req);
-    if (!ADMIN.includes(staff.role_slug)) return NextResponse.json({ error: "Admins only. Use My Profile to edit your own." }, { status: 403 });
+    const { staff } = await requireSiteContent(req);
+    if (!ADMIN.includes(staff.role_slug)) return NextResponse.json({ error: "Admins only." }, { status: 403 });
     const { id } = await params;
     return NextResponse.json(await updateTeamMember(id, await req.json()));
   } catch (err) {
@@ -19,7 +20,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const { staff } = await requireAdmin(req);
+    const { staff } = await requireSiteContent(req);
     if (!ADMIN.includes(staff.role_slug)) return NextResponse.json({ error: "Admins only." }, { status: 403 });
     const { id } = await params;
     await deleteTeamMember(id);

@@ -1,3 +1,4 @@
+import { requireSiteContent } from "@/lib/site-content/guard";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
@@ -5,7 +6,7 @@ import { normalizePortfolioInput } from "@/lib/portfolio/data";
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    await requireAdmin(request);
+    await requireSiteContent(request);
     const { id } = await params;
     const supabase = getSupabaseAdmin();
 
@@ -32,7 +33,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
 export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    await requireAdmin(request);
+    await requireSiteContent(request);
     const { id } = await params;
     const supabase = getSupabaseAdmin();
     const permanent = new URL(request.url).searchParams.get("permanent") === "true";

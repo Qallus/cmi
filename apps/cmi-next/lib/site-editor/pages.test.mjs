@@ -53,8 +53,10 @@ test("the changes list shows before and after", () => {
   assert.deepEqual(changedSpots("home", { [HEAD]: "New" }, { [HEAD]: "New" }), []);
 });
 
-test("Admins draft, only Super Admins publish", () => {
-  assert.ok(canDraft("admin") && canDraft("super_admin") && canPublish("super_admin"));
-  assert.ok(!canPublish("admin"));
-  for (const r of ["designer", "project_manager", null]) assert.ok(!canDraft(r), String(r));
+test("only the Site Content people draft and publish", () => {
+  const J = "jeremy@constructedmatter.com";
+  assert.ok(canDraft("super_admin", J) && canPublish("super_admin", " JEREMY@constructedmatter.com "));
+  assert.ok(!canDraft("super_admin", "ben@constructedmatter.com") && !canPublish("super_admin", "yovana@constructedmatter.com"));
+  assert.ok(!canPublish("admin", J));
+  for (const r of ["designer", "project_manager", null]) assert.ok(!canDraft(r, J), String(r));
 });

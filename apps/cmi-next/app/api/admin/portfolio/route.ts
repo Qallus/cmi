@@ -1,3 +1,4 @@
+import { requireSiteContent } from "@/lib/site-content/guard";
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
@@ -5,7 +6,7 @@ import { loadPortfolioItems, normalizePortfolioInput } from "@/lib/portfolio/dat
 
 export async function GET(request: Request) {
   try {
-    await requireAdmin(request);
+    await requireSiteContent(request);
     const trashedOnly = new URL(request.url).searchParams.get("trashed") === "true";
     const items = await loadPortfolioItems({ trashedOnly });
     return NextResponse.json({ items });
@@ -17,7 +18,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    await requireAdmin(request);
+    await requireSiteContent(request);
     const supabase = getSupabaseAdmin();
     const payload = normalizePortfolioInput(await request.json());
     const { data, error } = await supabase.from("portfolio").insert(payload).select().single();

@@ -1,3 +1,4 @@
+import { requireSiteContent } from "@/lib/site-content/guard";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
@@ -6,7 +7,7 @@ const CONTENT_ROLES = ["super_admin", "admin", "designer"];
 
 export async function POST(req: NextRequest) {
   try {
-    const { staff } = await requireAdmin(req);
+    const { staff } = await requireSiteContent(req);
     if (!CONTENT_ROLES.includes(staff.role_slug)) {
       return NextResponse.json({ error: "You do not have access to edit site content." }, { status: 403 });
     }

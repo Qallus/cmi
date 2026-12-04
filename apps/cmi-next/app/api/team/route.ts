@@ -1,3 +1,4 @@
+import { requireSiteContent } from "@/lib/site-content/guard";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
 import { loadTeamMembers, createTeamMember } from "@/lib/team/data";
@@ -17,7 +18,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const { staff } = await requireAdmin(req);
+    const { staff } = await requireSiteContent(req);
     if (!ADMIN.includes(staff.role_slug)) return NextResponse.json({ error: "Admins only." }, { status: 403 });
     return NextResponse.json(await createTeamMember(await req.json()), { status: 201 });
   } catch (err) {

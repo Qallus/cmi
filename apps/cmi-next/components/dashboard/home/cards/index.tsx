@@ -52,7 +52,7 @@ export function RenderCard({ card, ctx }: { card: Card; ctx: CardCtx }) {
     case "upcoming": return <UpcomingCard data={data} />;
     case "company_counts": return <CompanyCountsCard data={data} />;
     case "recent_activity": return <RecentActivityCard data={data} />;
-    case "quick_actions": return <QuickActionsCard />;
+    case "quick_actions": return <QuickActionsCard data={data} />;
     case "revenue_outlook": return <RevenueOutlookSlot slot={ctx.slots.outlook} />;
     case "chart_calls": case "chart_texts": case "chart_pipeline": case "chart_jobs": return <ChartCard type={card.type} data={data} />;
     default: return <StatCard type={card.type} data={data} />;

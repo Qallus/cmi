@@ -1,3 +1,4 @@
+import { sessionCanManageSiteContent } from "@/lib/site-content/guard";
 import { redirect } from "next/navigation";
 import { getSessionStaff } from "@/lib/auth/server-session";
 import { PREVIEW_PAGES } from "@/lib/live-editor/pages";
@@ -11,7 +12,7 @@ export default async function LiveEditorPage({ searchParams }: { searchParams: P
   // Site Content (the button is also hidden from them client-side).
   const staff = await getSessionStaff();
   if (!staff) redirect("/login?redirectTo=/dashboard/site-content/live-editor");
-  if (staff.role_slug !== "super_admin") redirect("/dashboard/site-content");
+  if (staff.role_slug !== "super_admin" || !(await sessionCanManageSiteContent())) redirect("/dashboard");
 
   const { page } = await searchParams;
   const initialSlug = PREVIEW_PAGES.some((p) => p.slug === page) ? page! : PREVIEW_PAGES[0]?.slug;

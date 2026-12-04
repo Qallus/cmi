@@ -1,3 +1,4 @@
+import { requireSiteContent } from "@/lib/site-content/guard";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
@@ -5,7 +6,7 @@ import { reorderPortfolio } from "@/lib/portfolio/data";
 
 export async function PATCH(request: NextRequest) {
   try {
-    await requireAdmin(request);
+    await requireSiteContent(request);
     const body = await request.json();
     const order = body?.order;
     if (!Array.isArray(order) || !order.length || !order.every((id: unknown) => typeof id === "string" && id)) {

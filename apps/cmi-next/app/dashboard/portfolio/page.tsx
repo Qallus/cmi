@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { sessionCanManageSiteContent } from "@/lib/site-content/guard";
 import { AlertTriangle } from "lucide-react";
 import { loadPortfolioItems } from "@/lib/portfolio/data";
 import { demoPortfolioItems } from "@/lib/portfolio/demo-data";
@@ -6,6 +8,7 @@ import { PortfolioClient } from "./portfolio-client";
 export const dynamic = "force-dynamic";
 
 export default async function PortfolioDashboardPage() {
+  if (!(await sessionCanManageSiteContent())) notFound();
   try {
     const items = await loadPortfolioItems();
     return <PortfolioClient initialItems={items} demoMode={false} />;

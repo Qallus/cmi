@@ -1,6 +1,7 @@
 // System tools: who am I, find a tool, confirm/cancel a previewed action,
 // trash and restore, and my recent activity. cmi_confirm is the only way a
 // high-risk action runs, and it runs the arguments stored at preview time.
+import { canManageSiteContent, isSiteContentEntity, SITE_CONTENT_DENIED } from "@/lib/site-content/access";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { cancelPending, claimPending, finishPending, listPending } from "./actions";
 import type { McpCaller } from "./auth";
@@ -122,6 +123,7 @@ export function systemTools(all: () => McpTool[]): McpTool[] {
         const entity = String(a.entity ?? "");
         const id = String(a.id ?? "");
         if (!entityAllowed(entity, c.ctx)) throw new Error(`"${entity}" isn't available to you through Claude.`);
+        if (isSiteContentEntity(entity) && !canManageSiteContent(c.ctx.email)) throw new Error(SITE_CONTENT_DENIED);
         const rule = trashRuleFor(entity);
         if (!rule) throw new Error(`${entity.replace(/_/g, " ")} records can't be deleted through AI because other records depend on them. Delete it from the dashboard.`);
         const { data: row } = await getSupabaseAdmin().from(rule.table).select("*").eq("id", id).maybeSingle();
@@ -132,6 +134,7 @@ export function systemTools(all: () => McpTool[]): McpTool[] {
       execute: async (a, c) => {
         const entity = String(a.entity ?? "");
         const id = String(a.id ?? "");
+        if (isSiteContentEntity(entity) && !canManageSiteContent(c.ctx.email)) throw new Error(SITE_CONTENT_DENIED);
         const { trashId, label, before } = await trashRecord(entity, id, c.ctx, "mcp");
         return { result: { trashed: true, label, trash_id: trashId, restore_with: "cmi_restore" }, entity, recordId: id, before, after: null };
       },

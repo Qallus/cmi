@@ -4,6 +4,7 @@
 // projects. Anything that changes the public site previews first and runs
 // with cmi_confirm. New layouts, components and routes stay code changes
 // (Claude Code / Codex pull requests).
+import { canManageSiteContent } from "@/lib/site-content/access";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { publicAppUrl } from "@/lib/twilio";
 import {
@@ -21,7 +22,8 @@ const str = (description: string) => ({ type: "string", description });
 const fields = (description: string) => ({ type: "object", description, additionalProperties: true });
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const sb = () => getSupabaseAdmin();
-const superAdmin = (c: McpCaller) => c.ctx.role === "super_admin";
+// Super Admins on the Site Content list (lib/site-content/access.ts).
+const superAdmin = (c: McpCaller) => c.ctx.role === "super_admin" && canManageSiteContent(c.ctx.email);
 const liveUrl = (slug: string) => `${publicAppUrl()}/lp/${slug}`;
 
 const LANDING_HELP = "landing fields: brand, eyebrow, headline, headlineTwist (second line in the accent color), sub, heroImage (image URL), primaryCta, painTitle + pains (optional problem list), pitchTitle, pitchBody, bullets [{title, body}], formTitle, formSub, formCta, theme (light|dark)";

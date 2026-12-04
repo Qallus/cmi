@@ -14,15 +14,15 @@ export function CompanyCountsCard({ data }: { data: DashboardData }) {
   const o = data.overview;
   if (!o) return <Unavailable title="Company counts" icon={CARDS.company_counts.icon} />;
   const s = o.stats;
+  const site = data.flags["access:site_content"] === true;
   const cards = [
     { label: "Contacts", value: s.contacts, icon: Users, href: "/dashboard/contacts" },
     { label: "Projects", value: s.projects, icon: FolderKanban, href: "/dashboard/project-manager" },
-    { label: "Portfolio items", value: s.portfolio, icon: LayoutGrid, href: "/dashboard/portfolio" },
+    ...(site ? [{ label: "Portfolio items", value: s.portfolio, icon: LayoutGrid, href: "/dashboard/portfolio" }] : []),
     { label: "Bookings", value: s.bookings, icon: CalendarRange, href: "/dashboard/bookings" },
     { label: "Quotes", value: s.quotes, icon: BriefcaseBusiness, href: "/dashboard/quotes-leads" },
     { label: "Leads", value: s.leads, icon: BriefcaseBusiness, href: "/dashboard/contacts?tab=Lead" },
-    { label: "Blog posts", value: s.blogPosts, icon: Newspaper, href: "/dashboard/blog" },
-    { label: "Team members", value: s.teamMembers, icon: Users, href: "/dashboard/team" },
+    ...(site ? [{ label: "Blog posts", value: s.blogPosts, icon: Newspaper, href: "/dashboard/blog" }, { label: "Team members", value: s.teamMembers, icon: Users, href: "/dashboard/team" }] : []),
     { label: "Documents", value: s.documents, icon: FileText, href: "/dashboard/documents" },
     { label: "Contracts", value: s.contracts, icon: FileText, href: "/dashboard/documents" },
     { label: "SOWs", value: s.sows, icon: FileText, href: "/dashboard/documents" },
@@ -73,17 +73,17 @@ const QUICK_ACTIONS = [
   { label: "New contact", href: "/dashboard/contacts", icon: Users },
   { label: "New quote", href: "/dashboard/quotes-leads", icon: BriefcaseBusiness },
   { label: "New booking", href: "/dashboard/bookings", icon: CalendarRange },
-  { label: "New blog post", href: "/dashboard/blog", icon: Newspaper },
+  { label: "New blog post", href: "/dashboard/blog", icon: Newspaper, site: true },
   { label: "New document", href: "/dashboard/documents", icon: FileText },
-  { label: "New portfolio item", href: "/dashboard/portfolio", icon: LayoutGrid },
+  { label: "New portfolio item", href: "/dashboard/portfolio", icon: LayoutGrid, site: true },
 ];
 
-export function QuickActionsCard() {
+export function QuickActionsCard({ data }: { data: DashboardData }) {
   const meta = CARDS.quick_actions;
   return (
     <Frame title={meta.title} icon={meta.icon}>
       <div className="grid gap-1.5">
-        {QUICK_ACTIONS.map((a) => (
+        {QUICK_ACTIONS.filter((a) => !("site" in a) || data.flags["access:site_content"] === true).map((a) => (
           <Link key={a.label} href={a.href} className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm hover:bg-muted">
             <a.icon className="size-4 text-accent" /> {a.label}
           </Link>

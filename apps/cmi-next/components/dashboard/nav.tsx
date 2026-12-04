@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_CONTENT_ACCESS } from "@/lib/site-content/access";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -89,11 +90,11 @@ export const NAV_ITEMS: NavItem[] = [
   },
   { href: "/dashboard/documents",      label: "Workspace",      icon: LayoutDashboard },
   {
-    href: "/dashboard/site-content",   label: "Site Content",   icon: BookOpen,       roles: ["super_admin", "admin", "designer"],
+    href: "/dashboard/site-content",   label: "Site Content",   icon: BookOpen,       flag: SITE_CONTENT_ACCESS,
     children: [
-      { href: "/dashboard/portfolio",         label: "Portfolio",         icon: LayoutGrid,  roles: ["super_admin", "admin", "designer"] },
-      { href: "/dashboard/team",              label: "Team",              icon: Users,       roles: ["super_admin", "admin"] },
-      { href: "/dashboard/blog",              label: "Blog",              icon: Newspaper,   roles: ["super_admin", "admin", "designer"] },
+      { href: "/dashboard/portfolio",         label: "Portfolio",         icon: LayoutGrid,  flag: SITE_CONTENT_ACCESS },
+      { href: "/dashboard/team",              label: "Team",              icon: Users,       flag: SITE_CONTENT_ACCESS },
+      { href: "/dashboard/blog",              label: "Blog",              icon: Newspaper,   flag: SITE_CONTENT_ACCESS },
     ],
   },
   { href: "/dashboard/agent",          label: "AI Agents",      icon: Sparkles,       roles: ["super_admin", "admin", "project_manager", "designer", "estimator", "superintendent"] },

@@ -2,6 +2,7 @@
 // shows (and is allowed to see), each part on its own, so one slow or broken
 // source never takes the page down: a failed part comes back null and its
 // card says so.
+import { canManageSiteContent, SITE_CONTENT_ACCESS } from "@/lib/site-content/access";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { loadFlags } from "@/lib/flags";
 import { publicAppUrl } from "@/lib/twilio";
@@ -108,7 +109,7 @@ export async function saveDashboardLayout(staffId: string, layout: Layout): Prom
  * Everything is scoped to what this person may see.
  */
 export async function loadDashboardData(staff: DashboardStaff, layout: Layout | null, flagsIn?: Record<string, boolean>): Promise<DashboardData> {
-  const flags = flagsIn ?? (await loadFlags());
+  const flags: Record<string, boolean> = { ...(flagsIn ?? (await loadFlags())), [SITE_CONTENT_ACCESS]: canManageSiteContent(staff.email) };
   const role = staff.role_slug;
   const want = typesIn(layout ?? STANDARD);
   const has = (...types: CardType[]) => types.some((t) => want.has(t) && cardAllowed(t, role, flags));

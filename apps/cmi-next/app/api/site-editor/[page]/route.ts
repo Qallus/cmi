@@ -1,4 +1,5 @@
 // Website editor. Admins draft; Super Admins publish.
+import { SITE_CONTENT_DENIED } from "@/lib/site-content/access";
 import { NextResponse } from "next/server";
 import { requireAdmin, AuthError } from "@/lib/auth/require-admin";
 import { isFeatureEnabled } from "@/lib/flags";
@@ -10,9 +11,9 @@ type Ctx = { params: Promise<{ page: string }> };
 
 async function editor(request: Request) {
   const { user, staff } = await requireAdmin(request);
-  if (!canDraft(staff.role_slug)) throw new AuthError("Only Admins can edit the website.", 403);
+  if (!canDraft(staff.role_slug, user.email)) throw new AuthError(SITE_CONTENT_DENIED, 403);
   if (!(await isFeatureEnabled(SITE_EDITOR_FLAG))) throw new AuthError("The website editor isn't turned on.", 404);
-  return { actor: { id: staff.id as string, name: (user.email ?? "Staff") as string }, role: staff.role_slug as string };
+  return { actor: { id: staff.id as string, name: (user.email ?? "Staff") as string }, role: staff.role_slug as string, email: user.email as string };
 }
 const state = async (page: string) => ({ row: await getEditorRow(page), versions: await listVersions(page) });
 function fail(err: unknown) {
@@ -40,12 +41,12 @@ export async function PATCH(request: Request, { params }: Ctx) {
 
 export async function POST(request: Request, { params }: Ctx) {
   try {
-    const { actor, role } = await editor(request);
+    const { actor, role, email } = await editor(request);
     const { page } = await params;
     const b = (await request.json().catch(() => ({}))) as { action?: string; rev?: number; version?: string; note?: string };
     const rev = Number(b.rev);
     if (b.action === "publish") {
-      if (!canPublish(role)) return NextResponse.json({ error: "Only a Super Admin can publish." }, { status: 403 });
+      if (!canPublish(role, email)) return NextResponse.json({ error: "Only a Super Admin can publish." }, { status: 403 });
       await publishDraft(page, rev, actor, typeof b.note === "string" ? b.note : null);
     } else if (b.action === "discard") await discardDraft(page, rev, actor);
     else if (b.action === "use_version") await draftFromVersion(page, String(b.version ?? ""), rev, actor);

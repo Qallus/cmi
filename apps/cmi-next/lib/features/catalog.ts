@@ -1,3 +1,4 @@
+import { SITE_CONTENT_ACCESS } from "@/lib/site-content/access";
 import {
   Activity, BarChart3, BookOpen, Bot, Briefcase, CalendarClock, CalendarDays, CalendarRange, ClipboardCheck, ClipboardList, Cloud, Compass,
   CreditCard, FileBarChart, FileText, FolderKanban, Globe, HandshakeIcon, HardHat, IdCard, Inbox, KeyRound, LayoutDashboard,
@@ -141,11 +142,11 @@ export function featureCatalog(appUrl: string): Feature[] {
     // Marketing
     { group: "Marketing", title: "Business Cards", href: "/dashboard/business-cards", icon: IdCard, roles: STAFF, keywords: "qr nfc",
       what: "Your digital business card, shared by link or QR; people who save it become leads." },
-    { group: "Marketing", title: "Website editor", href: "/dashboard/site-content/editor/home", icon: SquarePen, roles: ADMIN, flag: "site_editor", keywords: "home page wording photos publish", what: "Change the Home page's wording and photos, with drafts, preview and history." },
-    { group: "Marketing", title: "Site Content", href: "/dashboard/site-content", icon: Globe, roles: ["super_admin", "admin", "designer"], what: "Edit the public website's pages." },
-    { group: "Marketing", title: "Portfolio", href: "/dashboard/portfolio", icon: LayoutGrid, roles: ["super_admin", "admin", "designer"], what: "Projects shown on the website." },
-    { group: "Marketing", title: "Blog", href: "/dashboard/blog", icon: Newspaper, roles: ["super_admin", "admin", "designer"], what: "Blog posts for the website." },
-    { group: "Marketing", title: "Team", href: "/dashboard/team", icon: Users, roles: ADMIN, what: "The team page on the website." },
+    { group: "Marketing", title: "Website editor", href: "/dashboard/site-content/editor/home", icon: SquarePen, flag: ["site_editor", SITE_CONTENT_ACCESS], keywords: "home page wording photos publish", what: "Change the Home page's wording and photos, with drafts, preview and history." },
+    { group: "Marketing", title: "Site Content", href: "/dashboard/site-content", icon: Globe, flag: SITE_CONTENT_ACCESS, what: "Edit the public website's pages." },
+    { group: "Marketing", title: "Portfolio", href: "/dashboard/portfolio", icon: LayoutGrid, flag: SITE_CONTENT_ACCESS, what: "Projects shown on the website." },
+    { group: "Marketing", title: "Blog", href: "/dashboard/blog", icon: Newspaper, flag: SITE_CONTENT_ACCESS, what: "Blog posts for the website." },
+    { group: "Marketing", title: "Team", href: "/dashboard/team", icon: Users, flag: SITE_CONTENT_ACCESS, what: "The team page on the website." },
 
     // AI and integrations
     {

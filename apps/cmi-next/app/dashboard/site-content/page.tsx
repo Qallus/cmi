@@ -1,10 +1,11 @@
+import { notFound } from "next/navigation";
+import { sessionCanManageSiteContent } from "@/lib/site-content/guard";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { SiteContentHub } from "./site-content-hub";
 import { SitePagesPanel } from "./site-pages-panel";
-import { getSessionStaff } from "@/lib/auth/server-session";
 import { listPages, type SitePage } from "@/lib/site-pages/data";
 import { isFeatureEnabled } from "@/lib/flags";
-import { canDraft, EDITOR_PAGES, SITE_EDITOR_FLAG } from "@/lib/site-editor/pages";
+import { EDITOR_PAGES, SITE_EDITOR_FLAG } from "@/lib/site-editor/pages";
 import Link from "next/link";
 
 export const metadata = { title: "Site Content — CMI Dashboard" };
@@ -35,10 +36,10 @@ async function loadBlocks(): Promise<ContentBlock[]> {
 export const dynamic = "force-dynamic";
 
 export default async function SiteContentPage() {
+  if (!(await sessionCanManageSiteContent())) notFound();
   // Landing pages are a Super Admin feature (managed through Claude).
-  const staff = await getSessionStaff();
-  const pages: SitePage[] | null = staff?.role_slug === "super_admin" ? await listPages().catch(() => []) : null;
-  const editorOn = canDraft(staff?.role_slug) && (await isFeatureEnabled(SITE_EDITOR_FLAG));
+  const pages: SitePage[] | null = await listPages().catch(() => []);
+  const editorOn = await isFeatureEnabled(SITE_EDITOR_FLAG);
   const panel = (
     <>
       {editorOn ? (

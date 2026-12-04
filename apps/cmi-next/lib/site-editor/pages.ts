@@ -2,6 +2,7 @@
 // the code: it shows until someone publishes a change, and again if they clear
 // it, so a page is never blank. Layout, links, customer reviews and legal pages
 // stay in code. Pure, so it's tested.
+import { canManageSiteContent } from "../site-content/access.ts";
 
 export type SpotKind = "text" | "long" | "image";
 export type Spot = { key: string; label: string; kind: SpotKind; value: string };
@@ -98,8 +99,9 @@ export const EDITOR_PAGES: EditorPage[] = [
   },
 ];
 
-export const canDraft = (role: string | null | undefined) => role === "super_admin" || role === "admin";
-export const canPublish = (role: string | null | undefined) => role === "super_admin";
+/** Site Content people draft (lib/site-content/access.ts); of them, Super Admins publish. */
+export const canDraft = (role: string | null | undefined, email: string | null | undefined) => (role === "super_admin" || role === "admin") && canManageSiteContent(email);
+export const canPublish = (role: string | null | undefined, email: string | null | undefined) => role === "super_admin" && canManageSiteContent(email);
 
 export const editorPage = (key: string): EditorPage | null => EDITOR_PAGES.find((p) => p.key === key) ?? null;
 export const spotsOf = (page: EditorPage): Spot[] => page.groups.flatMap((g) => g.spots);

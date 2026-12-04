@@ -365,8 +365,8 @@ export const DASHBOARD_GUIDE: GuideEntry[] = [
   },
   {
     id: "site-content", name: "Site Content", path: "/dashboard/site-content", nav: "Sidebar → Site Content",
-    roles: "Super Admin, Admin, Designer",
-    summary: "The public website's content: Portfolio, Team and Blog. (Messaging Consent, the SMS/email opt-in records, is under Communications → Messaging Consent.)",
+    roles: "Jeremy Waters, Brandon Fadden and Joe Ballard only",
+    summary: "The public website's content: Portfolio, Team and Blog. Only Jeremy, Brandon and Joe see it or change it, in the dashboard and through Bolt or Claude; other staff don't see it in the sidebar. (Messaging Consent, the SMS/email opt-in records, is under Communications → Messaging Consent.)",
     steps: [
       "Edit the Home page's wording and photos (when the website editor is on; Admins): Site Content → Website pages → Home. Change the text, Save draft, Preview draft. A Super Admin presses Publish. History brings back an earlier version; Use original goes back to the first wording. Layout, links, reviews and the other pages are in the code.",
       "Landing pages (Super Admin): Site Content → Landing pages lists them with Preview and Live links. Create or edit them by asking Claude (CMI connector), e.g. \"draft a landing page at /lp/kitchen-remodels\"; Claude shares a private preview link and publishes only after you confirm. Every publish is kept in history and can be rolled back.",

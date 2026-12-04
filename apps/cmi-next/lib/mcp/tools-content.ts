@@ -1,6 +1,7 @@
 // More dashboard edits for Claude (and Bolt through it): business cards, booking
 // setup and event pages, image uploads, Workspace delete/restore, portfolio order.
 // Anything the public can see previews first.
+import { canManageSiteContent } from "@/lib/site-content/access";
 import { randomUUID } from "node:crypto";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { deleteLead, getLeadOwner, saveCard, setCardStatus } from "@/lib/business-cards/data";
@@ -257,7 +258,7 @@ const contentTools: McpTool[] = [
     description: "Set the order of projects on the public portfolio page: every portfolio id, first to last.",
     risk: "high",
     openWorld: true,
-    available: isAdmin,
+    available: (c) => isAdmin(c) && canManageSiteContent(c.ctx.email),
     inputSchema: () => obj({ ids: { type: "array", items: { type: "string" }, description: "Portfolio ids in order" } }, ["ids"]),
     preview: async (a): Promise<Preview> => {
       const ids = (Array.isArray(a.ids) ? a.ids : []).map(String);

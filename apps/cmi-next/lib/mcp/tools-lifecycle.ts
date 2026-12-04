@@ -2,6 +2,7 @@
 // behind job_lifecycle), plus dashboard edits Claude was missing: team profiles,
 // What's New, invoices, weekly reports, projections, event guests, job types.
 // Each uses the same function and role check as its dashboard route.
+import { canManageSiteContent } from "@/lib/site-content/access";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { isFeatureEnabled } from "@/lib/flags";
 import { bringBackJob, createJobGroup, createJobType, loadJobList, updateJob } from "@/lib/jobs/data";
@@ -216,11 +217,12 @@ const INVOICE_FIELDS = ["title", "status", "issue_date", "due_date", "amount", "
 const missing: McpTool[] = [
   {
     name: "cmi_team_member_save",
+    // Site Content people only (lib/site-content/access.ts).
     title: "Add or change a team profile",
     description: `Admins: add a person to the public Team page (no id, name required) or change one (id). Fields: ${TEAM_FIELDS.join(", ")}. To take someone off the page set status inactive; nothing is deleted.`,
     risk: "high",
     openWorld: true,
-    available: isAdmin,
+    available: (c) => isAdmin(c) && canManageSiteContent(c.ctx.email),
     inputSchema: () => obj({ id: str("Team member id (change)"), fields: anyObj("Fields to set") }, ["fields"]),
     preview: async (a): Promise<Preview> => {
       const f = pick(a.fields, TEAM_FIELDS);
